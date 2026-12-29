@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Umbral, tres cabañas de piedra en la sierra</title>
+<meta name="description" content="Entrá a la cabaña, elegí las noches y mandá la reserva con el total hecho. Concepto de Abrimos, empresa inventada.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101c2b">
+<meta property="og:title" content="Umbral, tres cabañas de piedra en la sierra">
+<meta property="og:description" content="Bajá con el dedo y entrá. Después elegí qué noches te prendemos la luz.">
+<meta property="og:image" content="https://fran-valentin.github.io/muestras/umb4/a/portada.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101c2b'/%3E%3Cpath d='M9 28V12l7-6 7 6v16z' fill='%23f4b25c'/%3E%3C/svg%3E">
+<link rel="preload" href="f/y.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="umbral.css">
+</head>
+<body>
+<a class="salto" href="#reservar">Ir a elegir las noches</a>
+<header>
+  <a class="marca" href="#inicio">Umbral</a>
+  <a class="ir" href="#reservar" id="ir">Elegir noches</a>
+</header>
+
+<main>
+<section class="paseo" id="inicio" aria-label="Recorrido por la cabaña">
+  <div class="fijo">
+    <picture>
+      <source media="(min-aspect-ratio:1/1)" srcset="a/inicio-ancho.webp">
+      <img id="quieta" src="a/inicio.webp" alt="Cabaña de piedra y madera al anochecer, con el farol prendido y la puerta entreabierta al final de un sendero" fetchpriority="high" width="720" height="1280">
+    </picture>
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="velo"></div>
+    <div class="dicho uno" data-de="-1" data-a=".13">
+      <h1>Tres cabañas de piedra, solas en la sierra.</h1>
+      <p>La puerta está abierta. Bajá y entrá.</p>
+    </div>
+    <p class="dicho" data-de=".40" data-a=".60"><b>El fuego lo prendemos nosotros.</b> <span>Llegás con la leña, la yerba y las sábanas puestas.</span></p>
+    <p class="dicho" data-de=".84" data-a="2"><b id="amanece">Te despierta la sierra.</b> <span>La cama mira al este y no hay vecinos a la vista.</span></p>
+  </div>
+</section>
+
+<section class="reserva" id="reservar" tabindex="-1" aria-labelledby="t">
+  <div class="ancho">
+    <h2 id="t">¿Qué noches te prendemos la luz?</h2>
+
+    <div class="grilla">
+      <div class="col">
+        <div class="gente">
+          <span id="lg">¿Cuántos van?</span>
+          <div class="cuenta" role="group" aria-labelledby="lg">
+            <button type="button" id="menos" aria-label="Uno menos">−</button>
+            <output id="n" aria-live="polite">2</output>
+            <button type="button" id="mas" aria-label="Uno más">+</button>
+          </div>
+          <label class="perro"><input type="checkbox" id="perro"> Va un perro</label>
+        </div>
+
+        <div class="rapidas" id="rapidas" aria-label="Fechas buscadas"></div>
+
+        <div class="casa">
+          <div class="techo" aria-hidden="true"></div>
+          <div class="mes">
+            <button type="button" id="antes" aria-label="Mes anterior">‹</button>
+            <h3 id="mes" aria-live="polite"></h3>
+            <button type="button" id="despues" aria-label="Mes siguiente">›</button>
+          </div>
+          <div class="semana" aria-hidden="true"><i>lu</i><i>ma</i><i>mi</i><i>ju</i><i>vi</i><i>sá</i><i>do</i></div>
+          <div class="ventanas" id="ventanas"></div>
+        </div>
+        <p class="pista" id="pista" role="status"></p>
+        <ul class="leyenda"><li><i class="v"></i>Libre</li><li><i class="v luz"></i>Tu noche</li><li><i class="v cerrada"></i>Ocupada</li></ul>
+      </div>
+
+      <div class="col">
+        <div class="cabanas" id="cabanas"></div>
+        <div class="cierre" id="cierre" hidden>
+          <dl id="cuentas"></dl>
+          <p class="asi">Así nos llega</p>
+          <p class="globo" id="globo"></p>
+          <a class="mandar" id="mandar" target="_blank" rel="noopener" href="https://wa.me/">Mandar por WhatsApp</a>
+          <p class="nota">Es una muestra: mandátela a vos y mirá cómo llega.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="duenio" aria-labelledby="d">
+  <div class="ancho">
+    <h2 id="d">Y si la cabaña es tuya</h2>
+    <p>¿Te reservaron por otro lado? Tocá la noche y se cierra el postigo. La página deja de ofrecerla en el momento.</p>
+    <button type="button" id="duenio" aria-pressed="false">Probar como dueño</button>
+  </div>
+</section>
+</main>
+
+<footer><div class="ancho">
+  <p>Umbral es un concepto de Abrimos, una empresa inventada. Las imágenes están hechas con IA. Precios y noches ocupadas son de ejemplo.</p>
+  <p>Con tu negocio van tus fotos, tus precios y tus fechas.</p>
+</div></footer>
+<script src="umbral.js" defer></script>
+</body>
+</html>

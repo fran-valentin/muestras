@@ -1,0 +1,118 @@
+@font-face{font-family:Young;src:url(f/y.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(f/h.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--noche:#101c2b;--azul:#1c2f45;--piedra:#8d8172;--lino:#efe7da;--farol:#f4b25c;--madera:#2a1c13;--suave:#b9c3cf}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--noche);color:var(--lino);font:400 17px/1.5 Hanken,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.marca{font-family:Young,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;background:none;border:0}
+:focus-visible{outline:3px solid var(--farol);outline-offset:3px}
+.salto{position:absolute;left:-999px}
+.salto:focus{left:12px;top:12px;z-index:9;background:var(--farol);color:var(--madera);padding:12px}
+[hidden]{display:none!important}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;pointer-events:none;transition:background .3s}
+header.lleno{background:var(--noche)}
+header>*{pointer-events:auto}
+.marca{font-size:25px;color:var(--lino);text-decoration:none;padding:8px 0}
+.ir{background:var(--farol);color:var(--madera);text-decoration:none;font-weight:650;padding:11px 18px;border-radius:3px;transition:transform .16s ease-out,opacity .2s}
+.ir:active,.mandar:active,.duenio button:active{transform:scale(.97)}
+.ir.no{opacity:0;pointer-events:none;visibility:hidden}
+
+.paseo{height:680vh;position:relative}
+.fijo{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#0b131d}
+.fijo img,.fijo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fijo canvas{opacity:0}
+.velo{position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(#0a101800,#0a1018b8 58%,#0a1018ee)}
+.dicho{position:absolute;left:18px;right:18px;bottom:calc(9vh + env(safe-area-inset-bottom));max-width:560px;font-size:18px;line-height:1.4;opacity:0;will-change:opacity,transform}
+.dicho.uno{opacity:1}
+.dicho b{display:block;font:400 clamp(31px,8.4vw,52px)/1.08 Young,Georgia,serif;margin-bottom:10px;text-wrap:balance}
+h1{font-size:clamp(37px,10.4vw,68px);margin-bottom:12px}
+
+.reserva{position:relative;padding:84px 0 60px;background:linear-gradient(#101c2b,#15263a 60%,#101c2b)}
+.reserva:focus{outline:0}
+.ancho{max-width:1120px;margin:0 auto;padding:0 18px}
+h2{font-size:clamp(32px,8.6vw,54px);max-width:14ch;margin-bottom:26px}
+.gente{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px}
+.cuenta{display:flex;align-items:center;gap:4px}
+.cuenta button{width:46px;height:46px;font-size:24px;border:1.5px solid #ffffff55;border-radius:3px}
+.cuenta button:disabled{opacity:.35;cursor:default}
+.cuenta output{min-width:38px;text-align:center;font:400 25px Young,serif}
+.perro{display:flex;align-items:center;gap:9px;min-height:46px;cursor:pointer}
+.perro input{width:22px;height:22px;accent-color:var(--farol)}
+.rapidas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.rapidas button{border:1.5px solid #ffffff44;border-radius:3px;padding:10px 14px;min-height:46px;font-weight:550}
+.rapidas button[aria-pressed=true]{background:var(--lino);color:var(--noche);border-color:var(--lino)}
+
+/* el calendario es la fachada: cada noche, una ventana */
+.casa{position:relative;margin-top:34px;padding:12px 12px 16px;background:#3a332d url(a/piedra.webp) center/cover;box-shadow:inset 0 0 0 2000px #1a161366}
+.techo{position:absolute;left:-9px;right:-9px;bottom:100%;height:26px;background:var(--madera);clip-path:polygon(50% 0,100% 74%,100% 100%,0 100%,0 74%)}
+.mes{display:flex;align-items:center;justify-content:space-between}
+.mes h3{font-size:22px}
+.mes button{width:46px;height:46px;font-size:28px;line-height:1}
+.mes button:disabled{opacity:.25;cursor:default}
+.semana,.ventanas{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.semana i{font-style:normal;text-align:center;font-size:14px;color:#e2d8ca;padding:4px 0 6px}
+.ventana{position:relative;aspect-ratio:1/1.12;min-height:44px;width:100%;border:3px solid #17100b;border-radius:2px;background:#22384f;color:#fff;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;padding:0;transition:background-color .35s ease,box-shadow .35s ease,color .2s}
+.ventana::before{content:"";position:absolute;inset:0;background:linear-gradient(#17100b,#17100b) center/2px 100% no-repeat,linear-gradient(#17100b,#17100b) center/100% 2px no-repeat;opacity:.55}
+.ventana b{position:relative;font-weight:600;text-shadow:0 1px 3px #0009}
+.ventana.luz{background:#f6b45e;color:#2a1608;box-shadow:0 0 18px #f6a94388,0 0 4px #ffd79a}
+.ventana.luz::before{opacity:.35}
+.ventana.luz b{text-shadow:none}
+.ventana.sale{box-shadow:inset 0 0 0 2px var(--farol)}
+.ventana.cerrada{background:repeating-linear-gradient(#4b3524 0 5px,#33231a 5px 7px);color:#d9c8b6}
+.ventana.cerrada::before{background:linear-gradient(#17100b,#17100b) center/2px 100% no-repeat;opacity:.8}
+.ventana:disabled{cursor:default}
+.ventana.paso{background:#ffffff0d;border-color:#17100b88;color:#ffffff70}
+.ventana.paso::before{display:none}
+.ventana.paso b{text-shadow:none}
+.ventana small{position:absolute;left:0;right:0;bottom:1px;font-size:10px;line-height:1.1}
+@media(hover:hover){.ventana:not(:disabled,.luz):hover{background-color:#38577a}.duenio-si .ventana.cerrada:hover{background-color:#6b4c33}}
+.pista{min-height:52px;margin-top:14px;font-size:17px}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;font-size:15px;color:var(--suave)}
+.leyenda li{display:flex;align-items:center;gap:7px}
+.v{width:17px;height:19px;background:#22384f;border:2px solid #080503;display:block}
+.v.luz{background:#f6b45e}
+.v.cerrada{background:repeating-linear-gradient(#5a402c 0 3px,#33231a 3px 5px)}
+
+.cabanas{display:grid;gap:16px;margin-top:34px}
+.cabana{position:relative;display:block;width:100%;text-align:left;padding:0;overflow:hidden;border-radius:3px;aspect-ratio:4/3;background:#0b131d}
+.cabana img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cabana .prendida{opacity:0;transition:opacity .7s cubic-bezier(.3,0,.2,1)}
+.cabana.si .prendida{opacity:1}
+.cabana.nada img{filter:brightness(.62) saturate(.7)}
+.cabana:disabled{cursor:default}
+.cabana div{position:absolute;inset:auto 0 0;padding:58px 16px 14px;background:linear-gradient(#0a101800,#0a1018e8 62%);display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:end}
+.cabana strong{font:400 24px/1.15 Young,serif}
+.cabana em{font-style:normal;text-align:right;font-weight:650;font-size:19px;font-variant-numeric:tabular-nums}
+.cabana span{grid-column:1/-1;font-size:16px;color:#dbe2ea}
+.cabana[aria-pressed=true]{outline:3px solid var(--farol);outline-offset:3px}
+.cierre{margin-top:26px}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:17px;border-top:1.5px solid #ffffff33;padding-top:16px}
+dd{text-align:right;font-variant-numeric:tabular-nums}
+dl .t{font-size:25px;font-weight:700;line-height:1.3}
+.asi{margin:22px 0 8px;color:var(--suave)}
+.globo{background:#e1f6d3;color:#15251a;padding:12px 14px;border-radius:10px 10px 0 10px;white-space:pre-line;font-size:16.5px;line-height:1.42}
+.mandar,.duenio button{display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;padding:16px;border-radius:3px;margin-top:14px;transition:transform .16s ease-out}
+.mandar{background:var(--farol);color:var(--madera);font-size:18px}
+.nota{font-size:15px;color:var(--suave);text-align:center;margin-top:10px}
+
+.duenio{padding:64px 0;background:var(--lino);color:var(--madera)}
+.duenio h2{margin-bottom:14px}
+.duenio p{max-width:46ch;font-size:18px}
+.duenio button{background:var(--madera);color:var(--lino);max-width:320px;margin-top:22px}
+footer{background:var(--madera);color:#d8cabb;font-size:15px;padding:30px 0 calc(34px + env(safe-area-inset-bottom))}
+footer p+p{margin-top:8px}
+
+@media(min-width:860px){
+  header{padding:22px 44px}.marca{font-size:31px}
+  .dicho{left:44px;bottom:11vh}.velo{height:100%;background:linear-gradient(65deg,#0a1018e6,#0a101800 58%)}
+  .ancho{padding:0 44px}.reserva{padding:112px 0 90px}
+  .grilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+  .col:first-child{position:sticky;top:104px}
+  h2{max-width:20ch}
+  .ventana{aspect-ratio:1/.92}
+  .cabanas{margin-top:0}.cabana{aspect-ratio:16/9}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition-duration:.01ms!important}.paseo{height:300vh}}
