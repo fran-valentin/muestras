@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual">
+<title>Tunea tu Remera · Tuneala vos (muestra)</title>
+<meta name="description" content="Armá tu remera en el celular, bajá la plancha y mandá el diseño con los talles. Tunea tu Remera, Mar del Plata. Muestra.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17191c">
+<meta property="og:title" content="Tuneala vos · Tunea tu Remera (muestra)">
+<meta property="og:description" content="Armá tu remera en el celular, bajá la plancha y mandá el diseño con los talles. Tunea tu Remera, Mar del Plata. Muestra.">
+<meta property="og:image" content="https://fran-valentin.github.io/muestras/t8d3/a/og.jpg">
+<link rel="icon" href="a/icono.svg" type="image/svg+xml">
+<link rel="preload" href="a/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="a/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Anybody;src:url(a/anybody.woff2) format("woff2");font-weight:400 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Figtree;src:url(a/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.45 Figtree,system-ui,sans-serif;background:#17191c;color:#fff;overflow-wrap:break-word}
+[hidden]{display:none!important}
+.oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button,input,textarea{font:inherit;font-size:17px;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid #ffc21a;outline-offset:2px}
+a{color:inherit}
+svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:.17;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,b,.marca,.boton,.guia{font-family:Anybody,Impact,sans-serif;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:1}
+h2{font-size:clamp(52px,13vw,112px);line-height:.92;margin-bottom:14px;text-wrap:balance}
+h3{font-size:30px;margin-bottom:10px}
+.boton{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 18px;border-radius:6px;background:#ffc21a;color:#17191c;font-size:23px;text-decoration:none;text-align:center;cursor:pointer;transition:transform .12s}
+.boton:active,button:active{transform:scale(.96)}
+.boton.sec,button.sec{background:#17191c;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
+.boton.grande{min-height:56px;font-size:29px;width:100%}
+
+/* ——— primera pantalla */
+#taller{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1b1d20}
+#taller>canvas{display:block;width:100%;height:100%}
+.prensa{position:absolute;pointer-events:none;top:108px;bottom:var(--panel);left:1%;right:1%}
+#taller{--panel:214px}
+.cab{position:absolute;inset:0 0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px}
+.cab .marca{display:none}
+h1{font-size:clamp(34px,10vw,44px);text-shadow:0 2px 8px #000}
+.cab-b{display:flex;gap:8px}
+.cab-b button{min-width:46px;height:44px;padding:0 12px;border-radius:6px;background:#000b;box-shadow:inset 0 0 0 1px #fff5;display:grid;place-items:center}
+#sonido svg{width:24px;height:24px;stroke-width:2}
+#sonido .si,#sonido[aria-pressed=true] .no{display:none}
+#sonido[aria-pressed=true] .si{display:block}
+#menu{position:absolute;z-index:5;right:12px;top:54px;display:grid;background:#17191c;border-radius:8px;box-shadow:0 10px 30px #000a;padding:6px}
+#menu a{padding:10px 18px;min-height:44px;text-decoration:none}
+.frase{position:absolute;left:12px;right:12px;top:58px;display:flex;gap:8px}
+.frase label{flex:1;min-width:0}
+input:not([type=radio]),textarea{width:100%;min-height:46px;border-radius:6px;border:2px solid #ffffff66;background:#101113;padding:8px 12px}
+::placeholder{color:#b9bcc2;opacity:1}
+.frase input{text-transform:uppercase;font-weight:800}
+.frase input::placeholder{text-transform:none;font-weight:500}
+.panel{position:absolute;left:0;right:0;bottom:0;height:var(--panel);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:0 12px max(10px,env(safe-area-inset-bottom));background:linear-gradient(#17191c00,#17191cf2 30px)}
+.guia{font-size:28px;text-align:center;text-shadow:0 2px 8px #000;text-wrap:balance}
+.paso{display:flex;flex-direction:column;gap:6px}
+.solapas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.solapas button{min-height:40px;border-bottom:3px solid #ffffff30;color:#d5d7db}
+.solapas button[aria-pressed=true]{color:#fff;border-color:#ffc21a;font-weight:800}
+.fila{display:flex;align-items:center;justify-content:safe center;gap:8px;height:52px;overflow-x:auto;scrollbar-width:none;padding:0 3px}
+.fila>*{flex:none}
+.pinta,.par{width:46px;height:46px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px #fff9}
+.par{background:linear-gradient(135deg,var(--c) 50%,var(--d) 50%)}
+[data-rem][aria-pressed=true],[data-par][aria-pressed=true]{outline:3px solid #ffc21a;outline-offset:1px}
+.gars button{width:46px;height:46px;border-radius:8px;background:#2b2e33;display:grid;place-items:center}
+.gars #borra-g{width:auto;padding:0 12px}
+.fila .boton,.fila .sec{min-height:46px;font:600 17px Figtree,sans-serif;text-transform:none;border-radius:6px;padding:0 14px;display:flex;align-items:center}
+#foto-in:focus-visible+*{outline:3px solid #ffc21a}
+.fila:has(#foto-in:focus-visible) label{outline:3px solid #ffc21a}
+.nota-f{font-size:16px;color:#d5d7db;flex:0 1 auto!important;line-height:1.2;min-width:0}
+.calor{height:12px;border-radius:9px;background:#fff2;overflow:hidden}
+.calor i{display:block;height:100%;background:#ff7a1f;transform-origin:left;transform:scaleX(0)}
+.proceso{min-height:110px;justify-content:flex-end}
+.sin-gl .calor{display:none}
+
+.barra{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:center;gap:clamp(4px,3vw,30px);background:#101113;padding:4px 8px;transform:translateY(-105%);transition:transform .25s}
+.barra.ve{transform:none}
+.barra a{display:flex;align-items:center;min-height:46px;padding:0 6px;text-decoration:none;font-size:16px;white-space:nowrap}
+.barra .va{background:#ffc21a;color:#17191c;border-radius:6px;padding:0 12px;font-weight:800}
+.barra .arriba{display:none}
+@media(max-width:420px){.barra a{padding:0 4px}}
+
+/* ——— secciones */
+section{padding:64px 18px 60px;scroll-margin-top:52px;position:relative;background-image:url(a/rayones.svg)}
+.violeta{background-color:#47297f}.rojo{background-color:#a41d24}.naranja{background-color:#e8762c;color:#17120e}.verde{background-color:#125c59}.negro{background-color:#17191c}
+section>*{max-width:1100px;margin-left:auto;margin-right:auto}
+.baja{font-size:20px;margin-bottom:26px;text-wrap:pretty}
+ul,ol{list-style:none}
+#quien li{border-top:3px dashed #ffffff55}
+#quien li button{display:grid;grid-template-columns:1fr 62px;align-items:center;column-gap:12px;width:100%;text-align:left;padding:18px 0}
+#quien b{font-size:clamp(44px,12vw,92px);grid-column:1}
+#quien span{grid-column:1}
+#quien .tiza{grid-column:2;grid-row:1/3;width:62px;height:62px;color:#ffc21a;stroke-width:.11;transition:transform .2s}
+#quien li button:hover b,#quien li button:focus-visible b{color:#ffc21a}
+#quien li button:hover .tiza{transform:rotate(14deg) scale(1.15)}
+.cant{display:grid;gap:18px}
+.num{display:flex;align-items:center;justify-content:center;gap:12px}
+.num button{width:64px;height:64px;border-radius:50%;background:#17191c;font-size:36px}
+.num input{text-align:center;font-family:Anybody,sans-serif;font-weight:900;font-stretch:62%;font-size:110px;line-height:1;width:min(46vw,260px)!important;background:none!important;border:0!important;border-bottom:4px solid #ffc21a!important;border-radius:0!important;padding:0!important;appearance:textfield}
+.num input::-webkit-inner-spin-button{appearance:none}
+.rapidas{display:flex;justify-content:center;gap:8px}
+.rapidas button{min-width:62px;min-height:44px;border-radius:30px;box-shadow:inset 0 0 0 2px #fff8;font-weight:800}
+.rapidas button[aria-pressed=true]{background:#fff;color:#17191c}
+#pila{width:100%;height:auto;max-width:560px;margin:auto}
+.talles li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:2px dashed #ffffff40;font-weight:800;font-size:20px}
+.mm{display:flex;align-items:center;gap:6px}
+.mm button{width:46px;height:44px;border-radius:6px;background:#17191c;font-size:24px}
+.mm output{min-width:48px;text-align:center}
+#faltan{margin-top:14px;font-size:21px;font-weight:800;color:#ffe08a}
+.hoja{background:#fff8ec;color:#17120e;border-radius:4px;padding:18px;display:grid;gap:10px;transform:rotate(-.6deg)}
+.hoja label{font-weight:800}
+.hoja textarea{background:repeating-linear-gradient(#fff 0 27px,#cfd8ea 27px 28px);color:#17120e;border-color:#8a7a66;line-height:28px;resize:vertical;background-attachment:local}
+.hoja ::placeholder{color:#62584c}
+.hoja .boton{background:#17120e;color:#fff}
+.hoja .boton.sec{background:none;color:#17120e;box-shadow:inset 0 0 0 2px #17120e}
+#resumen-l{margin:18px auto 8px;font-weight:800;font-size:19px}
+#filas{counter-reset:p}
+#filas li{display:grid;grid-template-columns:minmax(0,1fr) 62px 96px 44px;gap:6px;padding:5px 0;border-bottom:2px dashed #17120e40}
+#filas input,#filas select{min-width:0;width:100%;min-height:46px;border-radius:6px;border:2px solid #17120e55;background:#fff8ec;color:#17120e;font:600 17px Figtree,sans-serif;padding:4px 6px}
+#filas button{min-height:44px;font-size:24px;border-radius:6px;box-shadow:inset 0 0 0 2px #17120e55}
+#filas select.falta{border-color:#8d1016;background:#ffd9d4}
+#vaciar{margin-top:14px}
+#mas li{border-bottom:3px solid #ffffff30}
+#mas a{display:block;text-decoration:none;font-family:Anybody,sans-serif;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(46px,13vw,120px);line-height:1;padding:14px 0 10px}
+#mas li:nth-child(even){text-align:right}
+#mas li:nth-child(odd) a{color:#ffd35c}
+#mas a:hover{text-decoration:underline wavy;text-decoration-thickness:3px}
+#como ol{counter-reset:c;display:grid;gap:24px}
+#como li{counter-increment:c;display:grid;grid-template-columns:64px 1fr;column-gap:14px;align-content:start}
+#como li::before{content:counter(c);grid-row:1/3;font:900 84px/.85 Anybody,sans-serif;font-stretch:60%;color:#ffc21a}
+#como b{font-size:32px}
+.ped{display:grid;gap:24px}
+figure{display:grid;gap:10px;align-content:start}
+#vista{width:100%;max-width:460px;height:auto;margin:auto}
+figcaption{text-align:center;font-weight:800}
+form{display:grid;gap:10px;align-content:start;min-width:0}
+form label,legend{font-weight:800}
+fieldset{border:0;min-width:0;display:grid;gap:4px}
+.op{display:flex;align-items:center;gap:10px;min-height:46px;font-weight:500!important}
+.op input{width:22px;height:22px;accent-color:#ffc21a}
+input[type=date]{color-scheme:dark}
+pre{font:500 16px/1.5 Figtree,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff8ec;color:#17120e;border-radius:6px;padding:14px;max-height:340px;overflow:auto}
+.abierto{display:inline-block;font-weight:800;font-size:20px;margin-bottom:20px;border-bottom:4px solid #8a8f98}
+.abierto.si{border-color:#3ecf8e}
+#preguntas>*{max-width:760px}
+#preguntas h2,#preguntas .abierto{display:table;white-space:nowrap;margin-left:max(0px,calc(50% - 380px))}
+details{border-top:2px solid #ffffff30}
+summary{cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;font-size:19px;list-style:none}
+summary::after{content:"+";font-size:28px;color:#ffc21a}
+[open] summary::after{content:"−"}
+details p{padding-bottom:16px}
+details a{display:inline-block;padding:10px 0}
+footer{padding:40px 18px 44px;text-align:center;background:#101113}
+footer .marca{font-size:44px}
+footer a{display:inline-flex;align-items:center;min-height:46px}
+.aclara{max-width:52ch;margin:14px auto 0;color:#c3c6cc;font-size:16px}
+
+/* celu chico: la guía de armar ya la dice el botón */
+@media(max-height:720px) and (max-width:759px){#taller{--panel:176px}#taller[data-f=arma] .guia{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.solapas button{min-height:40px}}
+
+/* ——— compu y celu acostado: la plancha a un lado, el tablero al otro */
+@media(min-width:960px),(orientation:landscape) and (min-width:600px){
+  #taller{--col:clamp(340px,36vw,480px);min-height:0;height:max(100svh,390px)}
+  #taller::after{content:"";position:absolute;inset:0 0 0 auto;width:var(--col);background:#17191c;box-shadow:-20px 0 40px #0008;pointer-events:none}
+  .prensa{top:2%;bottom:2%;left:0;right:var(--col)}
+  .cab,.frase,.panel{left:auto;right:0;width:var(--col);z-index:1}
+  .cab{top:0;height:auto;flex-wrap:wrap;padding:10px 18px 0;justify-content:flex-end}
+  h1{margin-right:auto;font-size:clamp(34px,4.4vw,62px)}
+  .frase{top:clamp(64px,19vh,190px);padding:0 18px;flex-direction:column;right:0}
+  .panel{top:clamp(180px,42vh,400px);bottom:0;height:auto;justify-content:flex-start;gap:10px;padding:0 18px 14px;background:none}
+  .guia{text-align:left;font-size:clamp(28px,3vw,44px)}
+  .paso{gap:10px}
+  .fila{justify-content:flex-start;height:auto;min-height:52px;flex-wrap:wrap;padding:3px}
+}
+@media(min-width:960px) and (min-height:640px){
+  .cab .marca{display:block;width:100%;font-size:22px;color:#ffc21a;order:-1;margin-bottom:6px}
+  .cab{padding:28px 30px 0}.frase{padding:0 30px;top:180px}.panel{top:316px;padding:0 30px 24px}
+  h1{width:100%;font-size:clamp(60px,5.6vw,86px)}
+  .cab-b{position:absolute;right:30px;top:20px}#menu{top:66px;right:30px}
+  .gars{min-height:106px;align-content:center}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .frase{top:58px;flex-direction:row;padding:0 12px}.panel{top:112px;padding:0 12px 8px;gap:4px}.paso{gap:5px}.cab{padding:8px 12px 0}
+  .guia{font-size:24px}#taller[data-f=arma] .guia{display:none}.boton.grande{min-height:48px;font-size:24px}
+  .fila{flex-wrap:nowrap}.cab h1{font-size:34px}
+}
+@media(min-width:760px){
+  section{padding:96px 40px}
+  .barra .arriba{display:flex;margin-right:auto;font:900 24px Anybody,sans-serif;font-stretch:62%;text-transform:uppercase}
+  .barra{justify-content:flex-end;padding:4px 24px}
+  .cant{grid-template-columns:1.25fr 1fr;column-gap:56px}
+  .cant .num{grid-column:1}.rapidas{grid-column:1}#pila{grid-column:1}.talles{grid-column:2;grid-row:1/4;align-self:center}
+  .hoja{grid-template-columns:1fr 1fr}.hoja label,.hoja textarea{grid-column:1/-1}
+  #filas li{grid-template-columns:minmax(0,1fr) 110px 150px 56px}
+  .ped{grid-template-columns:1fr 1fr;column-gap:56px}
+  figure{position:sticky;top:70px;align-self:start}
+  #como ol{grid-template-columns:repeat(4,1fr)}#como li{grid-template-columns:1fr;row-gap:8px}#como li::before{grid-row:auto;font-size:130px}
+}
+@media(min-width:960px){
+  #quien ul{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+  #quien li:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.hoja{transform:none}}
+@media(orientation:landscape) and (min-width:600px) and (max-height:500px){#taller{--col:390px}.fila{justify-content:safe center;gap:7px}}
+@media(min-width:1600px) and (min-height:900px){#taller{--col:580px}.cab,.frase,.panel{padding-left:52px;padding-right:52px}.cab-b{right:52px}.frase{top:230px;gap:12px}.panel{top:420px}.frase input{min-height:60px;font-size:22px}.solapas button{min-height:52px;font-size:21px}.pinta,.par{width:60px;height:60px}.fila{gap:14px;min-height:72px}.gars button{width:60px;height:60px}.gars svg{width:36px;height:36px}.boton.grande{min-height:76px;font-size:40px}.guia{font-size:54px}}
+@media(max-width:759px){#preguntas h2{white-space:normal!important}}
+.donde{border-top:2px solid #ffffff30;padding-top:14px}.donde a{display:inline-flex;align-items:center;min-height:44px;color:#ffc21a;font-weight:800}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Tunea tu Remera","telephone":"+5492236946790","address":{"@type":"PostalAddress","addressLocality":"Mar del Plata","addressCountry":"AR"},"openingHours":"Mo-Sa 10:00-21:00"}</script>
+</head>
+<body>
+<nav class="barra" aria-label="Secciones" inert><a class="arriba" href="#taller">Tuneala vos</a><a href="#quien">Para quién</a><a href="#cuantas">Cuántas</a><a href="#equipo">Equipo</a><a class="va" href="#pedido">Tu pedido</a></nav>
+<main>
+<div id="taller">
+  <canvas aria-hidden="true"></canvas><div class="prensa"></div>
+  <header class="cab">
+    <p class="marca">Tunea tu Remera</p>
+    <h1>Tuneala vos.</h1>
+    <div class="cab-b">
+      <button type="button" id="sonido" aria-pressed="false" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="si" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="no" d="m16 9 6 6m0-6-6 6"/></svg></button>
+      <button type="button" id="menu-b" aria-expanded="false" aria-controls="menu">Menú</button>
+    </div>
+    <nav id="menu" aria-label="Menú" hidden><a href="#quien">¿Para quién?</a><a href="#cuantas">¿Cuántas?</a><a href="#equipo">Lista del equipo</a><a href="#mas">No solo remeras</a><a href="#preguntas">Horarios y preguntas</a><a href="#pedido">Tu pedido</a></nav>
+  </header>
+  <div class="frase">
+    <label><span class="oculto">Primer renglón de tu frase</span><input id="l1" maxlength="40" placeholder="Tu frase" autocomplete="off" enterkeyhint="next"></label>
+    <label><span class="oculto">Segundo renglón</span><input id="l2" maxlength="40" placeholder="Segundo renglón" autocomplete="off" enterkeyhint="done"></label>
+  </div>
+  <div class="panel">
+    <p class="guia" id="guia" aria-live="polite">Armala.</p>
+    <div class="paso armar">
+      <div class="solapas" role="group" aria-label="Qué querés cambiar">
+        <button type="button" data-s="rem" aria-pressed="true">Remera</button><button type="button" data-s="let" aria-pressed="false">Letra</button><button type="button" data-s="gar" aria-pressed="false">Dibujos</button><button type="button" data-s="fot" aria-pressed="false">Foto</button>
+      </div>
+      <div class="fila" id="s-rem"><button type="button" class="pinta" data-rem="blanca" aria-label="Remera blanca" aria-pressed="false" style="--c:#ffffff"></button><button type="button" class="pinta" data-rem="negra" aria-label="Remera negra" aria-pressed="false" style="--c:#26262a"></button><button type="button" class="pinta" data-rem="roja" aria-label="Remera roja" aria-pressed="false" style="--c:#c3272b"></button><button type="button" class="pinta" data-rem="violeta" aria-label="Remera violeta" aria-pressed="false" style="--c:#5b3a94"></button><button type="button" class="pinta" data-rem="naranja" aria-label="Remera naranja" aria-pressed="false" style="--c:#e8762c"></button><button type="button" class="pinta" data-rem="verde" aria-label="Remera verde" aria-pressed="false" style="--c:#1f7f7a"></button></div>
+      <div class="fila" id="s-let" hidden><button type="button" class="par" data-par="0" aria-label="Letra blanca y amarilla" aria-pressed="false" style="--c:#ffffff;--d:#ffc21a"></button><button type="button" class="par" data-par="1" aria-label="Letra negra y roja" aria-pressed="false" style="--c:#18181b;--d:#e4343a"></button><button type="button" class="par" data-par="2" aria-label="Letra amarilla y blanca" aria-pressed="false" style="--c:#ffc21a;--d:#ffffff"></button><button type="button" class="par" data-par="3" aria-label="Letra negra y blanca" aria-pressed="false" style="--c:#18181b;--d:#ffffff"></button><button type="button" class="par" data-par="4" aria-label="Letra blanca y celeste" aria-pressed="false" style="--c:#ffffff;--d:#3fc4e8"></button><button type="button" class="par" data-par="5" aria-label="Letra naranja y blanca" aria-pressed="false" style="--c:#ff8a2a;--d:#ffffff"></button></div>
+      <div class="fila gars" id="s-gar" hidden><button type="button" data-g="estrella" aria-label="Pegar estrella"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path d="M0-1 .24-.3H.95L.38.12.6.82 0 .4-.6.82-.38.12-.95-.3H-.24Z"/></svg></button><button type="button" data-g="exclama" aria-label="Pegar exclamación"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path d="M-.05-1-.12.3H.12L.16-1ZM0 .62.13.75 0 .9-.13.75Z"/></svg></button><button type="button" data-g="ola" aria-label="Pegar ola"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path d="M-1 .1Q-.75-.4-.5.1T0 .05Q.25-.5.5.1T1 0M-.9.5Q-.62 0-.4.5T.12.45Q.36 0 .62.5L.86.72"/></svg></button><button type="button" data-g="rayas" aria-label="Pegar rayitas"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path d="M-.8-.5-.3.1M0-.95V-.1M.8-.5.3.1"/></svg></button><button type="button" data-g="corona" aria-label="Pegar corona"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path d="M-.9.55-1-.5-.45.02 0-.85.45.02 1-.5.9.55Z"/></svg></button><button type="button" data-g="rayo" aria-label="Pegar rayo"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path d="M.25-1-.5.12H.02L-.22 1 .55-.18H.04L.26-1Z"/></svg></button><button type="button" data-g="corazon" aria-label="Pegar corazón"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path d="M0 .85C-1.3-.1-.7-1.2 0-.36.7-1.2 1.3-.1 0 .85Z"/></svg></button><button type="button" data-g="subraya" aria-label="Pegar subrayado"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path d="M-1-.05Q0-.25 1-.18M-.8.2Q0 .02.85.12"/></svg></button><button type="button" id="borra-g">Borrar</button></div>
+      <div class="fila" id="s-fot" hidden><label class="boton sec" for="foto-in">Subir foto</label><input type="file" id="foto-in" accept="image/*" class="oculto"><button type="button" class="sec" id="sin-foto" hidden>Sacarla</button><span class="nota-f">No sale de tu teléfono.</span></div>
+      <button type="button" class="boton grande" id="bajar" disabled>Bajar la plancha</button>
+    </div>
+    <div class="paso proceso" hidden>
+      <div class="calor" aria-hidden="true"><i></i></div>
+      <button type="button" class="boton grande" id="despegar" hidden>Despegar</button>
+    </div>
+    <div class="paso fin" hidden>
+      <button type="button" class="boton grande" id="pedir">Pedir esta</button>
+      <button type="button" class="boton sec" id="cambiar">Cambiar algo</button>
+    </div>
+  </div>
+</div>
+
+<section id="quien" class="violeta">
+  <h2>¿Para quién?</h2>
+  <p class="baja">Tocá uno y arrancás con algo armado en la plancha.</p>
+  <ul><li><button type="button" data-para="cumple"><b>Cumpleaños</b><span>La del que cumple y la de los que van.</span><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true" class="tiza"><path d="M0-1 .24-.3H.95L.38.12.6.82 0 .4-.6.82-.38.12-.95-.3H-.24Z"/></svg></button></li><li><button type="button" data-para="equipo"><b>Equipo</b><span>Para entrar a la cancha iguales.</span><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true" class="tiza"><path d="M.25-1-.5.12H.02L-.22 1 .55-.18H.04L.26-1Z"/></svg></button></li><li><button type="button" data-para="local"><b>Tu local</b><span>Remeras para los que atienden.</span><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true" class="tiza"><path d="M-.8-.5-.3.1M0-.95V-.1M.8-.5.3.1"/></svg></button></li><li><button type="button" data-para="egre"><b>Egresados</b><span>La que se firma y se guarda.</span><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true" class="tiza"><path d="M-.9.55-1-.5-.45.02 0-.85.45.02 1-.5.9.55Z"/></svg></button></li><li><button type="button" data-para="viaje"><b>Viaje</b><span>Así no se pierde ninguno.</span><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true" class="tiza"><path d="M-1 .1Q-.75-.4-.5.1T0 .05Q.25-.5.5.1T1 0M-.9.5Q-.62 0-.4.5T.12.45Q.36 0 .62.5L.86.72"/></svg></button></li></ul>
+</section>
+
+<section id="cuantas" class="rojo">
+  <h2>¿Cuántas?</h2>
+  <div class="cant">
+    <div class="num">
+      <button type="button" id="menos" aria-label="Una menos">−</button>
+      <label><span class="oculto">Cantidad de remeras</span><input id="cant" type="number" inputmode="numeric" min="1" max="999" value="1"></label>
+      <button type="button" id="mas-r" aria-label="Una más">+</button>
+    </div>
+    <div class="rapidas"><button type="button" data-n="1">1</button><button type="button" data-n="10">10</button><button type="button" data-n="30">30</button><button type="button" data-n="50">50</button></div>
+    <canvas id="pila" width="640" height="460" role="img" aria-label="Las remeras apiladas"></canvas>
+    <div class="talles">
+      <h3>Talles</h3>
+      <ul><li><span id="t-XS">XS</span><div class="mm"><button type="button" data-t="XS" data-d="-1" aria-label="Sacar uno en XS">−</button><output data-o="XS">0</output><button type="button" data-t="XS" data-d="1" aria-label="Sumar uno en XS">+</button></div></li><li><span id="t-S">S</span><div class="mm"><button type="button" data-t="S" data-d="-1" aria-label="Sacar uno en S">−</button><output data-o="S">0</output><button type="button" data-t="S" data-d="1" aria-label="Sumar uno en S">+</button></div></li><li><span id="t-M">M</span><div class="mm"><button type="button" data-t="M" data-d="-1" aria-label="Sacar uno en M">−</button><output data-o="M">0</output><button type="button" data-t="M" data-d="1" aria-label="Sumar uno en M">+</button></div></li><li><span id="t-L">L</span><div class="mm"><button type="button" data-t="L" data-d="-1" aria-label="Sacar uno en L">−</button><output data-o="L">0</output><button type="button" data-t="L" data-d="1" aria-label="Sumar uno en L">+</button></div></li><li><span id="t-XL">XL</span><div class="mm"><button type="button" data-t="XL" data-d="-1" aria-label="Sacar uno en XL">−</button><output data-o="XL">0</output><button type="button" data-t="XL" data-d="1" aria-label="Sumar uno en XL">+</button></div></li><li><span id="t-XXL">XXL</span><div class="mm"><button type="button" data-t="XXL" data-d="-1" aria-label="Sacar uno en XXL">−</button><output data-o="XXL">0</output><button type="button" data-t="XXL" data-d="1" aria-label="Sumar uno en XXL">+</button></div></li><li><span id="t-Niños">Niños</span><div class="mm"><button type="button" data-t="Niños" data-d="-1" aria-label="Sacar uno en Niños">−</button><output data-o="Niños">0</output><button type="button" data-t="Niños" data-d="1" aria-label="Sumar uno en Niños">+</button></div></li></ul>
+      <p id="faltan" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section id="equipo" class="naranja">
+  <h2>La lista del equipo</h2>
+  <p class="baja">Pegá la lista del grupo tal como está. Se ordena sola en nombre, número y talle.</p>
+  <div class="hoja">
+    <label for="pegado">Tu lista de WhatsApp</label>
+    <textarea id="pegado" rows="6" placeholder="Juli 10 M&#10;10 - Tincho - L&#10;Sofi (S)"></textarea>
+    <button type="button" class="boton" id="ordenar">Ordenar</button>
+    <button type="button" class="boton sec" id="persona">Sumar una persona</button>
+  </div>
+  <p id="resumen-l" role="status"></p>
+  <ol id="filas"></ol>
+  <button type="button" class="boton sec" id="vaciar" hidden>Borrar toda la lista</button>
+</section>
+
+<section id="mas" class="verde">
+  <h2>No solo remeras</h2>
+  <p class="baja">Tocá lo que necesitás y preguntá por WhatsApp.</p>
+  <ul><li><a href="https://wa.me/5492236946790?text=Hola%21%20Quiero%20consultar%20por%20gorras." target="_blank" rel="noopener">Gorras</a></li><li><a href="https://wa.me/5492236946790?text=Hola%21%20Quiero%20consultar%20por%20tazas." target="_blank" rel="noopener">Tazas</a></li><li><a href="https://wa.me/5492236946790?text=Hola%21%20Quiero%20consultar%20por%20chapas." target="_blank" rel="noopener">Chapas</a></li><li><a href="https://wa.me/5492236946790?text=Hola%21%20Quiero%20consultar%20por%20banderas." target="_blank" rel="noopener">Banderas</a></li><li><a href="https://wa.me/5492236946790?text=Hola%21%20Quiero%20consultar%20por%20estampas%20DTF%20para%20planchar%20por%20mi%20cuenta." target="_blank" rel="noopener">Estampas DTF</a></li></ul>
+</section>
+
+<section id="como" class="negro">
+  <h2>Cómo se pide</h2>
+  <ol>
+    <li><b>La armás.</b> Frase, colores, dibujos o tu foto.</li>
+    <li><b>La mandás.</b> Con los talles, por WhatsApp.</li>
+    <li><b>La ajustan.</b> Cerrás con el local cómo queda, el precio y el pago.</li>
+    <li><b>La tenés.</b> La retirás en Mar del Plata o te la envían.</li>
+  </ol>
+</section>
+
+<section id="pedido" class="rojo">
+  <h2>Tu pedido</h2>
+  <div class="ped">
+    <figure><canvas id="vista" width="640" height="640" role="img" aria-label="Tu remera"></canvas><figcaption id="resumen"></figcaption><a href="#taller" class="boton sec">Cambiar el diseño</a></figure>
+    <form id="form">
+      <label for="fecha">¿Para cuándo la necesitás?</label>
+      <input type="date" id="fecha">
+      <fieldset><legend>¿Cómo la recibís?</legend>
+        <label class="op"><input type="radio" name="entrega" value="Retiro en el local" checked> Retiro en el local</label>
+        <label class="op"><input type="radio" name="entrega" value="Envío"> Envío a todo el país</label>
+      </fieldset>
+      <label for="localidad" class="envio" hidden>¿A qué ciudad?</label>
+      <input id="localidad" class="envio" hidden maxlength="60" autocomplete="address-level2">
+      <label for="nota">Nota (opcional)</label>
+      <textarea id="nota" rows="3" maxlength="400"></textarea>
+      <h3>Lo que se manda</h3>
+      <pre id="mensaje" tabindex="0" aria-label="Mensaje del pedido"></pre>
+      <p>La imagen no viaja sola: bajala y adjuntala en el chat.</p>
+      <button type="button" class="boton sec" id="bajar-img">Bajar mi diseño</button>
+      <a class="boton grande" id="wa" href="https://wa.me/5492236946790" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+      <button type="button" class="boton sec" id="copiar">Copiar el mensaje</button>
+      <p id="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="preguntas" class="negro">
+  <h2>Preguntas cortas</h2>
+  <p id="abierto" class="abierto">Lunes a sábados de 10 a 21.</p>
+  <details><summary>¿Hacen una sola?</summary><p>Sí. Por mayor y por menor.</p></details>
+  <details><summary>¿Mandan a otra ciudad?</summary><p>Sí, a todo el país.</p></details>
+  <details><summary>¿Cuánto sale y cómo pago?</summary><p>Depende de la cantidad y del diseño. Te lo pasan por WhatsApp.</p></details>
+  <details><summary>No sé diseñar.</summary><p>Mandá la idea como te salga. En el local la terminan con vos.</p></details>
+  <details><summary>¿Qué pasa con mi foto?</summary><p>Queda en tu teléfono. Solo la ve el local si vos le mandás la imagen.</p></details>
+  <p class="donde">Estamos en Mar del Plata. <a href="https://wa.me/5492236946790?text=Hola%21%20%C2%BFMe%20pasan%20la%20direcci%C3%B3n%20del%20local%3F" target="_blank" rel="noopener">Pedí la dirección</a>.</p>
+</section>
+</main>
+<footer>
+  <p class="marca">Tunea tu Remera</p>
+  <p>Mar del Plata · Lunes a sábados de 10 a 21</p>
+  <p><a href="https://wa.me/5492236946790" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+  <p class="aclara">Hecha por Abrimos como muestra. Tunea tu Remera todavía no la pidió ni la aprobó. Las fotos son de ejemplo.</p>
+</footer>
+<script>// «Planchala»: la estampa va en película sobre la remera, se baja la plancha y la película se despega con el dedo. API window.plancha; avisa con "plancha:cambia".
+(() => {
+  const L = document.querySelector("#taller"), C = L.querySelector("canvas"), $m = Math, cl = (v, a, b) => v < a ? a : v > b ? b : v, quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, movil = innerWidth < 760;
+  const AW = .74, AH = .88, CY = -.12; // película: ancho y alto en «medias planchas» (la goma va de -1 a 1)
+  const z = C.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" });
+  const COLOR = { blanca: "#ffffff", negra: "#26262a", roja: "#c3272b", violeta: "#5b3a94", naranja: "#e8762c", verde: "#1f7f7a" };
+  let W = 0, H = 0, D = 1, U = 100, ox = 0, oy = 0, fase = "arma", alto = 1, tAlto = 1, baja = 0, vapor = 0, calor = 0, pega = 0, col = [1, 1, 1], tcol = [1, 1, 1], tira = null, quita = 0, esq = [1, 1], mano = null, corre = 0, visto = true, antes = 0, T = 0, dis = null, sucio = true;
+  const est = document.createElement("canvas"); est.width = movil ? 760 : 1000; est.height = $m.round(est.width * AH / AW); const y = est.getContext("2d");
+  const V = `#version 300 es
+out vec2 p;uniform vec2 t;uniform vec3 o;void main(){vec2 q=vec2((gl_VertexID<<1)&2,gl_VertexID&2);p=(vec2(q.x,1.-q.y)*t-o.xy)/o.z;gl_Position=vec4(q*2.-1.,0,1);}`;
+  const F = `#version 300 es
+precision highp float;in vec2 p;out vec4 c;uniform sampler2D mesa,prensa,rem,est,pla;uniform vec3 col,peel;uniform vec4 e;uniform vec2 A;uniform float al,vap,cal,pega,T,cy,px;
+float h2(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float no(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 q){return no(q)*.5+no(q*2.1+3.)*.27+no(q*4.3+7.)*.15+no(q*9.)*.08;}
+float caja(vec2 q,vec2 b,float r){vec2 d=abs(q)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
+vec2 uR(vec2 q){return vec2(.5+q.x*.272,.475+q.y*.272);}
+vec4 tex(sampler2D s,vec2 u){return any(lessThan(u,vec2(0)))||any(greaterThan(u,vec2(1)))?vec4(0):texture(s,u);}
+void main(){
+  vec3 m=texture(mesa,p*vec2(.19,.338)+vec2(.5)).rgb*.8;vec2 up=vec2(.5+p.x*.37,.51+p.y*.37);float bp=caja(p-vec2(0,.02),vec2(1.12,1.12),.12);
+  vec3 pr=texture(prensa,clamp(up,0.,1.)).rgb;float enc=max(1.-smoothstep(-.02,.03,caja(p-vec2(-.02,.05),vec2(1.13,1.1),.06)),(1.-smoothstep(.0,.02,abs(p.x)-.36))*step(p.y,0.)*step(-1.25,p.y));
+  m*=1.-.5*exp(-max(bp,0.)*5.);c.rgb=mix(m,pr,enc);
+  // remera
+  vec4 s=tex(rem,uR(p));float som=0.;for(int i=0;i<7;i++){float a=float(i)*2.4;som+=tex(rem,uR(p-vec2(.03,.05)+vec2(cos(a),sin(a))*sqrt(float(i)+.5)*.022)).a;}c.rgb*=1.-.6*som/7.;
+  float l=s.r;float osc=1.-dot(col,vec3(.33));vec3 tela=col*mix(l,pow(l,1.7),osc)*1.02+vec3(.16,.16,.18)*osc*smoothstep(.72,1.,l)*(.35+.65*l);
+  // estampa: sobre la película al principio, metida en la tela después de planchar
+  vec2 g=vec2(tex(rem,uR(p+vec2(.02,0))).r-tex(rem,uR(p-vec2(.02,0))).r,tex(rem,uR(p+vec2(0,.02))).r-tex(rem,uR(p-vec2(0,.02))).r);
+  vec2 q=p-vec2(0,cy),ue=(q+g*.09*pega)/A*.5+.5;vec4 t=tex(est,ue);float gr=.93+.07*h2(floor(p*150.));
+  vec3 tinta=t.rgb*mix(1.,(.34+.72*l)*gr,pega);
+  c.rgb=mix(c.rgb,tela,s.a);
+  // película con rulo
+  float r=e.w;vec2 dir=e.xy;float sd=dot(q,dir)-e.z;float vis=0.,dorso=0.,luz=0.,sb=0.;vec2 f=q;float B;
+  #define DENTRO(Q) (1.-smoothstep(-px,px,caja(Q,A,.05)))
+  if(peel.x>.5){
+    if(sd>0.){vec2 a=q-dir*(sd+sd+3.14159*r);float d=DENTRO(a);if(d>.0){vis=d;dorso=d;f=a;luz=.12+.1*smoothstep(r*2.,0.,sd);}vis=max(vis,DENTRO(q));sb=.55*exp(-pow(max(0.,sd-0.)/ (r*2.4+.02),2.))*DENTRO(q);
+      if(dorso<.5){float bb=caja(q-dir*(sd+sd+3.14159*r)+vec2(.02,.05),A,.05);sb=max(sb*.6,.42*(1.-smoothstep(-.02,.13,bb)));}}
+    else if(sd>-r){float a=asin(-sd/r);vec2 q2=q-dir*(sd+r*(3.14159-a)),q1=q-dir*(sd+r*a);float d2=DENTRO(q2),d1=DENTRO(q1);dorso=d2;vis=max(d1,d2);luz=pow(max(0.,cos(a-.75)),14.)*.9+pow(max(0.,cos(a-1.35)),5.)*.12;f=q2;}
+    else{sb=.35*exp((sd+r)*7.)*step(-1.4,sd)*DENTRO(q);}
+  }else vis=DENTRO(q);
+  float hay=peel.y;vis*=hay;dorso*=hay;
+  c.rgb*=1.-sb*hay*(1.-dorso);
+  c.rgb=mix(c.rgb,tinta*(1.-sb*hay*(1.-dorso)),t.a);
+  if(vis>.0){B=caja(f,A,.05);float br=pow(max(0.,1.-abs(fract((f.x*.55+f.y*.8)*.62+.18+g.x*.35*pega+fb(f*1.4)*.12)-.5)*2.),7.);float canto=smoothstep(-.014,-.004,B);
+    vec3 hz=vec3(.88,.92,.97);c.rgb=mix(c.rgb,hz,vis*(.1+.13*pega*(1.-dorso)+.2*dorso));c.rgb+=vis*(br*.2+luz+canto*.28)*(1.-.35*dorso);if(dorso>.0)c.rgb=mix(c.rgb,c.rgb*vec3(.97,.99,1.02)+.03,dorso);}
+  // plancha: baja desde arriba, con sombra que se junta
+  float esc=1.+al*.85;vec2 d=vec2(0,-2.9*al*al-.35*al),pp=(p-d)/esc;vec2 us=vec2(.5+pp.x*.308,.473+pp.y*.308);float a1=smoothstep(1.,.55,al);
+  float so=1.-smoothstep(-.05-al*.3,.05+al*.9,caja(p-d*.75-vec2(.05,.09)*(1.+al*3.),vec2(1.07)*esc,.12));c.rgb*=1.-so*.62*a1;
+  c.rgb+=vec3(1.,.42,.12)*cal*.55*exp(-max(0.,caja(p,vec2(1.06),.12))*13.)*step(al,.4);
+  vec4 pl=tex(pla,us);c.rgb=mix(c.rgb,pl.rgb+vec3(.25,.07,.01)*cal*.35,pl.a*a1);
+  if(vap>.003){float b=caja(p,vec2(1.02),.15);vec2 w=p*1.5+vec2(sin(p.y*2.+T*.6)*.18,T*.85);float n=fb(w+fb(w*1.7+T*.2)*.8);float k=smoothstep(.38,.8,n)*exp(-pow(b*1.5-.12,2.)*1.8)*(.75+.25*sin(p.x*3.));k+=smoothstep(.45,.9,n)*.35*smoothstep(.9,-.3,b)*(1.-pl.a*a1);c.rgb=mix(c.rgb,vec3(.94,.95,.97),clamp(k*vap,0.,.85));}
+  c=vec4(c.rgb,1);}`;
+  const pg = z?.createProgram(); if (z) for (const [t, s] of [[z.VERTEX_SHADER, V], [z.FRAGMENT_SHADER, F]]) { const h = z.createShader(t); z.shaderSource(h, s); z.compileShader(h); if (!z.getShaderParameter(h, z.COMPILE_STATUS)) console.error(z.getShaderInfoLog(h)); z.attachShader(pg, h); } if (z) { z.linkProgram(pg); z.useProgram(pg); z.bindVertexArray(z.createVertexArray()); }
+  const u = new Proxy({}, { get: (o, n) => o[n] ??= z.getUniformLocation(pg, n) }), TX = {}, caras = ["mesa", "prensa", "rem", "est", "pla"];
+  if (z) caras.forEach((n, i) => z.uniform1i(u[n], i));
+  function sube(n, im) { if (!z) { TX[n] = im; return; } const i = caras.indexOf(n); z.activeTexture(z.TEXTURE0 + i); const nuevo = !TX[n]; z.bindTexture(z.TEXTURE_2D, TX[n] ||= z.createTexture()); z.pixelStorei(z.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); z.texImage2D(z.TEXTURE_2D, 0, z.RGBA, z.RGBA, z.UNSIGNED_BYTE, im); z.generateMipmap(z.TEXTURE_2D); if (nuevo) { z.texParameteri(z.TEXTURE_2D, z.TEXTURE_MIN_FILTER, z.LINEAR_MIPMAP_LINEAR); const w = n === "mesa" ? z.MIRRORED_REPEAT : z.CLAMP_TO_EDGE; z.texParameteri(z.TEXTURE_2D, z.TEXTURE_WRAP_S, w); z.texParameteri(z.TEXTURE_2D, z.TEXTURE_WRAP_T, w); } }
+  const foto = (n, f) => new Promise(ok => { const i = new Image; i.onload = () => { sube(n, i); ok(); }; i.onerror = ok; i.src = `a/${f}${movil ? "-m" : ""}.webp`; });
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  // ——— el diseño: palabra gorda, garabatos a tiza y foto propia
+  const GAR = { estrella: [[[0, -1], [.24, -.3], [.95, -.3], [.38, .12], [.6, .82], [0, .4], [-.6, .82], [-.38, .12], [-.95, -.3], [-.24, -.3], [.04, -1.02]]], exclama: [[[-.05, -1], [-.12, .3], [.12, .3], [.16, -1], [-.05, -1.02]], [[0, .62], [.13, .75], [0, .9], [-.13, .75], [.02, .6]]], ola: [[[-1, .1], [-.75, -.3], [-.5, .1], [-.25, .35], [0, .05], [.25, -.3], [.5, .1], [.75, .35], [1, 0]], [[-.9, .5], [-.62, .15], [-.4, .5], [-.12, .75], [.12, .45], [.36, .14], [.62, .5], [.86, .72]]], rayas: [[[-.8, -.5], [-.3, .1]], [[0, -.95], [0, -.1]], [[.8, -.5], [.3, .1]]], corona: [[[-.9, .55], [-1, -.5], [-.45, .02], [0, -.85], [.45, .02], [1, -.5], [.9, .55], [-.92, .53]]], rayo: [[[.25, -1], [-.5, .12], [.02, .1], [-.22, 1], [.55, -.18], [.04, -.14], [.26, -1.02]]], corazon: [[[0, .85], [-.85, .02], [-.8, -.62], [-.38, -.8], [0, -.36], [.4, -.8], [.82, -.6], [.84, .04], [-.02, .87]]], subraya: [[[-1, -.05], [-.3, -.16], [.4, -.1], [1, -.18]], [[-.8, .2], [0, .08], [.85, .12]]] };
+  function trazo(P, k, sem) { let s = sem * 97 + 13; const az = () => (s = (s * 16807) % 2147483647) / 2147483647 - .5; for (let v = 0; v < 3; v++) { y.beginPath(); P.forEach(([a, b], i) => { const X = (a + az() * .07) * k, Y = (b + az() * .07) * k; if (!i) y.moveTo(X, Y); else { const [c, d] = P[i - 1]; y.quadraticCurveTo((c + a) / 2 * k + az() * .09 * k, (d + b) / 2 * k + az() * .09 * k, X, Y); } }); y.lineWidth = k * (.13 - v * .025); y.globalAlpha *= v ? .8 : 1; y.stroke(); } }
+  let desgaste = null; // las marcas del gastado se dibujan una sola vez
+  function gasta(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); let s = 7; const az = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 1500; i++) { g.globalAlpha = az() * .7; const r = az() ** 4 * w * .012; g.beginPath(); g.ellipse(az() * w, az() * h, r * 2.4, r * .6, az() * .5 - .3, 0, 7); g.fill(); } return c; }
+  function pinta() { const w = est.width, h = est.height, d = dis; y.setTransform(1, 0, 0, 1, 0, 0); y.clearRect(0, 0, w, h); y.globalAlpha = 1; const M = w * .06, ls = d.lineas.filter(Boolean), f = d.foto, aire = d.aire || 0; let top = h * (.06 + aire), disp = h * (.88 - 2 * aire);
+    if (f) { const ah = ls.length ? h * .5 : h * .86, k = $m.max((w - 2 * M) / f.width, ah / f.height), fw = (w - 2 * M) / k, fh = ah / k; y.save(); y.beginPath(); y.roundRect(M, top, w - 2 * M, ah, w * .03); y.clip(); y.drawImage(f, (f.width - fw) / 2, (f.height - fh) / 2, fw, fh, M, top, w - 2 * M, ah); y.restore(); top += ah + h * .03; disp -= ah + h * .03; }
+    const letra = d.letra || "Anybody"; y.textAlign = "center"; y.textBaseline = "alphabetic"; const tam = ls.map(t => { y.font = `900 200px "${letra}"`; const b = y.measureText(t); return [(w - 2 * M) / $m.max(b.width, 1), b.actualBoundingBoxAscent, b.width]; }), sep = h * .025; let als = tam.map(([k, a]) => $m.min(k * a * 1.9, disp / $m.max(ls.length, 1) * 1.5, h * .46)); const tot = als.reduce((a, b) => a + b, 0) + sep * (ls.length - 1), kk = $m.min(1, disp / $m.max(tot, 1)); als = als.map(a => a * kk); let Y = top + (disp - tot * kk) / 2;
+    ls.forEach((t, i) => { const [k, a] = tam[i], ky = als[i] / a, kx = $m.min(k, ky * 1.25); y.save(); y.translate(w / 2, Y + als[i]); y.scale(kx, ky); y.font = `900 200px "${letra}"`; y.fillStyle = [].concat(d.fuerte ?? 1).includes(i) ? d.color2 : d.color1; y.fillText(t, 0, 0); y.restore(); Y += als[i] + sep; });
+    if (d.gastado) { y.globalCompositeOperation = "destination-out"; y.drawImage(desgaste ||= gasta(w, h), 0, 0); y.globalCompositeOperation = "source-over"; }
+    (d.garabatos || []).forEach((g, i) => { if (!GAR[g.t]) return; y.save(); y.globalAlpha = .95; y.translate(g.x * w, g.y * h); y.rotate(g.g || 0); y.strokeStyle = g.c || d.color2; y.lineCap = y.lineJoin = "round"; GAR[g.t].forEach((P, k) => trazo(P, (g.k || .1) * w, i * 7 + k + 1)); y.restore(); }); sucio = true; }
+  // ——— pasos
+  const cambio = que => dispatchEvent(new CustomEvent("plancha:cambia", { detail: { que, ...estado() } })), estado = () => ({ fase, quitado: $m.round(quita * 100), calor: $m.round(calor * 100), remera: Object.keys(COLOR).find(k => rgb(COLOR[k]).every((v, i) => v === tcol[i])) });
+  const va = f => { fase = f; pide(); cambio(f); };
+  function arma() { if (fase === "arma") return; fase = "arma"; tAlto = 1; calor = 0; pega = 0; quita = 0; tira = null; vapor = 0; pide(); cambio("arma"); }
+  function planchar() { if (fase !== "arma") return; va("baja"); tAlto = 0; if (quieto) { alto = 0; calor = 1; } }
+  function despegar() { if (fase !== "pela") return; if (quieto) { quita = 1; va("lista"); return; } tira ||= { x: -AW * .98, y: AH * .98 + CY }; tira.solo = 1; esq = [-1, 1]; pide(); }
+  function suma(t) { dis.garabatos = [...(dis.garabatos || []), { t, x: .22 + $m.random() * .56, y: .14 + $m.random() * .72, g: $m.random() * .7 - .35, k: .1 }]; pinta(); pide(); }
+  function pliegue() { // de la esquina agarrada al dedo → eje y radio del rulo
+    if (!tira) return [1, 0, -9, .1]; const ex = esq[0] * AW, ey = esq[1] * AH; let dx = tira.x - ex, dy = tira.y - CY - ey, l = $m.hypot(dx, dy); if (l < .002) return [1, 0, -9, .1]; dx /= l; dy /= l; const r = cl(.05 + l * .045, .05, .17), av = $m.max(0, (l - $m.PI * r) / 2) + r; return [dx, dy, ex * dx + ey * dy + av, r, l]; }
+  const punto = e => { const r = C.getBoundingClientRect(); return [(e.clientX - r.x - ox) / U, (e.clientY - r.y - oy) / U]; };
+  const garab = (X, Y) => [...(dis.garabatos || [])].reverse().find(g => $m.hypot((g.x * 2 - 1) * AW - X, (g.y * 2 - 1) * AH + CY - Y) < (g.k || .1) * AW * 2 + .06);
+  function busca(X, Y) { if (fase === "arma" && alto > .9) { const g = garab(X, Y); if (g) return { que: "garabato", g, dx: g.x - X / (2 * AW), dy: g.y - Y / (2 * AH), X, Y }; } if (fase === "pela" && $m.abs(X) < AW + .22 && $m.abs(Y - CY) < AH + .22) return { que: "tira" }; return null; }
+  C.addEventListener("pointerdown", e => { if (mano || e.button) return; const [X, Y] = punto(e), b = busca(X, Y); if (!b) return; mano = { ...b, id: e.pointerId }; if (b.que === "tira") { esq = [X < 0 ? -1 : 1, Y < CY ? -1 : 1]; tira = { x: esq[0] * AW * .97, y: esq[1] * AH * .97 + CY, tx: X, ty: Y }; cambio("agarra"); } try { C.setPointerCapture(e.pointerId); } catch { } pide(); });
+  C.addEventListener("pointermove", e => { if (!mano) { if (e.pointerType === "mouse") C.style.cursor = busca(...punto(e)) ? "grab" : ""; return; } if (e.pointerId !== mano.id) return; const [X, Y] = punto(e); if (mano.que === "tira" && tira) { tira.tx = X; tira.ty = Y; } else if (mano.que === "garabato") { mano.movio ||= $m.hypot(X - mano.X, Y - mano.Y) > .03; if (mano.movio) { mano.g.x = cl(X / (2 * AW) + mano.dx, .06, .94); mano.g.y = cl(Y / (2 * AH) + mano.dy, .05, .95); pinta(); } } pide(); });
+  const suelta = e => { if (!mano || e.pointerId !== mano.id) return; const m = mano; mano = null; if (m.que === "garabato" && !m.movio && e.type === "pointerup") { m.g.g = (m.g.g || 0) + .4; pinta(); cambio("gira"); } if (m.que === "tira" && tira) { if (quita > .42) tira.solo = 1; else tira.vuelve = 1; } pide(); };
+  C.addEventListener("pointerup", suelta); C.addEventListener("pointercancel", suelta);
+  C.addEventListener("touchstart", e => { const t = e.changedTouches[0]; if (busca(...punto(t))) e.preventDefault(); }, { passive: false });
+  function cuadro(t) { const dt = $m.min(.034, (t - antes) / 1000 || .016); antes = t; T += dt; let sigue = !!mano;
+    if ($m.abs(tAlto - alto) > .001) { const v = tAlto < alto ? 7 : 4.2; if (tAlto < alto) { baja += dt * 5.5; alto = $m.max(0, alto - baja * dt); if (alto <= 0) { baja = 0; cambio("apoya"); } } else { alto += (tAlto - alto) * (1 - $m.exp(-v * dt)); if (tAlto - alto < .002) alto = tAlto; } sigue = true; }
+    if (fase === "baja" && alto <= 0) { calor = $m.min(1, calor + dt / (quieto ? .2 : 1.9)); vapor += ((calor > .15 ? .55 : 0) - vapor) * dt * 3; if (calor >= 1) { tAlto = 1; pega = 1; vapor = 1; fase = "sube"; cambio("sube"); } sigue = true; }
+    else if (fase === "sube") { calor *= $m.exp(-2.4 * dt); vapor *= $m.exp(-.75 * dt); sigue = true; if (alto > .97) va("pela"); }
+    else if (vapor > .004) { vapor *= $m.exp(-1.3 * dt); calor *= $m.exp(-3 * dt); sigue = true; } else { vapor = 0; if (fase !== "baja") calor = 0; }
+    if (tira) { const E = [esq[0] * AW, esq[1] * AH + CY]; if (tira.solo) { tira.x += (-esq[0] * 3.4 - tira.x) * dt * 2.6; tira.y += (-esq[1] * 2.6 - tira.y) * dt * 2.6; } else if (tira.vuelve) { tira.x += (E[0] - tira.x) * dt * 9; tira.y += (E[1] - tira.y) * dt * 9; if ($m.hypot(E[0] - tira.x, E[1] - tira.y) < .02) tira = null; } else if (tira.tx !== undefined) { const k = 1 - $m.exp(-18 * dt); tira.x += (tira.tx - tira.x) * k; tira.y += (tira.ty - tira.y) * k; }
+      if (tira) { const q = pliegue(), an = quita; quita = cl(q[2] < -8 ? 0 : (q[2] + $m.abs(q[0]) * AW + $m.abs(q[1]) * AH) / (2 * ($m.abs(q[0]) * AW + $m.abs(q[1]) * AH)), 0, 1); if ($m.floor(an * 12) !== $m.floor(quita * 12)) cambio("tira"); if (tira.solo && $m.hypot(tira.x - E[0], tira.y - E[1]) > 3.6) { tira = null; quita = 1; va("lista"); } sigue = true; } }
+    for (let i = 0; i < 3; i++) if ($m.abs(col[i] - tcol[i]) > .003) { col[i] += (tcol[i] - col[i]) * $m.min(1, dt * 8); sigue = true; } else col[i] = tcol[i];
+    dibuja(); corre = sigue && visto ? requestAnimationFrame(cuadro) : 0; }
+  // sin WebGL2 no hay juego: la remera teñida y la estampa en un canvas común
+  function plano() { const x = C.getContext("2d"), m = TX.mesa, r = TX.rem; if (!x || !r) return; x.setTransform(D, 0, 0, D, 0, 0); x.fillStyle = "#17191c"; x.fillRect(0, 0, W, H); if (m) { const k = $m.max(W / m.width, H / m.height); x.drawImage(m, (W - m.width * k) / 2, (H - m.height * k) / 2, m.width * k, m.height * k); }
+    const t = r.t ||= document.createElement("canvas"), g = t.getContext("2d"); t.width = r.width; t.height = r.height; g.drawImage(r, 0, 0); g.globalCompositeOperation = "multiply"; g.fillStyle = `rgb(${col.map(v => v * 255 + 14).join()})`; g.fillRect(0, 0, t.width, t.height); g.globalCompositeOperation = "destination-in"; g.drawImage(r, 0, 0);
+    const l = U / .272; x.drawImage(t, ox - l * .5, oy - l * .475, l, l); x.drawImage(est, ox - AW * U, oy + (CY - AH) * U, 2 * AW * U, 2 * AH * U); }
+  function dibuja() { if (!z) return plano(); if (sucio) { sube("est", est); sucio = false; } const q = pliegue(); z.viewport(0, 0, C.width, C.height); z.uniform2f(u.t, W, H); z.uniform3f(u.o, ox, oy, U); z.uniform1f(u.px, .8 / U / D); z.uniform3f(u.col, ...col); z.uniform3f(u.peel, tira ? 1 : 0, fase === "lista" ? 0 : 1, 0); z.uniform4f(u.e, q[0], q[1], q[2], q[3]); z.uniform2f(u.A, AW / 1, AH / 1); z.uniform1f(u.al, alto); z.uniform1f(u.vap, vapor); z.uniform1f(u.cal, calor); z.uniform1f(u.pega, pega); z.uniform1f(u.T, T % 200); z.uniform1f(u.cy, CY); z.drawArrays(z.TRIANGLES, 0, 3); }
+  const pide = () => { if (!corre && visto && W && TX.rem) { antes = performance.now(); corre = requestAnimationFrame(cuadro); } };
+  function medir() { const r = L.getBoundingClientRect(); if (r.width === W && r.height === H) return pide(); W = r.width; H = r.height; D = $m.min(devicePixelRatio || 1, movil ? 1.75 : 1.5); C.width = W * D; C.height = H * D; const q = L.querySelector(".prensa")?.getBoundingClientRect(); if (q?.width) { U = $m.min(q.width / 2.5, q.height / 2.62); ox = q.x - r.x + q.width / 2; oy = q.y - r.y + q.height / 2; } else { U = $m.min(W / 2.5, H / 3.2); ox = W / 2; oy = H / 2; } pide(); }
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(medir, W ? 90 : 0); }).observe(L); new IntersectionObserver(e => { visto = e.at(-1).isIntersecting; pide(); }).observe(L);
+  window.plancha = { colores: COLOR, garabatos: Object.keys(GAR), estado, arma, planchar, despegar, garabato: suma, diseno: () => dis, imagen: () => est.toDataURL("image/png"),
+    disena(d) { dis = { ...dis, ...d }; if (fase !== "arma") arma(); pinta(); pide(); }, remera(c) { if (COLOR[c]) { tcol = rgb(COLOR[c]); if (quieto) col = [...tcol]; pide(); cambio("remera"); } },
+    listo: (async () => { dis = { lineas: ["TUNEALA", "VOS"], color1: "#ffffff", color2: "#ffc21a", fuerte: 1, gastado: true, garabatos: [{ t: "corona", x: .5, y: .1, k: .1, g: -.08 }, { t: "rayas", x: .12, y: .9, k: .07, g: -.5 }, { t: "subraya", x: .5, y: .93, k: .26 }] }; tcol = rgb(COLOR.roja); col = [...tcol]; await document.fonts?.load('900 60px "Anybody"').catch(() => { }); pinta(); await Promise.all([foto("mesa", "mesa"), foto("prensa", "prensa"), foto("rem", "remera"), foto("pla", "plancha")]); medir(); })() };
+})();
+</script>
+<script>// El pedido alrededor de la plancha: controles, cantidad, talles, lista del equipo y mensaje.
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], P = window.plancha, taller = $("#taller");
+  const WA = "https://wa.me/5492236946790", LLAVE = "tunea2", TALLES = ["XS", "S", "M", "L", "XL", "XXL", "Niños"], quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PARES = [["#ffffff", "#ffc21a", "blanca y amarilla"], ["#18181b", "#e4343a", "negra y roja"], ["#ffc21a", "#ffffff", "amarilla y blanca"], ["#18181b", "#ffffff", "negra y blanca"], ["#ffffff", "#3fc4e8", "blanca y celeste"], ["#ff8a2a", "#ffffff", "naranja y blanca"]];
+  const BASE = [{ t: "corona", x: .5, y: .1, k: .1, g: -.08 }, { t: "rayas", x: .12, y: .9, k: .07, g: -.5 }, { t: "subraya", x: .5, y: .93, k: .26 }];
+  const NOMBRE_G = { estrella: "estrella", exclama: "signo de admiración", ola: "ola", rayas: "rayitas", corona: "corona", rayo: "rayo", corazon: "corazón", subraya: "subrayado" };
+  const vacio = () => ({ molde: false, l1: "", l2: "", tocado: false, par: 0, rem: "roja", gar: BASE, foto: null, cant: 1, talles: {}, lista: [], pegado: "", fecha: "", entrega: "Retiro en el local", localidad: "", nota: "" });
+  let S = vacio(), foto = null;
+  try { S = { ...S, ...JSON.parse(localStorage.getItem(LLAVE)) }; } catch { }
+  if (JSON.stringify(S.gar) === JSON.stringify(BASE)) S.gar = BASE;
+  const guarda = () => { try { localStorage.setItem(LLAVE, JSON.stringify(S)); } catch { try { localStorage.setItem(LLAVE, JSON.stringify({ ...S, foto: null })); } catch { } } };
+  const conGL = !!document.createElement("canvas").getContext("webgl2"); if (!conGL) taller.classList.add("sin-gl");
+
+  // ——— diseño
+  const mayus = t => t.trim().toLocaleUpperCase("es-AR");
+  const lineas = () => S.tocado ? [mayus(S.l1), mayus(S.l2)] : foto ? ["", ""] : ["TUNEALA", "VOS"];
+  // un renglón largo se parte en dos para que la letra no quede diminuta
+  function parte(t) { if (t.length <= 13) return t ? [t] : []; let c = -1; for (let i = t.indexOf(" "); i > 0; i = t.indexOf(" ", i + 1)) if (c < 0 || Math.abs(i - t.length / 2) < Math.abs(c - t.length / 2)) c = i; return c < 0 ? [t] : [t.slice(0, c), t.slice(c + 1)]; }
+  function aplica() { const [a, b] = lineas().map(parte), ls = [...a || [], ...b || []];
+    const fuerte = a.length && b.length ? b.map((_, i) => a.length + i) : ls.length > 1 ? [ls.length - 1] : [-1];
+    // si hay dibujos arriba o abajo (puntos de partida), la frase les deja lugar
+    const aire = !foto && S.gar !== BASE && S.molde && S.gar.length ? .11 : 0;
+    P.disena({ lineas: ls, color1: PARES[S.par][0], color2: PARES[S.par][1], fuerte, aire, garabatos: S.gar, foto }); marca(); pedido(); }
+  function marca() { $$("[data-rem]").forEach(b => b.setAttribute("aria-pressed", b.dataset.rem === S.rem)); $$("[data-par]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.par === S.par)); $("#sin-foto").hidden = !foto; $(".nota-f").hidden = !!foto; $("#borra-g").disabled = !S.gar.length; }
+  function remera(c) { S.rem = c; const [a] = PARES[S.par], antes = S.par; if (c === "blanca" && a === "#ffffff") S.par = 1; if (c === "negra" && a === "#18181b") S.par = 0; P.remera(c); if (antes !== S.par) aplica(); else { marca(); pedido(); } }
+  const cargaImg = src => new Promise((ok, mal) => { const i = new Image; i.onload = () => ok(i); i.onerror = mal; i.src = src; });
+
+  // ——— la remera dibujada en un canvas común (pila y vista del pedido)
+  const tela = new Image, tenida = {};
+  function teñida() { if (tenida[S.rem]) return tenida[S.rem]; const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = tela.width; c.height = tela.height; x.drawImage(tela, 0, 0); x.globalCompositeOperation = "multiply"; x.fillStyle = P.colores[S.rem]; x.fillRect(0, 0, c.width, c.height); if (S.rem === "negra") { x.globalCompositeOperation = "screen"; x.fillStyle = "#15151a"; x.fillRect(0, 0, c.width, c.height); } x.globalCompositeOperation = "destination-in"; x.drawImage(tela, 0, 0); return tenida[S.rem] = c; }
+  let estampa = null, turno = 0;
+  // la pila y la vista del pedido se dibujan recién cuando están por verse (no frenan la plancha)
+  const cerca = new Set, ojo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? cerca.add(e.target) : cerca.delete(e.target)); if (cerca.size) dibujos(); }, { rootMargin: "300px" }); ojo.observe($("#pila")); ojo.observe($("#vista"));
+  async function dibujos() { const n = ++turno; if (!cerca.size) return; if (!tela.src) { tela.onload = dibujos; tela.src = "a/remera-m.webp"; } if (!tela.width) return; const im = await cargaImg(P.imagen()); if (n !== turno) return; estampa = im; vista(); pila(); }
+  function prenda(x, X, Y, l, conEstampa) { x.drawImage(teñida(), X, Y, l, l); if (conEstampa && estampa) x.drawImage(estampa, X + l * .299, Y + l * .203, l * .402, l * .479); }
+  function vista() { const c = $("#vista"), x = c.getContext("2d"); x.clearRect(0, 0, 640, 640); x.shadowColor = "#0007"; x.shadowBlur = 30; x.shadowOffsetY = 16; x.drawImage(teñida(), -40, -40, 720, 720); x.shadowColor = "#0000"; if (estampa) x.drawImage(estampa, -40 + 720 * .299, -40 + 720 * .203, 720 * .402, 720 * .479); }
+  function pila() { const c = $("#pila"), x = c.getContext("2d"), n = Math.min(S.cant, 50); x.clearRect(0, 0, 640, 460); const cols = Math.ceil(n / 10), l = cols === 1 ? 430 : cols === 2 ? 340 : cols === 3 ? 260 : cols === 4 ? 210 : 180, paso = cols === 1 ? l : (640 - l) / (cols - 1), alto = Math.min(10, n), dy = cols === 1 ? 14 : 16;
+    x.shadowColor = "#0008"; x.shadowBlur = 12; x.shadowOffsetY = 7;
+    for (let k = 0; k < cols; k++) { const cuantas = Math.min(10, n - k * 10), X = cols === 1 ? (640 - l) / 2 : k * paso, base = (460 - l + (alto - 1) * dy) / 2; for (let i = 0; i < cuantas; i++) prenda(x, X + (i % 2 ? 3 : -3), base - i * dy, l, i === cuantas - 1); } }
+
+  // ——— cantidad y talles: con lista, mandan los de la lista
+  const grupo = t => !t ? "" : t.startsWith("Niños") ? "Niños" : t;
+  const hayLista = () => S.lista.length > 0;
+  const cantidad = () => hayLista() ? S.lista.length : S.cant;
+  const talles = () => { if (!hayLista()) return S.talles; const r = {}; S.lista.forEach(f => { const g = grupo(f.t); if (g) r[g] = (r[g] || 0) + 1; }); return r; };
+  const suma = t => Object.values(t).reduce((a, b) => a + b, 0);
+  function ponerCant(n) { S.cant = Math.max(1, Math.min(999, Math.round(+n) || 1)); let sobra = suma(S.talles) - S.cant; for (const t of [...TALLES].reverse()) { const q = Math.min(sobra, S.talles[t] || 0); if (q > 0) { S.talles[t] -= q; sobra -= q; } } cuentas(); }
+  function cuentas() { const n = cantidad(), t = talles(), L = hayLista(); if (L) S.cant = n;
+    if (document.activeElement !== $("#cant")) $("#cant").value = n; $("#cant").readOnly = L;
+    $$("#menos,#mas-r,[data-n]").forEach(b => b.disabled = L); $("#menos").disabled ||= n <= 1; $$("[data-n]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === n));
+    TALLES.forEach(k => { $(`[data-o="${k}"]`).textContent = t[k] || 0; $(`[data-t="${k}"][data-d="-1"]`).disabled = L || !t[k]; $(`[data-t="${k}"][data-d="1"]`).disabled = L || n >= 999 && suma(t) >= n; });
+    const f = n - suma(t), q = f === 1 ? "Falta 1 talle" : `Faltan ${f} talles`;
+    $("#faltan").textContent = L ? (f ? `${q} en tu lista.` : "Salen de tu lista. Están todos.") : f ? `${q} por repartir.` : "Talles completos.";
+    pedido(); }
+
+  // ——— lista pegada de WhatsApp
+  function talle(w) { const k = w.toUpperCase(); if (["XS", "S", "M", "L", "XL", "XXL"].includes(k)) return k; return { "2XL": "XXL", CHICO: "S", MEDIANO: "M", GRANDE: "L" }[k] || ""; }
+  function parsea(texto) { const filas = [];
+    for (let r of texto.split(/\r?\n/)) {
+      r = r.replace(/[\u200e\u200f\u202a-\u202e\ufe0f]/g, "").replace(/\p{Extended_Pictographic}/gu, " ")
+        .replace(/^\s*\[\d{1,2}[\/.]\d{1,2}[^\]]*\]\s*[^:]{1,40}:\s*/, "").replace(/^\s*\d{1,2}\/\d{1,2}\/\d{2,4},?\s+\d{1,2}:\d{2}[^-]*-\s*[^:]{1,40}:\s*/, "")
+        .replace(/^\s*[-•*·>]+\s*/, "").trim();
+      if (!r || /:$/.test(r)) continue;
+      const orden = r.match(/^\d{1,3}\s*[.)]\s+(.*)$/); if (orden && (/\d/.test(orden[1].replace(/(niñ\w*|nen\w*|talle)\s*\d+/gi, "")) || /^\d+\)/.test(r) || /^\d+\.\s+\p{L}{2}/u.test(r))) r = orden[1];
+      let t = "", num = "";
+      r = r.replace(/\b(?:niñ[oa]s?|nen[ea]s?|talle|t\.)\s*:?\s*(\d{1,2})\b/i, (_, e) => { t = "Niños " + e; return " "; });
+      r = r.replace(/(?:\b(?:n[°ºo]|num(?:ero)?|número)\.?\s*|#\s*)(\d{1,3})\b/i, (_, e) => { num = e; return " "; });
+      let w = r.split(/[\s,;:|\/()\[\]=_.*"–—-]+/).filter(Boolean);
+      if (!t) for (let i = w.length - 1; i >= 0; i--) { const q = talle(w[i]); if (q) { t = q; w.splice(i, 1); break; } }
+      if (!num) { const i = w.findIndex(x => /^\d{1,3}$/.test(x)); if (i >= 0) num = w.splice(i, 1)[0]; }
+      w = w.filter((x, i) => !/^(talle|talla|número|numero|nro|num)$/i.test(x));
+      if (!t && /\bniñ|\bnen[ea]/i.test(r)) { t = "Niños"; w = w.filter(x => !/^(niñ|nen)/i.test(x)); }
+      const n = w.join(" ").slice(0, 30);
+      if (n || num && t) filas.push({ n, num, t });
+    }
+    return filas.slice(0, 200); }
+  function fila(f, i) { const li = document.createElement("li"), ops = ["", ...TALLES]; if (f.t && !ops.includes(f.t)) ops.push(f.t);
+    li.innerHTML = `<input aria-label="Nombre ${i + 1}" data-c="n" maxlength="30" placeholder="Nombre"><input aria-label="Número ${i + 1}" data-c="num" inputmode="numeric" maxlength="3" placeholder="N.º"><select aria-label="Talle ${i + 1}" data-c="t">${ops.map(o => `<option value="${o}">${o || "Talle"}</option>`).join("")}</select><button type="button" aria-label="Sacar la fila ${i + 1}">×</button>`;
+    for (const c of ["n", "num", "t"]) { const e = li.querySelector(`[data-c=${c}]`); e.value = f[c]; e.addEventListener("input", () => { f[c] = e.value; e.classList.toggle("falta", c === "t" && !e.value); resumenL(); cuentas(); }); }
+    li.querySelector("select").classList.toggle("falta", !f.t);
+    li.querySelector("button").onclick = () => { S.lista.splice(i, 1); filas(); ($$("#filas button")[i] || $("#persona")).focus(); }; return li; }
+  function resumenL() { const n = S.lista.length, s = S.lista.filter(f => !f.t).length; $("#resumen-l").textContent = !n ? "" : `${n} ${n === 1 ? "persona" : "personas"} en la lista. ${s ? `Sin talle: ${s}.` : "Todas con talle."}`; $("#vaciar").hidden = !n; }
+  function filas() { $("#filas").replaceChildren(...S.lista.map(fila)); resumenL(); cuentas(); }
+
+  // ——— el mensaje
+  const fecha = f => f.split("-").reverse().join("/");
+  function texto() { const n = cantidad(), t = talles(), falta = n - suma(t), [a, b] = lineas(), dice = [a, b].filter(Boolean).join(" / "), g = [...new Set(S.gar.map(x => NOMBRE_G[x.t]))], r = TALLES.filter(k => t[k]).map(k => `${k}: ${t[k]}`);
+    return ["Hola! Quiero tunear " + (n === 1 ? "una remera." : "remeras."), `Cantidad: ${n}`, `Color de remera: ${S.rem}`, dice && `Dice: ${dice} (letra ${PARES[S.par][2]})`, g.length && `Dibujos: ${g.join(", ")}`, foto && "Lleva una foto mía.",
+      r.length && `Talles: ${r.join(" · ")}`, falta > 0 && `Talles por definir: ${falta}`, hayLista() && "Lista:\n" + S.lista.map((f, i) => `${i + 1}. ${[f.n || "(sin nombre)", f.num && "N.º " + f.num, f.t || "sin talle"].filter(Boolean).join(" · ")}`).join("\n"),
+      S.fecha && `La necesito para: ${fecha(S.fecha)}`, `Entrega: ${S.entrega === "Envío" ? "envío" + (S.localidad.trim() ? " a " + S.localidad.trim() : "") : "retiro en el local"}`, S.nota.trim() && `Nota: ${S.nota.trim()}`, "Te adjunto la imagen del diseño."].filter(Boolean).join("\n"); }
+  function pedido() { const t = texto(), n = cantidad(); $("#mensaje").textContent = t; $("#wa").href = WA + "?text=" + encodeURIComponent(t); $("#resumen").textContent = `${n} ${n === 1 ? "remera " + S.rem : "remeras " + S.rem + "s"}`; $$(".envio").forEach(e => e.hidden = S.entrega !== "Envío"); guarda(); clearTimeout(pedido.t); pedido.t = setTimeout(dibujos, 120); }
+
+  // ——— sonido: apagado hasta que lo piden
+  let ac = null, suena = false; const son = {};
+  $("#sonido").onclick = async e => { const b = e.currentTarget; suena = !suena; b.setAttribute("aria-pressed", suena); if (!suena) return; ac ||= new AudioContext(); ac.resume(); await Promise.all(["golpe", "vapor", "pela"].map(async n => { son[n] ||= await ac.decodeAudioData(await (await fetch(`a/${n}.mp3`)).arrayBuffer()); })); toca("pela"); };
+  function toca(n, v = 1) { if (!suena || !son[n]) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = son[n]; g.gain.value = v; s.playbackRate.value = .94 + Math.random() * .12; s.connect(g).connect(ac.destination); s.start(); }
+
+  // ——— pasos de la plancha
+  const GUIA = { arma: "Armala.", baja: "Quemando…", sube: "Quemando…", pela: "Despegá la película: tirá de una punta.", lista: "Quedó." };
+  let conTeclado = false;
+  function paso(f) { const antes = taller.dataset.f; taller.dataset.f = f; if (antes === f) return; const tenia = $(".panel").contains(document.activeElement) || conTeclado;
+    $("#guia").textContent = GUIA[f]; $(".armar").hidden = f !== "arma"; $(".frase").hidden = f !== "arma"; $(".proceso").hidden = !["baja", "sube", "pela"].includes(f); $(".calor").hidden = f === "pela"; $(".fin").hidden = f !== "lista"; $("#despegar").hidden = f !== "pela";
+    if (tenia && (f === "pela" || f === "lista")) $(f === "pela" ? "#despegar" : "#pedir").focus({ preventScroll: true });
+    if (f === "baja") (function calor() { const e = P.estado(); $(".calor i").style.transform = `scaleX(${e.fase === "baja" ? e.calor / 100 : 1})`; if (e.fase === "baja") requestAnimationFrame(calor); })(); }
+  addEventListener("plancha:cambia", e => { const d = e.detail; paso(d.fase); if (d.que === "apoya") { toca("golpe"); navigator.vibrate?.(25); } if (d.que === "sube") toca("vapor", .8); if (d.que === "tira") toca("pela", .7); if (d.que === "gira") { S.gar = P.diseno().garabatos; pedido(); } });
+  paso("arma");
+
+  // ——— controles
+  const menu = (si) => { $("#menu").hidden = !si; $("#menu-b").setAttribute("aria-expanded", si); };
+  $("#menu-b").onclick = () => menu($("#menu").hidden);
+  addEventListener("click", e => { if (!e.target.closest("#menu-b")) menu(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !$("#menu").hidden) { menu(false); $("#menu-b").focus(); } });
+  new IntersectionObserver(([e]) => { const si = e.intersectionRatio < .25; $(".barra").classList.toggle("ve", si); $(".barra").inert = !si; }, { threshold: [0, .25] }).observe(taller);
+  const ir = s => $(s).scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
+
+  P.listo.then(() => {
+    if (S.foto) cargaImg(S.foto).then(i => { foto = i; aplica(); }, () => { S.foto = null; });
+    $("#l1").value = S.l1; $("#l2").value = S.l2; P.remera(S.rem);
+    // en la primera visita la plancha ya trae el diseño pintado: no pintarlo dos veces
+    if (!S.tocado && !S.foto && S.par === 0 && S.gar === BASE) { marca(); pedido(); } else aplica();
+    for (const id of ["l1", "l2"]) { const e = $("#" + id); e.addEventListener("input", () => { if (S.gar === BASE) S.gar = []; S.tocado = true; S.l1 = $("#l1").value; S.l2 = $("#l2").value; aplica(); }); e.addEventListener("keydown", k => { if (k.key === "Enter") id === "l1" ? $("#l2").focus() : e.blur(); }); }
+    $$("[data-s]").forEach(b => b.onclick = () => $$("[data-s]").forEach(o => { o.setAttribute("aria-pressed", o === b); $("#s-" + o.dataset.s).hidden = o !== b; }));
+    $$("[data-rem]").forEach(b => b.onclick = () => remera(b.dataset.rem));
+    $$("[data-par]").forEach(b => b.onclick = () => { S.par = +b.dataset.par; aplica(); });
+    $$("[data-g]").forEach(b => b.onclick = () => { P.garabato(b.dataset.g); S.gar = P.diseno().garabatos; marca(); pedido(); });
+    $("#borra-g").onclick = () => { S.gar = S.gar.slice(0, -1); aplica(); };
+    taller.querySelector("canvas").addEventListener("pointerup", () => setTimeout(() => { S.gar = P.diseno().garabatos; pedido(); }));
+    $("#foto-in").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; const u = URL.createObjectURL(f);
+      try { const i = await cargaImg(u), k = Math.min(1, 900 / Math.max(i.width, i.height)), c = document.createElement("canvas"); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); S.foto = c.toDataURL("image/webp", .82); foto = await cargaImg(S.foto); aplica(); }
+      catch { $("#guia").textContent = "Esa foto no abre. Probá con otra."; } URL.revokeObjectURL(u); };
+    $("#sin-foto").onclick = () => { foto = S.foto = null; aplica(); $("#foto-in").focus(); };
+    $("#bajar").disabled = false; if (!conGL) $("#bajar").textContent = "Listo, pedirla";
+    $("#bajar").onclick = e => { document.activeElement?.blur(); conTeclado = e.detail === 0; if (conGL) P.planchar(); else { paso("lista"); if (conTeclado) $("#pedir").focus(); } };
+    $("#despegar").onclick = () => P.despegar();
+    $("#cambiar").onclick = () => { if (conGL) P.arma(); paso("arma"); if (conTeclado) $("#bajar").focus(); };
+    $("#pedir").onclick = () => ir("#pedido");
+    $$("[data-para]").forEach(b => b.onclick = () => { const m = MOLDES[b.dataset.para]; Object.assign(S, { molde: true, l1: m[0], l2: m[1], tocado: true, par: m[3], gar: m[4].map(([t, x, y, k, g]) => ({ t, x, y, k, g })), foto: null }); foto = null; $("#l1").value = m[0]; $("#l2").value = m[1]; S.rem = m[2]; P.remera(m[2]); aplica(); paso("arma"); ir("#taller"); $("#bajar").focus({ preventScroll: true }); });
+
+    $$("[data-t]").forEach(b => b.onclick = () => { const t = b.dataset.t; S.talles[t] = Math.max(0, (S.talles[t] || 0) + +b.dataset.d); S.cant = Math.max(S.cant, suma(S.talles)); cuentas(); });
+    $("#menos").onclick = () => ponerCant(S.cant - 1); $("#mas-r").onclick = () => ponerCant(S.cant + 1);
+    $$("[data-n]").forEach(b => b.onclick = () => ponerCant(b.dataset.n));
+    $("#cant").oninput = e => { if (e.target.value && !e.target.readOnly) ponerCant(e.target.value); }; $("#cant").onblur = e => e.target.value = cantidad();
+
+    $("#pegado").value = S.pegado; $("#pegado").oninput = e => { S.pegado = e.target.value; guarda(); };
+    $("#ordenar").onclick = () => { const n = parsea($("#pegado").value); if (!n.length) { $("#resumen-l").textContent = "Pegá primero la lista, un nombre por renglón."; return $("#pegado").focus(); } S.lista.push(...n); S.pegado = $("#pegado").value = ""; filas(); };
+    $("#persona").onclick = () => { S.lista.push({ n: "", num: "", t: "" }); filas(); $$("#filas input[data-c=n]").at(-1).focus(); };
+    $("#vaciar").onclick = () => { if (!confirm("¿Borrar toda la lista?")) return; S.lista = []; S.cant = Math.max(1, S.cant); filas(); };
+
+    const hoy = new Date; $("#fecha").min = new Date(hoy - hoy.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    for (const id of ["fecha", "nota", "localidad"]) { $("#" + id).value = S[id]; $("#" + id).addEventListener("input", e => { S[id] = e.target.value; pedido(); }); }
+    $$("[name=entrega]").forEach(r => { r.checked = r.value === S.entrega; r.onchange = () => { S.entrega = r.value; pedido(); }; });
+    $("#form").onsubmit = e => e.preventDefault();
+    $("#bajar-img").onclick = () => { const a = document.createElement("a"); a.href = P.imagen(); a.download = "mi-estampa.png"; document.body.append(a); a.click(); a.remove(); $("#aviso").textContent = "Listo. Adjuntala en el chat."; };
+    $("#copiar").onclick = async () => { try { await navigator.clipboard.writeText(texto()); $("#aviso").textContent = "Mensaje copiado."; } catch { getSelection().selectAllChildren($("#mensaje")); $("#aviso").textContent = "Quedó marcado: copialo desde el menú."; } };
+
+    filas();
+  });
+  // puntos de partida: renglón 1, renglón 2, remera, par de letra, dibujos
+  const MOLDES = {
+    cumple: ["Hoy cumplo", "yo", "violeta", 0, [["estrella", .12, .1, .09, -.2], ["estrella", .88, .14, .07, .3], ["rayas", .5, .93, .08, 3.14]]],
+    equipo: ["Los pibes", "del barrio", "negra", 0, [["rayo", .5, .1, .11, .1], ["subraya", .5, .92, .26, 0]]],
+    local: ["Tu local", "acá", "verde", 2, [["subraya", .5, .88, .28, 0]]],
+    egre: ["Egresados", "2027", "blanca", 1, [["corona", .5, .1, .11, 0], ["estrella", .12, .9, .07, -.3], ["estrella", .88, .9, .07, .3]]],
+    viaje: ["Nos vamos", "al mar", "naranja", 3, [["ola", .5, .91, .2, 0], ["exclama", .9, .1, .08, .25]]]
+  };
+
+  // ——— abierto ahora, con la hora de Argentina
+  const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" })), si = d.getDay() > 0 && d.getHours() >= 10 && d.getHours() < 21;
+  $("#abierto").textContent = si ? "Abierto ahora, hasta las 21." : "Cerrado ahora. Lunes a sábados de 10 a 21."; $("#abierto").classList.toggle("si", si);
+})();
+</script>
+</body>
+</html>
