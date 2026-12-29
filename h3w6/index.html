@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>El Relincho, cabalgatas en Cariló (muestra)</title>
+<meta name="description" content="Cabalgatas en Cariló, por el bosque y la playa. Elegí la hora del sol, mirá el camino y los caballos, y pedí tu salida por WhatsApp.">
+<meta property="og:title" content="¿A qué hora salimos?">
+<meta property="og:description" content="El Relincho, cabalgatas en Cariló. Muestra de Abrimos.">
+<meta property="og:image" content="https://fran-valentin.github.io/muestras/h3w6/a/portada.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23a92f0d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffd15c'/%3E%3Cpath d='M16 3v5M16 24v5M3 16h5M24 16h5M7 7l3.5 3.5M21.5 21.5 25 25M25 7l-3.5 3.5M10.5 21.5 7 25' stroke='%23ffd15c' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="a/gotisch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="a/grenze.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="a/ida-v.webp" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="a/ida-h.webp" media="(min-aspect-ratio:1/1)">
+<style>@font-face{font-family:Gotisch;src:url(a/gotisch.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Grenze;src:url(a/grenze.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--fondo:#f3cfc4;--tinta:#2b1b35;--boton:#2b1b35;--letra:#fff;--cielo:#2b1b35}
+[data-luz=dia]{--fondo:#f3dfae;--tinta:#17352b;--boton:#17352b;--letra:#fff;--cielo:#17352b}
+[data-luz=tarde]{--fondo:#a92f0d;--tinta:#fff1d6;--boton:#ffd15c;--letra:#3a1206;--cielo:#fff1d6}
+#portada{position:relative;height:calc(100svh - 206px);min-height:500px;max-height:1000px;overflow:hidden;background:#caa;isolation:isolate;--x:200px;--y:300px;--hor:400px;--baja:1;--alba:1;--tarde:0}
+.cielo,.pano,.pano img,.recorte{position:absolute;left:0;top:0}.cielo{inset:0;overflow:hidden}.pano{will-change:transform}.pano img{width:100%;height:100%;object-fit:fill}
+.pano .alba{opacity:var(--alba)}.pano .tarde{opacity:var(--tarde)}
+.recorte{right:0;height:var(--hor);overflow:hidden}.recorte i,.brillo{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none}
+.disco{width:72px;height:72px;transform:translate(calc(var(--x) - 36px),calc(var(--y) - 36px));background:radial-gradient(circle,#fff 0 38%,#fff6d8 52%,#ffd98aa0 64%,#ffc35a00 72%)}
+.disco{opacity:var(--baja)}.disco.alto{opacity:calc(1 - var(--baja));width:150px;height:150px;transform:translate(calc(var(--x) - 75px),calc(var(--y) - 75px));background:radial-gradient(circle,#fff 0 24%,#fffdf6d0 32%,#fff6dc70 48%,#fff0 70%)}
+.halo{width:620px;height:620px;transform:translate(calc(var(--x) - 310px),calc(var(--y) - 310px));background:radial-gradient(circle,#fff3cfd0,#ffd68a70 16%,#ffb45a2e 38%,#ff9a3a00 68%);mix-blend-mode:screen;opacity:calc(.45 + var(--baja)*.4)}
+.brillo{width:150px;height:42%;top:calc(56% + var(--tarde)*5%);border-radius:0;transform:translateX(calc(var(--x) - 75px));background:radial-gradient(50% 60% at 50% 0,#ffe3a8c0,#ffc46a00);mix-blend-mode:screen;opacity:calc(var(--baja)*(1 - var(--tarde))*.8)}
+#tropilla{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dice{position:absolute;left:clamp(18px,4vw,64px);right:18px;top:clamp(16px,3.4vh,40px);color:var(--cielo);transition:color .5s;pointer-events:none;z-index:2}
+.dice h2{font:700 clamp(50px,8.2vw,132px)/.84 Gotisch,Georgia,serif;margin:0;letter-spacing:-.01em;max-width:7.2em;text-wrap:balance}
+#lectura{font:600 clamp(19px,1.7vw,26px)/1.25 Grenze,Georgia,serif;margin:.7em 0 0;max-width:22em}
+.astro{position:absolute;left:0;top:0;width:88px;height:88px;z-index:3;will-change:transform;pointer-events:none}
+#sol{position:absolute;inset:0;width:88px;height:88px;pointer-events:auto;padding:0;border:0;background:none;border-radius:50%;cursor:grab;touch-action:pan-y}.agarrado #sol{cursor:grabbing}
+#sol::before{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid #fff;opacity:.85;animation:late 2.4s ease-out infinite}.usado #sol::before{display:none}@keyframes late{0%{transform:scale(.7);opacity:0}30%{opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.astro span{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font:700 17px/1 Grenze,Georgia,serif;color:#1d1016;background:#fffaf0;padding:7px 11px 8px;border-radius:3px;transition:opacity .3s}.usado .astro span{opacity:0}
+#sol:focus-visible{outline:3px solid #fff;outline-offset:-6px;box-shadow:0 0 0 6px #1d1016}
+.nombres button{position:absolute;padding:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;z-index:1;-webkit-tap-highlight-color:transparent}
+.nombres button[hidden]{display:none}.nombres b{font:700 clamp(27px,2.7vw,42px)/1 Gotisch,Georgia,serif;color:#fff6e4;text-shadow:0 1px 10px #1008,0 0 2px #1008}
+.nombres button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media(max-height:480px) and (orientation:landscape){#portada{min-height:300px;height:calc(100svh - 110px)}.dice h2{font-size:42px;max-width:4.8em}.dice #lectura{font-size:17px;margin-top:.3em}.nombres b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#sol::before{animation:none}}
+</style>
+<style>#montar{position:relative;height:max(540px,calc(100svh - 92px));overflow:hidden;background:#2b2115;color:#fff;isolation:isolate;-webkit-user-select:none;user-select:none}
+#montar .mundo{position:absolute;inset:0;will-change:transform;transform:scale(1.13)}
+#montar .foto,#montar .camino{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+#montar .camino{opacity:0}#montar .camino.listo{opacity:1}
+#montar canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* oscurece sólo donde van las letras y los botones */
+#montar .sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#160e05a8,#160e0552 20%,#160e0500 36%),linear-gradient(#160e0500 60%,#160e0573 78%,#160e058c);transition:opacity .6s}
+#montar h1,#montar .lugar,#montar .elegir button,#montar .ruido{text-shadow:0 0 3px #160e05,0 0 7px #160e05,0 0 12px #160e05e6,0 1px 18px #160e05b3}
+#montar .cartel{position:absolute;left:0;right:0;top:clamp(14px,4svh,48px);padding:0 var(--lado);text-align:center;pointer-events:none}
+#montar h1{font:700 clamp(52px,min(10vw,15svh),148px)/.9 Gotisch,Georgia,serif;text-wrap:balance;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#montar .lugar{margin-top:.5em;font-size:clamp(20px,2vw,27px);line-height:1.2;font-weight:600}
+#montar.andando h1{opacity:0;transform:translateY(-24px)}
+#montar.andando .lugar{font:700 clamp(30px,4.6vw,56px)/1 Gotisch,Georgia,serif;transform:translateY(calc(-1 * clamp(56px,min(10vw,15svh),148px)))}
+#montar .mandos{position:absolute;left:0;right:0;bottom:clamp(14px,3svh,30px);display:grid;justify-items:center;gap:14px;padding:0 12px}
+#montar .elegir{display:flex;gap:clamp(4px,1.4vw,22px);transition:opacity .4s}
+#montar .elegir button{display:grid;justify-items:center;gap:4px;min-width:80px;padding:4px 2px;font-size:18px;font-weight:600;line-height:1.1;color:#fff;border-radius:4px}
+#montar .elegir i{width:58px;height:58px;border-radius:50%;background:#e8d3ab center/cover;box-shadow:0 0 0 2px #ffffff80;transition:box-shadow .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+#montar .elegir [aria-pressed=true]{background:none;color:#fff}#montar .elegir [aria-pressed=true] i{box-shadow:0 0 0 4px #ffc46b;transform:scale(1.08)}
+#montar.andando .elegir{opacity:0;visibility:hidden}
+#galope{display:grid;align-content:center;width:min(100%,430px);min-height:72px;padding:10px 24px;border-radius:4px;background:#ffc46b;color:#22180b;line-height:1.1;touch-action:none;-webkit-touch-callout:none;transition:transform .15s,background-color .2s}
+#galope b{font-size:25px;font-weight:700}#galope span{font-size:19px}#galope span:empty{display:none}
+#galope.si{transform:scale(.965);background:#ffdca1}
+#montar .fin{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+#montar .fin .boton{min-height:60px;padding:12px 28px;background:#ffc46b;color:#22180b;font-size:22px}
+#montar .otra{min-height:60px;padding:12px 24px;border:2px solid #fff;border-radius:3px;font-size:21px;font-weight:600;color:#fff}
+#montar .ruido{position:absolute;right:12px;bottom:0;min-height:44px;padding:6px 10px;font-size:18px;font-weight:600;color:#fff}
+#montar .ruido[aria-pressed]{background:none;color:#fff}
+#montar :focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:699px){#montar .ruido{position:static;margin:-8px 0 -10px}#montar .elegir button{min-width:0;width:23vw;max-width:96px}#montar .elegir i{width:54px;height:54px}}
+@media(max-height:520px){#montar{height:max(280px,calc(100svh - 92px))}#montar .cartel{top:8px;text-align:left}#montar h1{font-size:44px}#montar .lugar{font-size:18px;margin-top:.2em}#montar .mandos{gap:8px;bottom:8px}#montar .elegir i{width:40px;height:40px}#montar .elegir button{font-size:17px;min-width:74px}#galope{min-height:52px;padding:6px 20px}#galope b{font-size:20px}#galope span{display:none}#montar .ruido{position:absolute;margin:0}#montar.andando .lugar{transform:translateY(-44px)}}
+@media(prefers-reduced-motion:reduce){#montar h1,#montar .elegir,#galope{transition:none}#montar.andando h1{opacity:1;transform:none}#montar.andando .lugar{transform:none;font:600 22px/1.2 Grenze,Georgia,serif}}
+</style>
+<style>:root{--lado:clamp(18px,5vw,80px);--aire:clamp(64px,9vw,136px);--barra:114px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--fondo);color:var(--tinta);font:400 clamp(19px,1.5vw,22px)/1.4 Grenze,Georgia,serif;overflow-x:clip;transition:background-color .6s,color .6s;-webkit-tap-highlight-color:transparent}
+h2,h3,legend,.grande,.marca{font-family:Gotisch,Georgia,serif;font-weight:700;line-height:.9;text-wrap:balance}
+h2{font-size:clamp(44px,7vw,96px)}h3{font-size:clamp(32px,3vw,44px);line-height:1}
+.grande{font-size:clamp(28px,3.4vw,44px);line-height:1.1}
+p{text-wrap:pretty}ul{list-style:none}img{display:block;max-width:100%}
+a{color:inherit}button,input,output{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+[hidden]{display:none!important}fieldset{border:0}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.nota{font-size:18px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:3px;background:var(--boton);color:var(--letra);font-weight:700;line-height:1.15;text-align:center;text-decoration:none;transition:transform .12s}
+.boton:active{transform:scale(.97)}
+.link{min-height:44px;padding:8px 4px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.grupo{display:flex}
+.grupo button{min-height:44px;padding:6px 16px;border:2px solid var(--tinta);font-weight:600;line-height:1.15;font-size:19px}
+.grupo button+button{border-left-width:0}.grupo button:first-child{border-radius:3px 0 0 3px}.grupo button:last-child{border-radius:0 3px 3px 0}
+[aria-pressed=true]{background:var(--boton);color:var(--letra)}
+
+#cinta{height:28px;line-height:28px;padding:0 8px;background:var(--tinta);color:var(--fondo);font-size:17px;text-align:center;white-space:nowrap;overflow:hidden}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(8px,2.2vw,34px);height:64px;padding:0 var(--lado);background:var(--fondo);transition:background-color .6s}
+.marca{display:flex;align-items:center;flex:none;min-height:48px;font-size:clamp(27px,3vw,36px);text-decoration:none;white-space:nowrap}
+#menu{display:flex;gap:clamp(14px,2.2vw,34px);margin-left:auto}#menu a{padding:10px 0;font-size:19px;font-weight:600;text-decoration:none;white-space:nowrap}#menu a:hover{text-decoration:underline;text-underline-offset:6px}
+header .boton{min-height:44px;padding:6px 16px;font-size:18px;white-space:nowrap}
+#abremenu{display:none;margin-left:auto;min-height:44px;min-width:52px;font-weight:600;font-size:18px}
+@media(max-width:899px){
+ #abremenu{display:block}
+ #menu{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;padding:4px var(--lado) 14px;background:var(--fondo);border-bottom:3px solid var(--tinta)}
+ header.menu #menu{display:flex}#menu a{min-height:48px;display:flex;align-items:center}
+}
+
+@media(max-width:419px){header{padding:0 10px;gap:6px}.marca{font-size:25px}header .boton{padding:6px 10px;font-size:17px}#abremenu{font-size:17px}}
+
+/* sin esto, al arrastrar el sol con el mouse el navegador se lleva la foto de atrás y corta el arrastre */
+#portada .cielo{pointer-events:none;-webkit-user-select:none;user-select:none}
+/* el título no tiene que quedar debajo del sol */
+@media(min-height:481px){#portada .dice h2{font-size:clamp(50px,min(8.2vw,11svh),132px)}}
+@media(max-height:699px) and (orientation:portrait){#portada .dice{top:8px}#portada .dice h2{font-size:42px}#portada .dice #lectura{font-size:18px;margin-top:.4em}#portada .nombres b{font-size:17px}}
+@media(max-height:480px) and (orientation:landscape){#portada .dice{top:6px}}
+
+/* portada: cinta 28 + cabecera 64 + barra */
+@media(min-height:481px),(orientation:portrait){#portada{height:calc(100svh - 92px - var(--barra));min-height:340px}}
+#barra{display:flex;align-items:center;justify-content:space-between;gap:12px clamp(16px,2.6vw,40px);min-height:var(--barra);padding:8px var(--lado)}
+#barra p{flex:1;font-weight:600;line-height:1.25;max-width:21em}#barra p span{display:inline-block}
+#barra .grupo button{min-height:50px}#quiero{min-width:13.2em;white-space:nowrap}
+@media(max-width:999px){#barra{flex-wrap:wrap;align-content:center;gap:8px 16px}#barra p{flex:1 0 100%;max-width:none}#barra .grupo{flex:1}#barra .grupo button{flex:1}}
+@media(max-width:599px){:root{--barra:150px}
+ #barra{gap:6px;height:var(--barra);padding:4px 14px}#barra p{font-size:17px;line-height:1.2}
+ #barra .grupo{flex:1 0 100%}#barra .grupo button,#quiero{min-height:46px}#quiero{width:100%}}
+
+#salidas{padding:var(--aire) 0 0}
+.cabeza{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;padding:0 var(--lado);margin-bottom:28px}
+.recorrido{position:relative}
+.mapa{position:relative;aspect-ratio:1600/893;overflow:hidden}
+.giro{position:absolute;inset:0}.giro img,.giro svg{position:absolute;inset:0;width:100%;height:100%}
+#huellas path{fill:none;stroke-linecap:round;stroke-linejoin:round}#huellas .borde{stroke:#2a1608;stroke-width:8}#huellas .crema{stroke:#fff6e4;stroke-width:4}
+#huellas g.sale{animation:huella .2s both}@keyframes huella{from{opacity:0}}
+#paradas button{position:absolute;left:var(--x);top:var(--y);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px solid #2a1608;background:#fff6e4;color:#2a1608;font:700 24px/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums;transition:transform .15s}
+#paradas button[aria-pressed=true]{background:var(--boton);color:var(--letra);border-color:#fff6e4;transform:scale(1.18)}
+#paradas button:focus-visible{outline:4px solid #fff;box-shadow:0 0 0 8px #2a1608}
+#parada{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px var(--lado) 0}
+#parada img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px}#parada h3{margin-bottom:6px}
+@media(min-width:700px) and (max-width:999px){#parada{grid-template-columns:1.2fr 1fr;align-items:center;gap:28px}}
+@media(min-width:1000px){#parada{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:27%;padding:12px;background:var(--fondo);border-radius:3px;transition:background-color .6s}}
+@media(max-width:699px) and (orientation:portrait){
+ .mapa{aspect-ratio:893/1600}
+ .giro{inset:auto;left:100%;top:0;width:179.171%;height:55.8125%;transform-origin:0 0;transform:rotate(90deg)}
+ #paradas button{left:var(--cx);top:var(--cy)}
+}
+.pie-camino{padding:20px var(--lado) 0;font-size:18px}
+
+#caballos{padding:var(--aire) var(--lado) 0;border-bottom:8px solid var(--tinta)}
+#nombres{display:flex;flex-wrap:wrap;gap:4px clamp(16px,3vw,48px);margin-top:28px}
+#nombres button{position:relative;min-height:48px;min-width:48px;padding:2px 0 8px;font:700 clamp(36px,6.4vw,104px)/1 Gotisch,Georgia,serif;border-bottom:6px solid transparent}
+#nombres button[aria-current=true]{border-bottom-color:var(--tinta)}
+#nombres button.elegido{background:var(--boton);color:var(--letra);padding-inline:.18em;border-radius:3px}
+.corral{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px clamp(20px,4vw,64px);margin-top:32px;align-items:end}
+.ficha{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-bottom:40px;align-self:center}
+#c-pelo{font-size:clamp(22px,2vw,28px);margin-top:6px}
+.piso{align-self:end}.piso img{width:100%;height:auto;max-height:78svh;object-fit:contain;object-position:50% 100%;margin-bottom:-4px}
+@media(max-width:799px){.corral{grid-template-columns:minmax(0,1fr);margin-top:24px}.ficha{padding-bottom:0}}
+
+#ropa{padding:var(--aire) var(--lado) 0}.bajada{margin-top:14px}
+.tendido{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);margin-top:32px;align-items:start}
+.manta{position:relative;container-type:inline-size}.manta>picture>img{width:100%;height:auto;border-radius:3px}
+#marcas button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;min-height:46px;min-width:46px;padding:6px 12px 6px 8px;border-radius:3px;background:var(--fondo);color:var(--tinta);border:2px solid var(--tinta);font-weight:700;font-size:19px;white-space:nowrap;line-height:1.1}
+.tilde{flex:none;display:grid;place-items:center;width:28px;height:28px;border:2px solid currentColor;border-radius:3px;font-size:18px;line-height:1;font-variant-numeric:lining-nums;font-weight:700}
+[aria-pressed=true] .tilde::after{content:"✓"}[aria-pressed=true] .tilde b{display:none}.tilde b{font-weight:700}
+#marcas .tilde b{display:none}
+#marcas button[aria-pressed=true]{background:var(--boton);color:var(--letra);border-color:var(--letra)}
+#marcas button.apagada,#prendas .apagada{border-style:dashed}
+#marcas button:focus-visible{outline:4px solid #fff;box-shadow:0 0 0 8px #111}
+#prendas{display:grid;gap:8px}
+#prendas button{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;width:100%;min-height:56px;padding:8px 12px;text-align:left;border:2px solid var(--tinta);border-radius:3px;line-height:1.25;align-content:center}
+#prendas .tilde{grid-row:1/3;align-self:center}#prendas strong{font-size:21px}#prendas span.dice-r{font-size:18px}
+@container (max-width:760px){#marcas button{padding:0;justify-content:center;width:46px;border-radius:50%}#marcas .n{display:none}#marcas .tilde{border:0}#marcas button:not([aria-pressed=true]) .tilde b{display:block}}
+@media(max-width:999px){.tendido{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:600px) and (max-width:999px){#prendas{grid-template-columns:1fr 1fr}}
+#falta{margin-top:28px}
+
+#turno{padding:var(--aire) var(--lado);display:grid;gap:36px;max-width:1320px}
+legend{font-size:clamp(32px,3vw,42px);margin-bottom:16px;float:left;width:100%}legend+*{clear:left}
+.bloques{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 56px;align-items:start}
+.bloques .grupo+.grupo{margin-top:14px}#turno .grupo button{flex:1;min-height:52px;padding-inline:6px}
+.cuantos{display:flex;flex-wrap:wrap;gap:16px clamp(18px,4vw,32px)}.contador>span{display:block;font-weight:700;margin-bottom:6px}
+.paso{display:flex;align-items:center;border:2px solid var(--tinta);border-radius:3px}.paso button{width:50px;height:52px;font-size:30px;line-height:1}.paso output{width:50px;text-align:center;font-weight:700;font-size:28px;font-variant-numeric:lining-nums}
+#edades{display:flex;flex-wrap:wrap;gap:12px}#edades:not(:empty){margin-top:16px}
+#edades label{display:grid;gap:4px;font-size:18px}#edades input{width:92px;height:50px;border:2px solid var(--tinta);border-radius:3px;background:#fffdf7;color:#1d1016;text-align:center;font-weight:700;font-size:24px;font-variant-numeric:lining-nums}
+#edades input::placeholder{color:#5b4c52}
+[role=switch]{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:16px;font-weight:600;text-align:left}
+[role=switch] i{flex:none;position:relative;width:54px;height:30px;border:2px solid var(--tinta);border-radius:3px}
+[role=switch] i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:var(--tinta);transition:transform .18s}
+[role=switch][aria-checked=true] i{background:var(--boton)}[role=switch][aria-checked=true] i::after{transform:translateX(24px);background:var(--letra)}
+#dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+#dias button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:2px solid var(--tinta);border-radius:3px;font-variant-numeric:lining-nums;line-height:1.1}
+#dias strong{font-size:22px}#dias svg{width:100%;max-width:130px;height:auto;overflow:visible}
+#dias .horario{display:flex;justify-content:space-between;width:100%;max-width:132px;font-size:17px}
+@media(min-width:1180px){#dias{grid-template-columns:repeat(7,1fr)}}
+.sueltos{display:flex;flex-wrap:wrap;gap:8px}.sueltos button{min-width:84px;min-height:50px;border:2px solid var(--tinta);border-radius:3px;font-weight:700;font-variant-numeric:lining-nums}
+#espera{font-variant-numeric:lining-nums;font-weight:600}#espera:not(:empty){margin-bottom:8px}
+.aviso{font-weight:700;font-size:20px}.aviso:not(:empty){margin-top:10px;padding-left:12px;border-left:6px solid var(--tinta)}
+.resumen{border-top:4px solid var(--tinta);padding-top:28px;display:grid;gap:20px}#frase{font-variant-numeric:lining-nums;max-width:28em}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+@media(max-width:799px){.bloques{grid-template-columns:minmax(0,1fr)}.acciones .boton{width:100%}}
+
+#donde>picture>img{width:100%;height:clamp(260px,48vw,680px);object-fit:cover;object-position:50% 70%}
+.datos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;padding:40px var(--lado) 0}
+.datos h2{margin-bottom:18px}.datos .boton{margin-top:22px}.datos li{font:700 clamp(28px,3vw,42px)/1.1 Gotisch,Georgia,serif;margin-top:18px}
+@media(max-width:799px){.datos{grid-template-columns:minmax(0,1fr)}}
+
+#preguntas{padding:var(--aire) var(--lado);max-width:1100px}#preguntas h2{margin-bottom:28px}
+details{border-top:2px solid var(--tinta)}details:last-child{border-bottom:2px solid var(--tinta)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 0;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:32px;line-height:1}[open] summary::after{content:"−"}
+details p{padding:0 0 20px;max-width:34em}
+
+footer{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding:32px var(--lado) 48px;border-top:4px solid var(--tinta);font-size:18px}footer p{max-width:38em}
+#toast{position:fixed;left:50%;bottom:16px;z-index:30;display:flex;align-items:center;gap:18px;width:max-content;max-width:calc(100vw - 24px);padding:8px 16px;background:var(--tinta);color:var(--fondo);border-radius:3px;transform:translate(-50%,12px);opacity:0;visibility:hidden;transition:transform .2s,opacity .2s,visibility .2s}
+#toast.si{transform:translate(-50%,0);opacity:1;visibility:visible}#toast .link:focus-visible{outline-color:var(--fondo)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* huellas llenas, como casco en la arena */
+#huellas .borde{fill:#2a1a10;stroke:#2a1a10;stroke-width:3.5}#huellas .crema{fill:#fff6e4;stroke:none}
+/* en celu el caballo va pegado a los nombres, para verlo cambiar */
+@media(max-width:899px){#caballos{border-bottom:0;padding-bottom:var(--aire)}.corral{display:flex;flex-direction:column;align-items:stretch}.corral .piso{order:-1;border-bottom:8px solid var(--tinta);margin:20px calc(var(--lado)*-1) 24px;padding:0 var(--lado)}.corral .ficha{padding-bottom:0}}
+@media(max-width:899px){.corral .ficha{padding:0}}
+@media(min-width:700px) and (max-width:1099px){#dias{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1180px){#dias{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<p id="cinta">Muestra de Abrimos. No es la página oficial.</p>
+<header>
+  <a class="marca" href="#montar">El Relincho</a>
+  <button id="abremenu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Secciones">
+    <a href="#salidas">Las salidas</a><a href="#caballos">Los caballos</a><a href="#ropa">Qué ponerse</a><a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton" href="#turno">Pedir una salida</a>
+</header>
+<main>
+<section id="montar" aria-label="Subite a un caballo"></section>
+<section id="portada"></section>
+<div id="barra">
+  <p>Cabalgatas en Cariló. <span>4,7 en Google, con 325 opiniones.</span></p>
+  <div class="grupo" role="group" aria-label="Hora de la salida">
+    <button type="button" data-luz-a="alba">Amanecer</button><button type="button" data-luz-a="dia">De día</button><button type="button" data-luz-a="tarde">Atardecer</button>
+  </div>
+  <a id="quiero" class="boton" href="#turno">Quiero ir al amanecer</a>
+</div>
+
+<section id="salidas" aria-labelledby="t-salidas">
+  <div class="cabeza"><h2 id="t-salidas">El camino</h2>
+    <div class="grupo" role="group" aria-label="Qué salida"><button type="button" data-camino="bosque">Por el bosque</button><button type="button" data-camino="playa">Bosque y playa</button></div>
+  </div>
+  <div class="recorrido">
+    <div class="mapa">
+      <div class="giro">
+        <picture><source media="(max-width:699px)" srcset="a/arriba-c.webp"><img src="a/arriba.webp" width="2000" height="1116" loading="lazy" alt="Vista desde arriba: el bosque, los médanos y el mar"></picture>
+        <svg viewBox="0 0 1600 893" preserveAspectRatio="none" aria-hidden="true"><path id="traza" fill="none"/><g id="huellas"></g></svg>
+      </div>
+      <div id="paradas" role="group" aria-label="Paradas del camino"></div>
+    </div>
+    <figure id="parada" aria-live="polite">
+      <img src="a/huellas.webp" width="1200" height="896" loading="lazy" alt="">
+      <figcaption><h3></h3><p></p></figcaption>
+    </figure>
+  </div>
+  <div class="pie-camino"><p>Foto y camino de ejemplo. Va el recorrido de verdad, dibujado con Luis.</p><p>Cuánto dura y cuánto sale: consultá.</p></div>
+</section>
+
+<section id="caballos" aria-labelledby="t-caballos">
+  <h2 id="t-caballos">¿Quién te lleva?</h2>
+  <ul id="nombres"></ul>
+  <div class="corral">
+    <div class="ficha">
+      <div aria-live="polite"><h3 id="c-nombre"></h3><p id="c-pelo"></p></div>
+      <button type="button" class="boton" id="c-voy"></button>
+      <p id="c-van"></p>
+      <p class="nota">Fotos de ejemplo: acá va la de cada uno. Quién lleva a quién lo decide Luis cuando los ve.</p>
+    </div>
+    <div class="piso"><img id="c-foto" src="a/h-chimango.webp" width="760" height="565" loading="lazy" alt=""></div>
+  </div>
+</section>
+
+<section id="ropa" aria-labelledby="t-ropa">
+  <h2 id="t-ropa">¿Qué me pongo?</h2>
+  <p class="bajada" id="r-luz"></p>
+  <div class="tendido">
+    <div class="manta">
+      <picture><source media="(max-width:699px)" srcset="a/ropa-c.webp"><img src="a/ropa.webp" width="1500" height="1120" loading="lazy" alt="Sobre una manta: vaquero, zapatillas, gomita de pelo, sombrero, protector y campera"></picture>
+      <div id="marcas"></div>
+    </div>
+    <ul id="prendas"></ul>
+  </div>
+  <p id="falta" class="grande" aria-live="polite"></p>
+</section>
+
+<section id="turno" aria-labelledby="t-turno">
+  <h2 id="t-turno">¿Cuándo vienen?</h2>
+  <div class="bloques">
+    <fieldset><legend>Quiénes</legend>
+      <div class="cuantos">
+        <div class="contador"><span id="l-grandes">Grandes</span><div class="paso" role="group" aria-labelledby="l-grandes"><button type="button" data-mas="grandes" data-n="-1" aria-label="Un grande menos">−</button><output id="n-grandes">2</output><button type="button" data-mas="grandes" data-n="1" aria-label="Un grande más">+</button></div></div>
+        <div class="contador"><span id="l-chicos">Chicos</span><div class="paso" role="group" aria-labelledby="l-chicos"><button type="button" data-mas="chicos" data-n="-1" aria-label="Un chico menos">−</button><output id="n-chicos">0</output><button type="button" data-mas="chicos" data-n="1" aria-label="Un chico más">+</button></div></div>
+      </div>
+      <div id="edades"></div>
+      <button type="button" id="nunca" role="switch" aria-checked="false"><i aria-hidden="true"></i>Alguien nunca montó</button>
+    </fieldset>
+    <fieldset><legend>La salida</legend>
+      <div class="grupo" role="group" aria-label="Hora del sol"><button type="button" data-luz-a="alba">Amanecer</button><button type="button" data-luz-a="dia">De día</button><button type="button" data-luz-a="tarde">Atardecer</button></div>
+      <div class="grupo" role="group" aria-label="Camino"><button type="button" data-camino="bosque">Por el bosque</button><button type="button" data-camino="playa">Bosque y playa</button></div>
+    </fieldset>
+  </div>
+  <fieldset><legend>Día</legend>
+    <div id="dias"></div>
+    <p class="aviso" id="e-dia" role="alert"></p>
+  </fieldset>
+  <fieldset><legend>Hora</legend>
+    <p id="espera" aria-live="polite"></p>
+    <div id="horas" class="sueltos"></div>
+    <p class="aviso" id="e-hora" role="alert"></p>
+  </fieldset>
+  <div class="resumen">
+    <p id="frase" class="grande"></p>
+    <div class="acciones"><button type="button" class="boton" id="mandar">Mandarle a Luis por WhatsApp</button><button type="button" class="link" id="limpiar">Empezar de nuevo</button></div>
+    <p class="nota">Los horarios de salida son de ejemplo. Los del sol son los de verdad.</p>
+  </div>
+</section>
+
+<section id="donde" aria-labelledby="t-donde">
+  <picture><source media="(max-width:699px)" srcset="a/palenque-c.webp"><img src="a/palenque.webp" width="1600" height="1195" loading="lazy" alt="Tres caballos ensillados en el palenque, entre pinos"></picture>
+  <div class="datos">
+    <div><h2 id="t-donde">Gomero y Zorzal, Cariló</h2><p>Todos los días, de 10 a 20</p><p>Las salidas al amanecer se arreglan antes.</p>
+      <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Gomero+y+Zorzal+Carilo" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <div><p class="nota">De opiniones en Google:</p><ul><li>«Se saben el camino.»</li><li>«Volvimos en el silencio de la naturaleza.»</li><li>«Eligió un caballo manso para mi hija, era su primera vez.»</li></ul></div>
+  </div>
+</section>
+
+<section id="preguntas" aria-labelledby="t-preguntas">
+  <h2 id="t-preguntas">Preguntas</h2>
+  <details><summary>¿Pueden ir chicos?</summary><p>Según opiniones, fueron con chicos de 4 años, y hay ponis para los más chicos. Decinos la edad y Luis te dice.</p></details>
+  <details><summary>¿Y si nunca monté?</summary><p>Avisale a Luis cuando pidas. En el palenque conocés a tu caballo y te ayudan a subir.</p></details>
+  <details><summary>¿Cuánto dura y cuánto sale?</summary><p>Consultá. La salida corta por el bosque es de media hora.</p></details>
+  <details><summary>¿Y si llueve?</summary><p>Se arregla por WhatsApp.</p></details>
+  <details><summary>¿Hay casco?</summary><p>Preguntale a Luis cuando pidas.</p></details>
+  <details><summary>¿Puedo elegir el caballo?</summary><p>Podés decir cuáles te gustaron. Quién lleva a quién lo decide Luis cuando los ve.</p></details>
+</section>
+</main>
+<footer>
+  <p>Hecha por Abrimos como muestra. El Relincho todavía no la pidió ni la aprobó. Fotos de ejemplo; no son sus caballos.</p>
+  <button type="button" class="link" id="sonido">Relincho: con sonido</button>
+</footer>
+<div id="toast" role="status"></div>
+<script>// Salida y puesta del sol en Cariló para cualquier fecha (cuenta de la NOAA, error menor a dos minutos). No hay que cargar horarios.
+const LAT = -37.165, LON = -56.905;
+function sol(iso) {
+  const d = new Date(iso + "T12:00:00Z"), n = Math.round((d - Date.UTC(d.getUTCFullYear(), 0, 1, 12)) / 864e5) + 1, g = 2 * Math.PI / 365 * (n - .5), { sin, cos, tan, acos, PI } = Math, R = PI / 180;
+  const eq = 229.18 * (75e-6 + .001868 * cos(g) - .032077 * sin(g) - .014615 * cos(2 * g) - .040849 * sin(2 * g)), de = .006918 - .399912 * cos(g) + .070257 * sin(g) - .006758 * cos(2 * g) + .000907 * sin(2 * g) - .002697 * cos(3 * g) + .00148 * sin(3 * g);
+  const ha = acos(cos(90.833 * R) / (cos(LAT * R) * cos(de)) - tan(LAT * R) * tan(de)) / R, m = x => Math.round(720 - 4 * (LON + x) - eq - 180); // UTC-3
+  return { sale: m(ha), pone: m(-ha) };
+}
+const reloj = m => `${Math.floor(m / 60)}:${String(Math.round(m) % 60).padStart(2, "0")}`, hoyISO = () => new Date(Date.now() - 108e5).toISOString().slice(0, 10);
+</script>
+<script>// Primera pantalla: montás uno de cuatro caballos y galopás del bosque al mar.
+// El camino es un video que avanza según cuánto apretás; el caballo es una foto recortada que se dobla por franjas en un canvas.
+"use strict";
+{
+const J = document.querySelector("#montar"), quieto = matchMedia("(prefers-reduced-motion:reduce)").matches, lim = (a, b, x) => Math.max(a, Math.min(b, x));
+const CAB = { // archivo, alto sobre ancho, dónde terminan las orejas (0 a 1 del alto), color para la ficha
+  Picazo: ["negro", 1.338, .137], Tordo: ["tordo", 1.298, .12], Percherón: ["alazan", 1.327, .13], Chimango: ["pinto", 1.369, .13] };
+const TRAMOS = [[0, "El bosque"], [.335, "El último médano"], [.735, "El mar"]];
+J.insertAdjacentHTML("beforeend", `<div class="mundo"><picture><source media="(min-aspect-ratio:1/1)" srcset="a/ida-h.webp"><img class="foto" src="a/ida-v.webp" alt="" fetchpriority="high"></picture></div>
+<canvas class="aire" aria-hidden="true"></canvas><canvas class="caballo" aria-hidden="true"></canvas><i class="sombra" aria-hidden="true"></i>
+<div class="cartel"><h1></h1><p class="lugar" aria-live="polite"></p></div>
+<div class="mandos"><div class="elegir" role="group" aria-label="Elegí tu caballo">${Object.entries(CAB).map(([n, [f]]) => `<button type="button" data-monta="${n}"><i style="background-image:url(a/c-${f}.webp)"></i>${n}</button>`).join("")}</div>
+<button id="galope" type="button"><b></b><span></span></button>
+<div class="fin" hidden><a class="boton" href="#turno">Quiero esta salida</a><button type="button" class="otra">Otra vez</button></div>
+<button class="ruido" type="button" aria-pressed="true">Con sonido</button></div>`);
+const q = s => J.querySelector(s), mundo = q(".mundo"), foto = q(".foto"), ca = q(".aire"), cc = q(".caballo"), xa = ca.getContext("2d"), xc = cc.getContext("2d"), mano = q("#galope"), titulo = q("h1"), lugar = q(".lugar"), fin = q(".fin");
+const im = {}, sel = {}; let fijo = quieto; // tres fotos fijas: sin movimiento, o si el video no llega
+let mio = "Tordo", W = 0, H = 0, d = 1, v = 0, meta = 0, aprieta = false, anda = false, fase = 0, giro = 0, quiereGiro = 0, tramo = 0, corre = false, visible = true, llego = false, t0 = 0, seg = 0, antes = 0, reloj = 0, oreja = [0, 0], prox = 1.4, sube = 1, sacude = 0, luz = 0;
+
+// ——— el video: uno solo según la pantalla, y recién cuando la página terminó de cargar
+const vi = document.createElement("video"); Object.assign(vi, { muted: true, playsInline: true, preload: "auto" }); vi.setAttribute("muted", ""); vi.setAttribute("playsinline", ""); vi.setAttribute("aria-hidden", "true"); vi.tabIndex = -1; vi.className = "camino";
+const ancha = () => J.clientWidth >= J.clientHeight; let cual = "";
+function traer() { if (fijo) return; const k = ancha() ? "h" : "v"; if (k === cual) return; const p = avance(); pend = p; cual = k; vi.src = k === "h" ? "a/ida-h.mp4" : "a/ida-v.mp4"; if (!vi.parentNode) mundo.append(vi); vi.classList.remove("listo"); vi.onloadeddata = () => { if (p) vi.currentTime = p * vi.duration; pend = 0; vi.classList.add("listo"); }; vi.load(); }
+let pend = 0; const avance = () => pend || (vi.duration ? vi.currentTime / vi.duration : 0); // pend: dónde iba mientras carga el otro video
+vi.onerror = () => { if (fijo) return; pend = 0; fijo = true; vi.remove(); if (anda) tramo = Math.min(1, tramo); soltar(); foto.src = fotoDe(anda ? tramo : 0); J.querySelectorAll("source").forEach(s => s.remove()); escribir(); pintar(0); };
+
+// ——— el caballo, a la medida justa de la pantalla
+function medir() {
+  W = J.clientWidth; H = J.clientHeight; d = Math.min(devicePixelRatio || 1, 2);
+  ca.width = W; ca.height = H; cc.width = Math.round(W * d); cc.height = Math.round(H * d); if (cual) traer(); if (fijo && foto.getAttribute("src") && !J.querySelector("source")) foto.src = fotoDe(llego ? 2 : tramo); Object.keys(im).forEach(achicar); pintar(0);
+}
+function achicar(n) { const o = im[n]; if (!o || !H) return; const r = CAB[n][1], alto = Math.min(H * (W > H ? .74 : .6), W * 1.5 * r), h = Math.round(alto * d), w = Math.round(h / r), l = document.createElement("canvas"); l.width = w; l.height = h; const x = l.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(o, 0, 0, w, h); sel[n] = l; }
+const cargar = n => im[n] ? Promise.resolve() : new Promise(r => { const i = new Image(); i.onload = () => { im[n] = i; achicar(n); r(); pintar(0); }; i.onerror = r; i.src = `a/m-${CAB[n][0]}.webp`; });
+
+function caballo() {
+  const s = sel[mio]; xc.clearRect(0, 0, cc.width, cc.height); if (!s) return;
+  const w = s.width, h = s.height, eb = CAB[mio][2], ritmo = fase * Math.PI * 2, bate = Math.sin(ritmo), galopa = lim(0, 1, (v - .3) / .5);
+  // cabeceo: en el galope la cabeza baja una vez por tranco; al paso, dos y más corto. Quieto, respira.
+  const baja = v > .03 ? (bate * (.012 + .03 * galopa) + Math.sin(ritmo * 2) * .008 * (1 - galopa)) * h * Math.min(1, v * 3) : Math.sin(reloj * 1.5) * .0035 * h;
+  const cuerpo = v > .03 ? Math.sin(ritmo + 1.1) * .012 * h * Math.min(1, v * 2) : 0, lado = giro * w * .13 + Math.sin(ritmo * .5) * w * .006 * v + sacude * w * .03;
+  const x0 = (cc.width - w) / 2 + giro * cc.width * .035, y0 = cc.height - h * .955 + cuerpo + (1 - sube) * h, paso = Math.max(2, Math.round(2 * d)), y = f => y0 + f * h + baja * (1 - f) ** 1.7, cola = f => lado * (1 - f) ** 1.55;
+  for (let i = 0; i < h; i += paso) {
+    const f = i / h, a = y(f), b = y(Math.min(1, (i + paso) / h)), dx = cola(f), n = Math.min(paso, h - i);
+    if (a > cc.height) break;
+    if (f < eb) { const k = (1 - f / eb) * w * .05, m = w >> 1; xc.drawImage(s, 0, i, m, n, x0 + dx + oreja[0] * k, a, m, b - a + .8); xc.drawImage(s, m, i, w - m, n, x0 + dx + m + oreja[1] * k, a, w - m, b - a + .8); }
+    else xc.drawImage(s, 0, i, w, n, x0 + dx, a, w, b - a + .8);
+  }
+  // la luz del lugar cae sobre el pelo: entre los pinos parpadea, en la playa se abre
+  xc.globalCompositeOperation = "source-atop"; const p = fijo ? tramo / 2 : avance(), sombra = p < .33 ? .2 + .24 * luz : p < .72 ? .06 : .13;
+  xc.fillStyle = `rgba(24,15,6,${sombra.toFixed(3)})`; xc.fillRect(0, 0, cc.width, cc.height);
+  const g = xc.createLinearGradient(0, y0, 0, y0 + h * .5); g.addColorStop(0, `rgba(255,190,110,${(.2 - sombra * .3).toFixed(3)})`); g.addColorStop(1, "rgba(255,190,110,0)"); xc.fillStyle = g; xc.fillRect(0, 0, cc.width, cc.height); xc.globalCompositeOperation = "source-over";
+}
+
+// ——— lo que vuela: polen entre los pinos, arena en el médano, gotas en la orilla
+const motas = Array.from({ length: 46 }, () => ({ z: Math.random(), a: Math.random() * 6.28, r: .1 + Math.random() * .9 })), gotas = [];
+function salpica(n, x) { for (let i = 0; i < n && gotas.length < 110; i++) gotas.push({ x: x * W, y: H * (.93 + Math.random() * .1), vx: (Math.random() - .42) * W * .55, vy: -H * (.35 + Math.random() * .75), r: 1.2 + Math.random() * 4.2, t: 0 }); }
+function aire(dt) {
+  xa.clearRect(0, 0, W, H); const p = fijo ? tramo / 2 : avance(), cx = W * (.5 - giro * .06), cy = H * .47, R = Math.hypot(W, H) * .62;
+  if (p < .72 || p > .97) for (const m of motas) {
+    const antesR = R * m.r * m.z ** 2.4; m.z += dt * (.035 + v * .62); if (m.z > 1) { m.z = .12 + Math.random() * .2; m.a = Math.random() * 6.28; m.r = .25 + Math.random() * .75; continue; }
+    const rr = R * m.r * m.z ** 2.4, fl = Math.sin(reloj * .7 + m.r * 40) * 3, c = Math.cos(m.a), s = Math.sin(m.a) * .8; xa.strokeStyle = p < .33 ? `rgba(255,236,190,${(.12 + m.z * .6).toFixed(2)})` : `rgba(255,220,170,${(m.z * .4).toFixed(2)})`; xa.lineCap = "round"; xa.lineWidth = .7 + m.z * (W < 700 ? 2 : 2.6) * (1 - v * .45);
+    xa.beginPath(); xa.moveTo(cx + c * antesR + fl, cy + s * antesR + fl * .6); xa.lineTo(cx + c * rr + fl + .1, cy + s * rr + fl * .6); xa.stroke();
+  }
+  for (let i = gotas.length; i--;) { const o = gotas[i]; o.t += dt; o.vy += H * 1.9 * dt; o.x += o.vx * dt; o.y += o.vy * dt; if (o.y > H + 20) { gotas.splice(i, 1); continue; }
+    xa.fillStyle = "rgba(236,238,232,.78)"; xa.beginPath(); xa.ellipse(o.x, o.y, o.r, o.r * (1 + Math.min(1.6, Math.abs(o.vy) / H)), Math.atan2(o.vx, -o.vy), 0, 6.28); xa.fill(); xa.fillStyle = "rgba(255,214,150,.9)"; xa.beginPath(); xa.arc(o.x - o.r * .25, o.y - o.r * .3, o.r * .34, 0, 6.28); xa.fill(); }
+}
+
+// ——— sonido: cada casco suena cuando pisa; empieza solo cuando apretás
+let AC, vol, son = {}, camas = {}, ruido = true;
+async function oir() {
+  if (AC) return AC.resume(); const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); vol = AC.createGain(); vol.gain.value = ruido ? .8 : 0; vol.connect(AC.destination);
+  const lee = async n => { try { const r = await fetch(`a/s-${n}.mp3`); son[n] = await AC.decodeAudioData(await r.arrayBuffer()); } catch {} };
+  try { const r = await fetch("a/relincho.mp3"); son.resopla = await AC.decodeAudioData(await r.arrayBuffer()); } catch {} await Promise.all(["casco0", "casco1", "casco2", "agua0", "agua1"].map(lee)); await Promise.all(["viento", "mar"].map(lee));
+  for (const n of ["viento", "mar"]) if (son[n]) { const f = AC.createBufferSource(), g = AC.createGain(); f.buffer = son[n]; f.loop = true; f.loopStart = .06; f.loopEnd = son[n].duration - .06; g.gain.value = 0; f.connect(g).connect(vol); f.start(); camas[n] = g; }
+}
+function suena(n, fuerza = 1, tono = 1) { if (!AC || !son[n] || !ruido) return; const f = AC.createBufferSource(), g = AC.createGain(); f.buffer = son[n]; f.playbackRate.value = tono * (.94 + Math.random() * .12); g.gain.value = fuerza; f.connect(g).connect(vol); f.start(); }
+function pisar(k) { const p = avance(), playa = p > .735, moja = playa && giro > .12; suena((moja ? "agua" : "casco") + (moja ? k % 2 : k % 3), (moja ? .5 : playa ? .32 : .55) * (.5 + v * .5), playa ? .82 : 1); if (moja) salpica(5 + Math.round(v * 9), .5 + giro * .18 + (Math.random() - .5) * .5); }
+
+// ——— el andar
+const GOLPES = { trote: [.02, .27, .52, .77], galope: [.02, .2, .38] };
+let lento = false, muestra = 0, suma = 0;
+function cuadro(t) {
+  if (!corre) return; const libre = !anda && !aprieta && sube >= 1, va = t - antes;
+  if (libre && lento) { corre = false; return; } // celular justo: la foto queda quieta hasta que la tocan
+  if (libre && va < 48) return requestAnimationFrame(cuadro);
+  if (muestra < 14 && va < 400 && ++muestra > 4) { suma += va; if (muestra === 14 && suma / 10 > 75) lento = true; }
+  const dt = Math.min(.05, va / 1000 || .016); antes = t; reloj += dt; pintar(dt); requestAnimationFrame(cuadro);
+}
+function pintar(dt) {
+  meta = llego || fijo ? 0 : aprieta ? 1 : anda ? .34 : 0; v += (meta - v) * Math.min(1, dt * (meta > v ? 2.3 : 1.5)); if (v < .012 && !meta) v = 0;
+  giro += (quiereGiro - giro) * Math.min(1, dt * 5); sacude *= Math.exp(-dt * 5); sube = Math.min(1, sube + dt * 2.4);
+  if (v) { const vieja = fase, G = v > .55 ? GOLPES.galope : GOLPES.trote; fase += dt * (.85 + v * 1.15); G.forEach((g, i) => { const a = Math.floor(vieja - g), b = Math.floor(fase - g); if (b > a) pisar(i); }); }
+  prox -= dt; if (prox < 0) { prox = 1.2 + Math.random() * 3; oreja.tira = Math.random() < .5 ? 0 : 1; oreja.vez = 1; } // una oreja se mueve sola cada tanto
+  if (oreja.vez > 0) { oreja.vez -= dt * 3.2; oreja[oreja.tira] = Math.sin(lim(0, 1, oreja.vez) * Math.PI) * (oreja.tira ? 1 : -1); } if (v > .5) { oreja[0] += (.3 * v - oreja[0]) * dt * 4; oreja[1] += (-.3 * v - oreja[1]) * dt * 4; }
+  luz = .5 + .5 * Math.sin(avance() * 230) * Math.sin(avance() * 91 + 1);
+  if (vi.src && vi.readyState > 1) { if (v > .02 && !llego && !vi.ended) { const r = Math.round((.55 + v * 1.2) * 20) / 20; if (Math.abs(vi.playbackRate - r) > .04) vi.playbackRate = r; if (vi.paused) vi.play().catch(() => {}); } else if (!vi.paused) vi.pause(); }
+  const p = avance(); if (!fijo) { let k = 0; TRAMOS.forEach(([x], i) => { if (p >= x) k = i; }); if (k !== tramo) { tramo = k; escribir(); } if ((p > .992 || vi.ended) && !llego && vi.duration) llegar(); }
+  const sacudon = v ? Math.sin(fase * 6.283 + .6) * v * .55 : 0; mundo.style.transform = `translate3d(${(-giro * 5).toFixed(2)}%,${sacudon.toFixed(2)}%,0) rotate(${(giro * 1.4).toFixed(2)}deg) scale(${(1.13 + v * .02).toFixed(3)})`;
+  if (camas.viento) camas.viento.gain.setTargetAtTime(v * v * .5, AC.currentTime, .2); if (camas.mar) camas.mar.gain.setTargetAtTime(p > .3 ? lim(0, .55, (p - .3) * 1.1) : 0, AC.currentTime, .4);
+  aire(dt); if (!dt || v || oreja.vez > 0 || sube < 1 || Math.abs(giro) > .002 || sacude > .01) caballo(); // si nada cambió, el caballo ya está dibujado
+}
+let listo = document.readyState === "complete"; if (!listo) addEventListener("load", () => setTimeout(() => { listo = true; marchar(); }, 1200));
+function marchar() { const va = (listo || anda) && visible && !document.hidden && !quieto; if (va && !corre) { corre = true; antes = performance.now(); requestAnimationFrame(cuadro); } if (!va) { corre = false; if (!vi.paused) vi.pause(); if (AC) AC.suspend(); } else if (AC) AC.resume(); }
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) soltar(); marchar(); }, { threshold: .06 }).observe(J); document.addEventListener("visibilitychange", () => { soltar(); marchar(); });
+
+// ——— textos
+function escribir() {
+  titulo.textContent = llego ? "Llegaste al mar." : `Subite a ${mio}.`; J.classList.toggle("andando", anda && !llego); J.classList.toggle("llego", llego); fin.hidden = !llego; mano.hidden = llego;
+  lugar.textContent = llego ? (fijo ? `Con ${mio}, del bosque a la orilla.` : `Con ${mio}, en ${seg} segundo${seg > 1 ? "s" : ""}.`) : anda ? TRAMOS[tramo][1] : "Del bosque al mar, a caballo por Cariló.";
+  mano.querySelector("b").textContent = fijo ? "Avanzar" : anda ? "Apretá para galopar" : "Mantené apretado"; mano.querySelector("span").textContent = fijo ? "" : anda ? "y movete a los costados" : "y salí a galopar";
+  J.querySelectorAll("[data-monta]").forEach(b => b.setAttribute("aria-pressed", b.dataset.monta === mio));
+}
+function llegar() { propio = false; llego = true; anda = false; aprieta = false; seg = Math.max(1, Math.round((performance.now() - t0) / 1000)); mano.classList.remove("si"); quiereGiro = 0; escribir(); if (!quieto) suena("resopla", .7); fin.querySelector("a").focus({ preventScroll: true }); avisar(); }
+const avisar = () => dispatchEvent(new CustomEvent("montado", { detail: { caballo: mio, llego } }));
+function deNuevo() { llego = false; anda = false; tramo = 0; v = 0; giro = quiereGiro = 0; pend = 0; if (vi.duration) vi.currentTime = 0; if (fijo) foto.src = fotoDe(0); escribir(); mano.focus({ preventScroll: true }); }
+const fotoDe = i => `a/${["ida", "medio", "fin"][i]}-${ancha() ? "h" : "v"}.webp`;
+function pisarFijo() { if (!anda) anda = true; tramo++; J.querySelectorAll("source").forEach(s => s.remove()); foto.src = fotoDe(Math.min(2, tramo)); if (tramo >= 2) llegar(); else escribir(); pintar(0); }
+
+// ——— manos: el botón (o el mouse sobre la escena, o la barra espaciadora). Moverse a los costados tira de la rienda.
+let desde = 0; const apretar = x => { if (fijo || llego) return; desde = x; aprieta = true; mano.classList.add("si"); if (!anda) { anda = true; t0 = performance.now(); escribir(); } traer(); oir(); marchar(); }, soltar = () => { aprieta = false; quiereGiro = 0; mano.classList.remove("si"); };
+mano.addEventListener("pointerdown", e => { if (e.button) return; try { mano.setPointerCapture(e.pointerId); } catch {} apretar(e.clientX); });
+J.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button || e.target.closest("button,a")) return; e.preventDefault(); apretar(e.clientX); });
+addEventListener("pointermove", e => { if (aprieta) quiereGiro = lim(-1, 1, (e.clientX - desde) / Math.min(150, W * .24)); }); addEventListener("pointerup", soltar); addEventListener("pointercancel", soltar); addEventListener("blur", soltar);
+mano.addEventListener("click", () => { if (fijo && !llego) pisarFijo(); }); mano.addEventListener("contextmenu", e => e.preventDefault());
+J.addEventListener("keydown", e => { if (fijo) return; if ([" ", "Enter"].includes(e.key) && e.target === mano) { e.preventDefault(); if (!e.repeat) apretar(0); } const g = { ArrowLeft: -.8, ArrowRight: .8 }[e.key]; if (g && anda) { e.preventDefault(); quiereGiro = g; } });
+J.addEventListener("keyup", e => { if ([" ", "Enter"].includes(e.key) && aprieta) { e.preventDefault(); soltar(); } if (/^Arrow(Left|Right)$/.test(e.key)) quiereGiro = 0; });
+q(".elegir").addEventListener("click", async e => { const b = e.target.closest("[data-monta]"); if (!b || b.dataset.monta === mio) return; mio = b.dataset.monta; escribir(); avisar(); await cargar(mio); if (!quieto) { sube = 0; sacude = .9; oir().then?.(() => suena("resopla", .6)); } pintar(0); marchar(); });
+// el dedo que venía apretando (al soltar) o la tecla que se repite no tocan de rebote lo que aparece al llegar
+let propio = true; const mandos = q(".mandos"), rebote = e => { if (!propio && e.detail) { e.preventDefault(); e.stopPropagation(); } };
+mandos.addEventListener("pointerdown", () => propio = true, true); mandos.addEventListener("mousedown", rebote, true); mandos.addEventListener("click", rebote, true); fin.addEventListener("keydown", e => { if (e.repeat) e.preventDefault(); });
+q(".otra").addEventListener("click", deNuevo); q(".ruido").addEventListener("click", e => { ruido = !ruido; e.currentTarget.setAttribute("aria-pressed", ruido); e.currentTarget.textContent = ruido ? "Con sonido" : "Sin sonido"; if (vol) vol.gain.value = ruido ? .8 : 0; });
+if (quieto) q(".ruido").hidden = true;
+
+escribir(); medir(); addEventListener("resize", () => { clearTimeout(medir.r); medir.r = setTimeout(medir, 90); }); cargar(mio).then(marchar);
+const despues = () => { traer(); setTimeout(() => Object.keys(CAB).forEach(cargar), 1500); }; document.readyState === "complete" ? despues() : addEventListener("load", despues);
+window.montar = { estado: () => ({ mio, v, tramo, llego, anda, avance: avance(), giro }), ir: p => { if (vi.duration) vi.currentTime = p * vi.duration; } }; // para las pruebas
+}
+</script>
+<script>// Portada de El Relincho: el sol se arrastra y cambia la luz de toda la página. Los caballos se dibujan en un canvas con reflejo y cabecean.
+const P = document.querySelector("#portada"), RAIZ = document.documentElement, calmo = matchMedia("(prefers-reduced-motion:reduce)");
+const HORAS = { alba: { t: .035, corto: "Amanecer", boton: "Quiero ir al amanecer" }, dia: { t: .5, corto: "De día", boton: "Quiero ir de día" }, tarde: { t: .955, corto: "Atardecer", boton: "Quiero ir al atardecer" } };
+const FILA = [["toto", 1.408], ["homero", 1.4], ["tordo", 1.44], ["chimango", 1.345]], NOMBRE = { toto: "Toto", homero: "Homero", tordo: "Tordo", chimango: "Chimango" }; // archivo y ancho sobre alto
+const GRANDE = innerWidth > 699; // en celular van las fotos chicas
+P.insertAdjacentHTML("beforeend", `<div class="cielo" aria-hidden="true"><div class="pano">${["dia", "alba", "tarde"].map(k => `<img class="${k}" src="a/${k}-${GRANDE ? "g" : "c"}.webp" alt="">`).join("")}<div class="recorte"><i class="halo"></i><i class="disco alto"></i><i class="disco"></i></div><img class="tarde copas" src="a/bosque-tarde.webp" alt=""><i class="brillo"></i></div></div>
+<div class="dice"><h2>¿A qué hora salimos?</h2><p id="lectura" aria-live="polite"></p></div>
+<canvas id="tropilla" aria-hidden="true"></canvas><div class="astro"><button id="sol" type="button" role="slider" aria-label="Hora de la salida" aria-valuemin="0" aria-valuemax="100"></button><span aria-hidden="true">Arrastrá el sol</span></div>
+<div class="nombres">${FILA.map(([k]) => `<button type="button" data-caballo="${k}" aria-label="${NOMBRE[k]}: que relinche"><b>${NOMBRE[k]}</b></button>`).join("")}</div>`);
+const q = s => P.querySelector(s), pano = q(".pano"), cv = q("#tropilla"), astro = q("#sol"), carro = q(".astro"), im = {};
+let pintado = "", t = HORAS.alba.t, LUZ = "", an = 0, al = 0, W = 0, H = 0, izq = 0, piso = 0, cimaY = 0, cab = [], vez = 0, sonido = true;
+const lim = (a, b, x) => Math.max(a, Math.min(b, x)), suave = (a, b, x) => { x = lim(0, 1, (x - a) / (b - a)); return x * x * (3 - 2 * x); };
+
+function medir() {
+  W = P.clientWidth; H = P.clientHeight; const angosta = W / H < 1.1, baja = H < 480 && W > H * 1.15; al = Math.max(H * (angosta ? 1.04 : 1), W * .5581 * (angosta ? 1 : 1.03)); an = al / .5581;
+  pano.style.width = an + "px"; pano.style.height = al + "px"; piso = H - (baja ? 34 : 58);
+  const caja = q(".dice").getBoundingClientRect(), yo = P.getBoundingClientRect(); cimaY = angosta ? caja.bottom - yo.top + 58 : H * (baja ? .2 : .17);
+  const n = W < 700 && !baja ? 3 : 4, ancho = n === 3 ? W * .45 : Math.min(W * (baja ? .15 : .235), (H * (baja ? .5 : .4)) * 1.4), paso = n === 3 ? W * .315 : ancho * 1.02, inicio = n === 3 ? -W * .035 : baja ? W - paso * 4 - 20 : (W - paso * 4) / 2;
+  const cuales = n === 3 ? [FILA[0], FILA[2], FILA[3]] : FILA; cab = cuales.map(([k, r], i) => ({ k, x: inicio + i * paso, y: piso + (i % 2 ? 0 : -H * .014), w: ancho * (i % 2 ? 1 : .95), r, nod: 0 }));
+  P.querySelectorAll("[data-caballo]").forEach(b => { const c = cab.find(c => c.k === b.dataset.caballo); b.hidden = !c; if (c) b.style.cssText = `left:${c.x + c.w * .04}px;width:${c.w * .92}px;top:${c.y - c.w / c.r}px;height:${c.w / c.r + (baja ? 30 : 46)}px`; });
+  const d = Math.min(devicePixelRatio || 1, 2); cv.width = W * d; cv.height = H * d; cv.getContext("2d").setTransform(d, 0, 0, d, 0, 0); pintado = ""; cab.forEach(c => { c.A = medida("h-" + c.k, c, d); c.B = medida("n-" + c.k, c, d); }); poner(t);
+}
+function medida(s, c, d) { const o = im[s]; if (!o) return null; const l = document.createElement("canvas"); l.width = Math.round(c.w * d); l.height = Math.round(c.w / c.r * d); const x = l.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(o, 0, 0, l.width, l.height); return l; } // una sola vez al tamaño justo: después dibujar cuesta poco
+function caballo(c, img, x, y, w, h, dy) { // cabecea: cada columna del cuello baja un poco más que la anterior
+  const { width: iw, height: ih } = img, ini = .62, corte = .56; if (Math.abs(dy) < .3) return c.drawImage(img, x, y, w, h);
+  c.drawImage(img, 0, 0, iw * ini, ih, x, y, w * ini, h); c.drawImage(img, iw * ini, ih * corte, iw * (1 - ini), ih * (1 - corte), x + w * ini, y + h * corte, w * (1 - ini), h * (1 - corte));
+  const px = 2, tot = w * (1 - ini); for (let i = 0; i < tot; i += px) { const a = Math.min(px, tot - i), b = dy * (i / tot) ** 1.5; c.drawImage(img, iw * (ini + i / w), 0, iw * a / w, ih * corte, x + w * ini + i, y + b, a + .6, h * corte - b); }
+}
+function dibujar() {
+  const claro = suave(.1, .3, t) * (1 - suave(.7, .9, t)), marca = claro.toFixed(3) + cab.map(o => o.nod.toFixed(3) + !!o.B); if (marca === pintado) return; pintado = marca; const c = cv.getContext("2d"); c.clearRect(0, 0, W, H);
+  for (const o of cab) { const h = o.w / o.r, y = o.y - h, dy = o.nod * h * .1, A = o.A, B = o.B; if (!A || !B) continue;
+    for (const espejo of [1, 0]) { c.save(); if (espejo) { c.translate(0, o.y * 2 - h * .035); c.scale(1, -1); c.globalAlpha = .34; }
+      const g = c.globalAlpha; if (claro > .01) caballo(c, A, o.x, y, o.w, h, dy); if (claro < .99) { c.globalAlpha = g * (1 - claro); caballo(c, B, o.x, y, o.w, h, dy); } c.restore(); } }
+}
+function poner(v) { // v: 0 sale del mar, 1 se esconde en el bosque
+  t = lim(0, 1, v); const alto = Math.sin(Math.PI * t), hx = .185 + (.735 - .185) * t, y0 = (.525 + (.43 - .525) * t) * al, off = al - H, corr = lim(-(an - W), 0, W * (.32 + .4 * t) - hx * an);
+  const top = -off * .5, x = hx * an + corr, y = y0 + top - alto ** .8 * (y0 + top - cimaY); pano.style.transform = `translate3d(${corr}px,${top}px,0)`;
+  const baja = 1 - suave(.12, .45, alto), S = P.style; S.setProperty("--x", hx * an + "px"); S.setProperty("--y", y - top + "px"); S.setProperty("--hor", (.543 * al) + "px"); S.setProperty("--baja", baja);
+  S.setProperty("--alba", 1 - suave(.1, .42, t)); S.setProperty("--tarde", suave(.6, .9, t)); carro.style.transform = `translate3d(${x - 44}px,${y - 44}px,0)`;
+  const k = t < .3 ? "alba" : t < .72 ? "dia" : "tarde"; if (k !== LUZ) { LUZ = k; RAIZ.dataset.luz = k; leer(); dispatchEvent(new CustomEvent("luz", { detail: k })); } dibujar();
+}
+function leer() { const s = sol(hoyISO()), k = LUZ; q("#lectura").textContent = k === "alba" ? `Hoy el sol salió del mar a las ${reloj(s.sale)}.` : k === "dia" ? "De día se ve bien quién es quién." : `Hoy se esconde en el bosque a las ${reloj(s.pone)}.`; if (k === "alba" && new Date(Date.now() - 108e5).getUTCHours() * 60 + new Date(Date.now() - 108e5).getUTCMinutes() < s.sale) q("#lectura").textContent = `Hoy el sol sale del mar a las ${reloj(s.sale)}.`;
+  astro.setAttribute("aria-valuenow", Math.round(HORAS[k].t * 100)); astro.setAttribute("aria-valuetext", `${HORAS[k].corto}${k === "dia" ? "" : ", " + reloj(k === "alba" ? s.sale : s.pone)}`); document.querySelectorAll("[data-luz-a]").forEach(b => b.setAttribute("aria-pressed", b.dataset.luzA === k)); const b = document.querySelector("#quiero"); if (b) b.textContent = HORAS[k].boton; }
+function irA(k, ms = 700) { const yo = ++vez, a = t, b = HORAS[k].t; if (calmo.matches || document.hidden || ms < 20) return poner(b); const t0 = performance.now(), paso = n => { if (yo !== vez) return; const p = Math.min(1, (n - t0) / ms); poner(a + (b - a) * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); }
+const luzActual = () => LUZ;
+
+// ——— arrastrar
+let agarre = null; astro.onpointerdown = e => { if (e.button) return; vez++; agarre = { x: e.clientX, t }; try { astro.setPointerCapture(e.pointerId); } catch {} P.classList.add("agarrado", "usado"); };
+astro.onpointermove = e => { if (agarre) poner(agarre.t + (e.clientX - agarre.x) / (W * (W < 700 ? .62 : .5))); };
+const soltar = () => { if (!agarre) return; agarre = null; P.classList.remove("agarrado"); irA(LUZ, 450); }; astro.onpointerup = soltar; astro.onpointercancel = soltar; astro.onlostpointercapture = soltar;
+astro.onkeydown = e => { const o = ["alba", "dia", "tarde"], i = o.indexOf(LUZ), j = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, Home: 0, End: 2 }[e.key]; if (j === undefined) return; e.preventDefault(); P.classList.add("usado"); irA(o[lim(0, 2, j)]); };
+document.addEventListener("click", e => { const b = e.target.closest("[data-luz-a]"); if (b) { P.classList.add("usado"); irA(b.dataset.luzA); } });
+
+// ——— cabecear y relinchar
+let audio; function cabecea(k, fuerza = 1) { const o = cab.find(c => c.k === k); if (!o || calmo.matches) return; const t0 = performance.now(), yo = o.yo = (o.yo || 0) + 1, paso = n => { if (o.yo !== yo) return; const p = Math.min(1, (n - t0) / 1500); o.nod = p < 1 ? fuerza * Math.sin(p * Math.PI * 4) * (1 - p) * -.9 : 0; dibujar(); if (p < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); }
+function relincha() { if (!sonido) return; if (!audio) { audio = new Audio(); audio.src = "a/relincho.mp3"; } audio.currentTime = 0; audio.volume = .6; audio.playbackRate = .92 + Math.random() * .16; audio.play().catch(() => {}); }
+P.querySelector(".nombres").onclick = e => { const b = e.target.closest("[data-caballo]"); if (b) { cabecea(b.dataset.caballo); relincha(); } };
+let ala = 0, vista = true; new IntersectionObserver(([e]) => vista = e.isIntersecting).observe(P); setInterval(() => { if (vista && !document.hidden && !agarre && cab.length) cabecea(cab[ala++ % cab.length].k, .35); }, 5200);
+
+// ——— arranque: el día entero pasa una vez y queda el atardecer
+const carga = s => new Promise(r => { const i = new Image(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => r(im[s] = i)); i.onerror = r; i.src = `a/${s}.webp`; });
+medir(); document.fonts.load("700 60px Gotisch").then(medir, () => {}); addEventListener("resize", () => { clearTimeout(medir.r); medir.r = setTimeout(medir, 80); });
+const traer = () => Promise.all(cab.flatMap(({ k }) => ["n-" + k, "h-" + k]).filter(s => !im[s]).map(carga)).then(medir); // sólo los que entran en esta pantalla
+let cuantos = cab.length; addEventListener("resize", () => setTimeout(() => { if (cab.length !== cuantos) { cuantos = cab.length; traer(); } }, 120));
+if (calmo.matches) irA("tarde", 0); // sin movimiento: atardecer desde el principio
+traer().then(() => { if (vez) return; if (scrollY > 200) return irA("tarde", 0); setTimeout(() => { if (!vez) irA("tarde", 3600); }, 500); });
+</script>
+<script>"use strict"; // sin esto, las funciones del bloque pisan las de portada.js
+let S; // lo que eligió la persona (queda afuera para poder mirarlo desde las pruebas)
+
+{
+// ——— para cambiar fácil
+const ANTES_ALBA = 40; // minutos antes de que salga el sol: a esa hora esperan en el amanecer
+const ANTES_TARDE = 75; // minutos antes de que se esconda: a esa hora esperan en el atardecer
+const HORAS_DIA = [10, 11, 12, 15, 16, 17]; // horarios que se ofrecen de día
+const CERRADO = ["01-01"]; // días cerrados (mes-día)
+const CUANTOS_DIAS = 6;
+
+const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)], CLAVE = "relincho-2", MAX_CABALLOS = 8;
+const DIA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const CABALLOS = [ // nombre, cómo lo presentan, foto, filtro, "a" si es yegua
+  ["Percherón", "Alazán claro", "toto", "brightness(1.25)"], ["Homero", "Zaino oscuro", "homero", ""], ["Toto", "Alazán tostado", "toto", "brightness(.86)"],
+  ["Tordo", "Blanco grisáceo", "tordo", "brightness(1.1)"], ["Príncipe", "Tordillo rosado", "tordo", "sepia(.35) hue-rotate(-18deg) saturate(1.2)"],
+  ["Picazo", "Negro", "homero", "brightness(.62) saturate(.35)"], ["Grandote", "Zaino colorado", "homero", "brightness(1.25) saturate(1.6)"],
+  ["Gitana", "Zaina negra", "homero", "brightness(.75)", "a"], ["Chimango", "Alazán con manchas blancas en la panza", "chimango", ""], ["Brujita", "Alazana", "toto", "saturate(1.15)", "a"]];
+const RUTAS = {
+  bosque: { nombre: "por el bosque", paradas: 2, d: "M208 428C270 440 330 410 400 405S520 400 552 420C545 360 490 300 488 262S560 170 560 116C520 70 440 80 400 110S230 250 208 428" },
+  playa: { nombre: "por el bosque y la playa", paradas: 4, d: "M208 428C270 440 330 410 400 405S520 400 552 420C620 420 680 425 760 440S960 450 1056 462C1092 520 1080 640 1064 720C1000 770 900 740 800 712S640 690 536 716C520 640 580 560 576 500C572 470 560 440 552 420" } };
+const PARADAS = [ // nombre, frase, foto, qué se ve, lugar en cada camino
+  ["El palenque", "Acá conocés a tu caballo y te ayudan a subir.", "palenque", "Caballos ensillados esperando en el palenque", { bosque: [208, 428], playa: [208, 428] }],
+  ["El bosque", "Van en fila, despacio y a la sombra.", "bosque", "Huella de arena entre pinos altos", { bosque: [488, 262], playa: [470, 403] }],
+  ["El médano", "Se abre el bosque y aparece el mar.", "medano", "Sendero entre médanos con el mar al fondo", { playa: [800, 443] }],
+  ["La orilla", "Arena mojada, y las huellas quedan un rato.", "huellas", "Huellas de herradura en la arena mojada", { playa: [1080, 600] }]];
+const ROPA = [ // clave, nombre, x %, y %, frase, en qué luces hace falta
+  ["vaquero", "Pantalón largo", 24, 30, "Para que no te raspe la pierna."], ["zapatillas", "Zapatillas cerradas", 51, 28, "Que no se salgan del pie."], ["gomita", "El pelo atado", 75, 30, "Así no te tapa los ojos."],
+  ["sombrero", "Sombrero", 26, 73, "El sol pega en la playa.", ["dia"]], ["protector", "Protector", 47.5, 72, "Ponételo antes de salir.", ["dia"]], ["campera", "Abrigo", 71, 70, "En la playa refresca.", ["alba", "tarde"]]];
+const CUANDO = { alba: "al amanecer", dia: "de día", tarde: "al atardecer" };
+
+const vacio = () => ({ salida: "tarde", elegida: false, camino: "playa", caballos: [], ropa: [], grandes: 2, chicos: [], nunca: false, d: "", h: 0, son: true });
+const entre = (a, b, x, si) => Number.isInteger(x) && x >= a && x <= b ? x : si;
+function limpio(x) { const v = vacio(); if (!x || typeof x !== "object") return v; const lista = a => Array.isArray(a) ? a : [];
+  return { salida: CUANDO[x.salida] ? x.salida : v.salida, elegida: x.elegida === true, camino: RUTAS[x.camino] ? x.camino : v.camino,
+    caballos: [...new Set(lista(x.caballos))].filter(n => CABALLOS.some(c => c[0] === n)).slice(0, MAX_CABALLOS), ropa: [...new Set(lista(x.ropa))].filter(k => ROPA.some(r => r[0] === k)),
+    grandes: entre(1, 10, x.grandes, 2), chicos: lista(x.chicos).slice(0, 8).map(e => entre(2, 17, e, 0)), nunca: x.nunca === true,
+    d: /^\d{4}-\d\d-\d\d$/.test(x.d) ? x.d : "", h: HORAS_DIA.includes(x.h) ? x.h : 0, son: x.son !== false }; }
+try { S = limpio(JSON.parse(localStorage.getItem(CLAVE))); } catch { S = vacio(); }
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch {} };
+
+// ——— fechas (hora argentina, leída en campos UTC)
+const ahora = () => new Date(Date.now() - 108e5), minutos = () => ahora().getUTCHours() * 60 + ahora().getUTCMinutes();
+const deISO = s => new Date(s + "T00:00:00Z"), fecha = s => { const d = deISO(s); return `${DIA[d.getUTCDay()]} ${d.getUTCDate()} de ${MES[d.getUTCMonth()]}`; };
+const cinco = m => Math.round(m / 5) * 5;
+const espera = (s, k) => cinco(k === "alba" ? sol(s).sale - ANTES_ALBA : sol(s).pone - ANTES_TARDE); // sólo amanecer y atardecer
+const horasDia = s => HORAS_DIA.filter(h => s !== hoyISO() || h * 60 > minutos());
+const queda = s => s !== hoyISO() || (S.salida === "dia" ? horasDia(s).length > 0 : espera(s, S.salida) > minutos());
+function dias() { const r = [], d = deISO(hoyISO()); for (; r.length < CUANTOS_DIAS; d.setUTCDate(d.getUTCDate() + 1)) { const s = d.toISOString().slice(0, 10); if (!CERRADO.includes(s.slice(5)) && queda(s)) r.push(s); } return r; }
+const elDia = () => dias().includes(S.d) ? S.d : ""; // no se borra lo elegido: si con otra luz no sirve, no cuenta
+const laHora = d => !d ? 0 : S.salida === "dia" ? (horasDia(d).includes(S.h) ? S.h * 60 : 0) : espera(d, S.salida);
+
+const y = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " y " + a.at(-1), mayus = s => s.charAt(0).toUpperCase() + s.slice(1), s_ = (n, uno) => `${n} ${uno}${n === 1 ? "" : "s"}`;
+function gente() { const c = S.chicos.length, sabe = S.chicos.some(e => e);
+  const edades = sabe ? ` (${y(S.chicos.map(e => e || "?"))} años)` : "";
+  return s_(S.grandes, "grande") + (c ? ` y ${s_(c, "chico")}${edades}` : ""); }
+function mensaje() {
+  const n = S.grandes + S.chicos.length, d = elDia(), m = laHora(d), cab = S.caballos, hembras = cab.every(x => CABALLOS.find(c => c[0] === x)[4]);
+  const quienes = n === 1 ? "soy 1" : S.grandes === 1 && S.chicos.length === 1 ? "es para " + gente() : "somos " + gente();
+  const nunca = !S.nunca ? "" : n === 1 ? " Nunca monté." : " Alguien nunca montó.";
+  const cuando = S.salida === "dia" ? `*${fecha(d)} a las ${reloj(m)}*` : `*${fecha(d)} ${CUANDO[S.salida]}* (${reloj(m)})`;
+  const manso = "mans" + (hembras ? "a" : "o"), gusto = !cab.length ? "" : `\n${n === 1 ? "Me" : "Nos"} ${cab.length > 1 ? "gustaron" : "gustó"} ${y(cab)}, ¿${cab.length > 1 ? "son " + manso + "s" : "es " + manso}?`;
+  const chiquitos = S.chicos.some(e => e && e < 6) ? "¿Pueden montar? " : "";
+  return `Hola Luis, ${quienes}.${nunca}\n\n${n === 1 ? "Quiero" : "Queremos"} ir ${RUTAS[S.camino].nombre} el ${cuando}.${gusto}\n\n${chiquitos}¿Hay lugar? ¿Cuánto sale?`;
+}
+
+// ——— el camino
+let parada = RUTAS[S.camino].paradas - 1;
+const traza = $("#traza"), huellas = $("#huellas"), angosta = matchMedia("(max-width:699px) and (orientation:portrait)");
+$("#paradas").innerHTML = PARADAS.map((p, i) => `<button type="button" data-parada="${i}" aria-label="Parada ${i + 1}: ${p[0]}">${i + 1}</button>`).join("");
+function largoHasta([x, y_]) { const L = traza.getTotalLength(); let mejor = 0, dist = 1e9; for (let l = 0; l <= L * .8; l += 2) { const p = traza.getPointAtLength(l), d = Math.hypot(p.x - x, p.y - y_); if (d < dist - .5) { dist = d; mejor = l; } } return mejor; }
+function caminar() {
+  traza.setAttribute("d", RUTAS[S.camino].d); const fin = largoHasta(PARADAS[parada][4][S.camino]), L = traza.getTotalLength(), grande = angosta.matches ? 1.7 : 1.05, paso = angosta.matches ? 50 : 32; // en el celu la foto queda chica: herraduras más separadas
+  const pasos = []; for (let l = 0; l < fin; l += paso) pasos.push(l); pasos.push(fin);
+  huellas.innerHTML = pasos.map((l, i) => { const p = traza.getPointAtLength(l), a = traza.getPointAtLength(Math.max(0, l - 3)), b = traza.getPointAtLength(Math.min(L, l + 3)), rad = Math.atan2(b.y - a.y, b.x - a.x), lado = (i % 2 ? 8 : -8) * grande;
+    const x = p.x - Math.sin(rad) * lado, yy = p.y + Math.cos(rad) * lado, u = "M-6 8C-11 0-8-9 0-9S11 0 6 8C5 3 3 0 0-3-3 0-5 3-6 8Z";
+    return `<g class="sale" data-x="${p.x.toFixed(1)}" data-y="${p.y.toFixed(1)}" style="animation-delay:${(i / pasos.length).toFixed(2)}s" transform="translate(${x.toFixed(1)} ${yy.toFixed(1)}) rotate(${(rad * 180 / Math.PI + 90).toFixed(0)}) scale(${grande})"><path class="borde" d="${u}"/><path class="crema" d="${u}"/></g>`; }).join("");
+}
+function pintarCamino(anda = true) {
+  if (parada >= RUTAS[S.camino].paradas) parada = RUTAS[S.camino].paradas - 1;
+  $$("#paradas button").forEach((b, i) => { const c = PARADAS[i][4][S.camino]; b.hidden = !c; if (!c) return; const [x, yy] = c;
+    b.style.cssText = `--x:${x / 16}%;--y:${(yy / 8.93).toFixed(2)}%;--cx:${(100 - yy / 8.93).toFixed(2)}%;--cy:${x / 16}%`; b.setAttribute("aria-pressed", i === parada); });
+  const [nombre, frase, foto, alt] = PARADAS[parada], f = $("#parada"), img = $("img", f); if (img.getAttribute("src") !== `a/${foto}.webp`) img.src = `a/${foto}.webp`; img.alt = alt; $("h3", f).textContent = nombre; $("p", f).textContent = frase;
+  if (anda) caminar();
+}
+
+// ——— los caballos
+let visto = "Chimango", demora;
+$("#nombres").innerHTML = CABALLOS.map(([n]) => `<li><button type="button" data-caballo="${n}">${n}</button></li>`).join("");
+function pintarCaballos(entra) {
+  const [n, pelo, foto, filtro] = CABALLOS.find(c => c[0] === visto), img = $("#c-foto"), va = S.caballos.includes(n);
+  if (img.getAttribute("src") !== `a/h-${foto}.webp`) img.src = `a/h-${foto}.webp`; img.style.filter = filtro || "none"; img.alt = `${n}, de perfil (foto de ejemplo)`;
+  if ($("#c-nombre").textContent !== n) { $("#c-nombre").textContent = n; $("#c-pelo").textContent = pelo + "."; }
+  if (entra && !calmo.matches) img.animate([{ transform: "translateX(-40px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500, easing: "cubic-bezier(.2,.7,.3,1)" });
+  $("#c-voy").textContent = va ? `Sacar a ${n}` : `Quiero ir con ${n}`;
+  $("#c-van").textContent = S.caballos.length ? `Van en tu pedido: ${y(S.caballos)}.` : "";
+  $$("[data-caballo]", $("#nombres")).forEach(b => { const k = b.dataset.caballo, on = S.caballos.includes(k); b.classList.toggle("elegido", on); b.setAttribute("aria-current", k === n); b.setAttribute("aria-label", on ? `${k}, en tu pedido` : k); });
+}
+const ver = n => { if (n === visto) return; visto = n; pintarCaballos(true); };
+$("#nombres").addEventListener("pointerover", e => { const b = e.target.closest("button"); clearTimeout(demora); if (b && e.pointerType === "mouse") demora = setTimeout(() => ver(b.dataset.caballo), 110); });
+$("#nombres").addEventListener("pointerout", () => clearTimeout(demora));
+$("#c-voy").onclick = () => { const i = S.caballos.indexOf(visto); if (i >= 0) S.caballos.splice(i, 1); else if (S.caballos.length < MAX_CABALLOS) S.caballos.push(visto); else return aviso("Podés marcar hasta 8 caballos."); pintar(); };
+
+// ——— la ropa
+const tilde = i => `<span class="tilde" aria-hidden="true"><b>${i + 1}</b></span>`;
+$("#marcas").innerHTML = ROPA.map(([k, n, x, yy], i) => `<button type="button" data-ropa="${k}" style="--x:${x}%;--y:${yy}%" aria-label="${n}">${tilde(i)}<span class="n">${n}</span></button>`).join("");
+$("#prendas").innerHTML = ROPA.map(([k, n, , , f], i) => `<li><button type="button" data-ropa="${k}">${tilde(i)}<strong>${n}</strong><span class="dice-r">${f}</span></button></li>`).join("");
+function pintarRopa() {
+  const hace = r => !r[5] || r[5].includes(S.salida);
+  for (const r of ROPA) { const [k, , , , f] = r; $$(`[data-ropa="${k}"]`).forEach(b => { b.setAttribute("aria-pressed", S.ropa.includes(k)); b.classList.toggle("apagada", !hace(r)); const d = $(".dice-r", b); if (d) d.textContent = hace(r) ? f : "Esta vez no hace falta."; }); }
+  const falta = ROPA.filter(r => hace(r) && !S.ropa.includes(r[0])).map(r => r[1].toLowerCase());
+  const luz = `Marcá lo que ya tenés para salir ${CUANDO[S.salida]}.`; if ($("#r-luz").textContent !== luz) $("#r-luz").textContent = luz;
+  const t = falta.length ? `Te falta: ${y(falta)}.` : "Listo, ya estás para salir."; if ($("#falta").textContent !== t) $("#falta").textContent = t;
+}
+
+// ——— el turno
+$("#horas").innerHTML = HORAS_DIA.map(h => `<button type="button" data-h="${h}">${h}:00</button>`).join("");
+let armados = "", cuantosChicos = -1;
+function pintarTurno() {
+  const ds = dias(), d = elDia(), m = laHora(d), k = S.salida;
+  for (const g of ["grandes", "chicos"]) { const n = g === "grandes" ? S.grandes : S.chicos.length, [menos, mas] = $$(`[data-mas="${g}"]`); $("#n-" + g).textContent = n;
+    menos.setAttribute("aria-disabled", n <= (g === "grandes" ? 1 : 0)); mas.setAttribute("aria-disabled", n >= (g === "grandes" ? 10 : 8)); }
+  if (cuantosChicos !== S.chicos.length) { cuantosChicos = S.chicos.length; $("#edades").innerHTML = S.chicos.map((e, i) => `<label>Edad ${i + 1}<input data-edad="${i}" inputmode="numeric" maxlength="2" placeholder="?" autocomplete="off" aria-label="Edad del chico ${i + 1}, de 2 a 17"></label>`).join(""); }
+  $$("#edades input").forEach((c, i) => { if (document.activeElement !== c) c.value = S.chicos[i] || ""; });
+  $("#nunca").setAttribute("aria-checked", S.nunca);
+  if (armados !== ds.join()) { armados = ds.join(); $("#dias").innerHTML = ds.map(s => { const f = deISO(s), o = sol(s), hoy = s === hoyISO();
+    return `<button type="button" data-d="${s}" aria-label="${hoy ? "hoy, " : ""}${fecha(s)}: el sol sale ${reloj(o.sale)} y se esconde ${reloj(o.pone)}"><strong>${hoy ? "hoy" : DIA[f.getUTCDay()]} ${f.getUTCDate()}</strong><svg viewBox="0 0 100 52" aria-hidden="true"><path d="M8 46A42 40 0 0 1 92 46" fill="none" stroke="currentColor" stroke-width="2"/><path d="M0 46H100" stroke="currentColor" stroke-width="2"/><circle r="7" fill="currentColor"/></svg><span class="horario"><span>${reloj(o.sale)}</span><span>${reloj(o.pone)}</span></span></button>`; }).join(""); }
+  const t = Math.PI * HORAS[k].t; $$("#dias button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.d === d); const c = $("circle", b); c.setAttribute("cx", (50 - 42 * Math.cos(t)).toFixed(1)); c.setAttribute("cy", (46 - 40 * Math.sin(t)).toFixed(1)); });
+  $("#horas").hidden = k !== "dia";
+  $$("#horas button").forEach(b => { const h = +b.dataset.h; b.hidden = !!d && !horasDia(d).includes(h); b.setAttribute("aria-pressed", h * 60 === m); });
+  const e = k === "dia" ? "" : !d ? "Elegí el día y te decimos a qué hora te esperan." : `Te esperan ${reloj(m)}, el sol ${k === "alba" ? "sale " + reloj(sol(d).sale) : "se esconde " + reloj(sol(d).pone)}.`; if ($("#espera").textContent !== e) $("#espera").textContent = e;
+  const cuando = d && m ? `El ${fecha(d)} ${k === "dia" ? "a las " + reloj(m) : CUANDO[k] + ", " + reloj(m)}.` : d ? "Falta elegir la hora." : "Falta elegir el día.";
+  $("#frase").textContent = `${mayus(gente())}, ${RUTAS[S.camino].nombre}. ${cuando}${S.caballos.length ? " Con " + y(S.caballos) + "." : ""}`;
+  if (d) $("#e-dia").textContent = ""; if (m || k !== "dia") $("#e-hora").textContent = "";
+}
+
+function pintar() {
+  pintarTurno(); pintarRopa(); pintarCaballos(false);
+  $$("[data-camino]").forEach(b => b.setAttribute("aria-pressed", b.dataset.camino === S.camino));
+  $("#sonido").textContent = "Relincho: " + (S.son ? "con sonido" : "sin sonido"); sonido = S.son;
+  guardar();
+}
+
+// ——— toques
+let guardado, apaga;
+function aviso(x, f) { const t = $("#toast"); t.textContent = x; if (f) { const b = document.createElement("button"); b.type = "button"; b.className = "link"; b.textContent = "Deshacer"; b.onclick = () => { t.classList.remove("si"); f(); }; t.append(b); } t.classList.add("si"); clearTimeout(apaga); apaga = setTimeout(() => t.classList.remove("si"), 8000); }
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.luzA) { S.elegida = true; guardar(); } // la luz la cambia portada.js y llega por el evento
+  else if (d.camino) { S.camino = d.camino; parada = RUTAS[S.camino].paradas - 1; pintarCamino(); pintar(); }
+  else if (d.parada) { parada = +d.parada; pintarCamino(); }
+  else if (d.caballo && b.closest("#nombres")) { clearTimeout(demora); ver(d.caballo); }
+  else if (d.ropa) { const i = S.ropa.indexOf(d.ropa); if (i < 0) S.ropa.push(d.ropa); else S.ropa.splice(i, 1); pintar(); }
+  else if (d.mas) { if (d.mas === "grandes") S.grandes = Math.max(1, Math.min(10, S.grandes + +d.n)); else if (+d.n < 0) S.chicos.pop(); else if (S.chicos.length < 8) S.chicos.push(0); pintar(); }
+  else if (d.d) { S.d = d.d; pintar(); }
+  else if (d.h) { S.h = +d.h; pintar(); }
+});
+$("#nunca").onclick = () => { S.nunca = !S.nunca; pintar(); };
+$("#edades").addEventListener("input", e => { const t = e.target.value.replace(/\D/g, ""); e.target.value = t; S.chicos[+e.target.dataset.edad] = t >= 2 && t <= 17 ? +t : 0; pintar(); });
+$("#edades").addEventListener("focusout", e => { e.target.value = S.chicos[+e.target.dataset.edad] || ""; });
+$("#edades").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+$("#sonido").onclick = () => { S.son = !S.son; pintar(); };
+$("#mandar").onclick = () => {
+  pintar(); const d = elDia(), m = laHora(d), falta = !d ? "#dias button" : !m ? "#horas button:not([hidden])" : "";
+  $("#e-dia").textContent = d ? "" : "Elegí qué día."; $("#e-hora").textContent = S.salida === "dia" && !m ? "Elegí a qué hora." : "";
+  if (falta) { const f = $(falta); f.focus({ preventScroll: true }); f.scrollIntoView({ block: "center" }); return; }
+  open("https://wa.me/?text=" + encodeURIComponent(mensaje()), "_blank", "noopener");
+};
+function volver(x) { S = x; parada = RUTAS[S.camino].paradas - 1; cuantosChicos = -1; irA(S.salida, 0); S.salida = luzActual(); pintarCamino(); pintar(); }
+$("#limpiar").onclick = () => { guardado = S; S = { ...vacio(), salida: luzActual(), son: S.son }; parada = RUTAS[S.camino].paradas - 1; cuantosChicos = -1; $("#e-dia").textContent = $("#e-hora").textContent = ""; pintarCamino(); pintar(); aviso("Empezamos de nuevo.", () => volver(guardado)); };
+
+// ——— la luz manda: cambiarla arriba o en el turno es lo mismo
+addEventListener("luz", e => { S.salida = e.detail; pintar(); });
+const sol_ = $("#sol"), elige = () => { S.elegida = true; guardar(); };
+sol_.addEventListener("pointerdown", elige); sol_.addEventListener("keydown", e => { if (/^(Arrow|Home|End)/.test(e.key)) elige(); });
+addEventListener("pagehide", guardar);
+
+// ——— menú
+const M = $("#abremenu"), menu = v => { M.setAttribute("aria-expanded", v); $("header").classList.toggle("menu", v); };
+M.onclick = () => menu(M.getAttribute("aria-expanded") !== "true"); $("header").addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("header").classList.contains("menu")) { menu(false); M.focus(); } });
+
+// ——— el caballo con el que llegaste al mar va en el pedido (reemplaza al del paseo anterior, no a los que marcaste abajo)
+let delPaseo = ""; addEventListener("montado", ({ detail: { caballo, llego } }) => { if (!llego) return; if (delPaseo && delPaseo !== caballo) S.caballos = S.caballos.filter(c => c !== delPaseo), delPaseo = ""; if (!S.caballos.includes(caballo) && S.caballos.length < MAX_CABALLOS) { S.caballos.push(caballo); delPaseo = caballo; } S.camino = "playa"; parada = RUTAS.playa.paradas - 1; ver(caballo); pintarCamino(); pintar(); });
+
+// ——— arranque
+if (S.elegida) irA(S.salida, 0); S.salida = luzActual();
+pintarCamino(); pintar();
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); caminar(); } }, { threshold: .3 }).observe($(".mapa"));
+angosta.addEventListener("change", caminar);
+setInterval(() => { if (!document.hidden) pintarTurno(); }, 6e4);
+}
+</script>
+</body>
+</html>
