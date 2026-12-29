@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Lugui: ¿Qué color sos? Ropa lisa por mayor y menor en Mar del Plata</title>
+<meta name="description" content="Elegí color, talle y cantidad de remeras, chombas, buzos y camperas lisas. Armá el pedido por mayor o menor y mandalo por WhatsApp. Muestra, Soler 6140, Mar del Plata.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="¿Qué color sos? Armá tu pedido">
+<meta property="og:description" content="Sacá una prenda del estante y armá el pedido por mayor.">
+<meta property="og:image" content="https://fran-valentin.github.io/muestras/v4n8/a/compartir.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181a'/%3E%3Cg fill='none' stroke-width='4' stroke-linecap='round'%3E%3Cpath stroke='%23f2bd2c' d='M7 10h18'/%3E%3Cpath stroke='%23c4222c' d='M7 17h18'/%3E%3Cpath stroke='%23fff' d='M7 24h18'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="a/titulo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="a/texto.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Titulo;src:url(a/titulo.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(a/texto.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(a/negrita.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--c:#c4222c;--sobre:#fff;--tinta:#17181a;--gris:#e4e6e8;--chapa:#a9adb2;--linea:#c5c9cd;--barra:52px;--panel:264px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:400 17px/1.45 Barlow,system-ui,sans-serif;overflow-x:hidden}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:Titulo,"Arial Narrow",sans-serif;font-weight:700;line-height:.95;margin:0 0 12px;text-transform:uppercase}
+h2{font-size:clamp(38px,7vw,72px)}
+h2::after{content:"";display:block;width:72px;height:10px;margin-top:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45)}
+h3{font-size:28px}
+p{margin:0 0 12px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:17px;color:var(--tinta)}
+button,select,summary{cursor:pointer}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}
+input,select,textarea{background:#fff;border:2px solid #7d838a;border-radius:4px;min-height:44px;padding:8px 10px}
+textarea{width:100%;resize:vertical}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.salto{position:absolute;left:8px;top:8px;z-index:60;background:#fff;padding:12px;font-size:17px}
+.salto{min-height:44px}
+.salto:not(:focus){transform:translateY(-300%)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 16px;border:2px solid var(--tinta);border-radius:4px;background:var(--tinta);color:#fff;font-weight:600;text-decoration:none;text-align:center;line-height:1.15;transition:transform .12s}
+.boton:active,.colores button:active,.tipos button:active,.talles button:active,.pasos button:active,#barrita button:active{transform:scale(.96)}
+.boton.claro{background:#fff;color:var(--tinta)}
+.boton.color{background:var(--c);color:var(--sobre)}
+.fila{display:flex;gap:8px;align-items:center}
+.chica{font-size:16px;color:#474b50}
+
+#barra{position:fixed;inset:0 0 auto 0;height:var(--barra);z-index:40;display:flex;align-items:center;gap:8px;padding:0 10px;background:#fff;border-bottom:4px solid var(--c)}
+.marca{font:700 30px/44px Titulo,sans-serif;text-decoration:none;margin-right:auto;min-width:72px}
+#b-menu,#b-sonido{height:42px;min-width:44px;padding:0 12px;background:#fff;border:2px solid var(--linea);border-radius:4px;font-size:16px}
+#b-sonido{min-width:100px}
+#b-sonido[aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:#fff}
+#menu{display:none;position:absolute;top:100%;right:0;width:min(260px,100%);background:#fff;border:2px solid var(--tinta);flex-direction:column}
+#menu.abierto{display:flex}
+#menu a{padding:11px 16px;text-decoration:none;border-bottom:1px solid var(--linea)}
+
+#estante{position:relative;height:100svh;min-height:560px}
+#estante>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#estante>.pilas{touch-action:pan-y}
+#estante>.tela{pointer-events:none;z-index:30}
+.hueco,.percha{position:absolute;pointer-events:none}
+.hueco{left:0;right:0;top:calc(var(--barra) + 72px);bottom:var(--panel)}
+.percha{left:0;right:0;top:calc(var(--barra) + 2px);bottom:var(--panel)}
+.percha canvas{width:100%;height:100%;object-fit:contain;object-position:center}
+.cartel{position:absolute;left:12px;right:12px;top:calc(var(--barra) + 6px);height:66px;pointer-events:none;overflow:hidden}
+.cartel h1{font-size:min(11.6vw,46px);margin:0;white-space:nowrap}
+.cartel p{font-size:16px;margin:0;white-space:nowrap;color:#3d4146}
+#estante.afuera .cartel{visibility:hidden}
+#mano{position:absolute;left:0;right:0;bottom:0;height:var(--panel);z-index:5;background:var(--gris);border-top:4px solid var(--chapa);padding:6px 8px;display:flex;flex-direction:column;gap:6px}
+#mano>div:not(.colores){display:flex;flex-direction:column;gap:6px;width:100%;max-width:560px;margin:0 auto}
+.colores{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:100%;max-width:560px;margin:0 auto;flex:none}
+.colores button{height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.colores button::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--m);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 -5px 8px rgba(0,0,0,.18)}
+.colores button[aria-pressed=true]::before{box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 0 0 3px #fff,0 0 0 6px var(--tinta)}
+#mano>.colores{width:calc(100% + 16px);max-width:576px;margin:0 -8px}
+#mano{align-items:center}
+#mano>.colores{align-self:center;margin:0}
+.colores.tres{grid-template-columns:repeat(3,44px);justify-content:center}
+.pista{font-size:16px;margin:0;line-height:1.3;text-align:center;min-height:42px;display:grid;place-items:center}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#chip{display:flex;align-items:center;gap:12px;height:60px;padding:2px 10px;background:#fff;border:2px solid var(--linea);border-radius:4px;text-align:left}
+#chip canvas{width:72px;height:52px}
+#chip span span{display:block;font-size:16px}
+#repetir-1{min-height:44px;font-size:16px}
+#mano .fila{min-height:44px}
+#nombre-color{flex:1;margin:0;height:44px;padding:0 12px;display:flex;align-items:center;background:var(--c);color:var(--sobre);border:2px solid rgba(0,0,0,.55);border-radius:4px;font:700 30px/1 Titulo,sans-serif;text-transform:uppercase}
+#volver{min-height:44px;font-size:16px}
+.tipos,.talles{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+#mano .tipos,#mano .talles{display:grid;flex-direction:row}
+.tipos button,.talles button{height:44px;padding:0;border:2px solid #7d838a;background:#fff;border-radius:4px;font-size:16px}
+[aria-checked=true],.pestanas [aria-selected=true]{background:var(--tinta)!important;color:#fff!important;border-color:var(--tinta)!important}
+.pasos{display:flex;flex:none}
+.pasos button{width:46px;height:48px;border:2px solid #7d838a;background:#fff;font-size:26px;line-height:1;padding:0}
+.pasos button:first-child{border-radius:4px 0 0 4px}.pasos button:last-child{border-radius:0 4px 4px 0}
+#cuantas{width:58px;height:48px;text-align:center;border-radius:0;border-width:2px 0;font-weight:600;font-size:20px;padding:0}
+#sumar{flex:1;font-size:19px}
+#sacudir{position:absolute;right:8px;top:calc(var(--barra) + 8px);z-index:6;height:44px;padding:0 14px;background:#fff;border:2px solid var(--tinta);border-radius:22px;font-size:16px}
+
+main>section:not(#estante),footer{padding:44px 8px;scroll-margin-top:var(--barra)}
+.ancho{max-width:1160px;margin:0 auto}
+.bajada{font-size:18px;max-width:46ch}
+.pestanas{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.pestanas button{flex:1 1 auto;min-height:44px;padding:0 10px;border:2px solid #7d838a;background:#fff;border-radius:4px;font-size:16px}
+.pestanas b{margin-left:6px;font-weight:700}
+#grilla{width:100%;border-collapse:collapse;table-layout:fixed}
+#grilla th,#grilla td{padding:0;border-bottom:1px solid var(--linea);text-align:center;font-size:16px}
+#grilla thead th{height:36px;background:var(--gris);border-bottom:3px solid var(--chapa);font-weight:600}
+#grilla thead th:first-child{width:72px}
+#grilla thead th:last-child{width:48px}
+#grilla th[scope=row]{text-align:left;font-weight:400;padding-left:4px;border-left:8px solid var(--m);box-shadow:inset 1px 0 rgba(0,0,0,.45)}
+#grilla td{height:50px}
+#grilla td input{width:100%;height:48px;text-align:center;border:1px solid var(--linea);border-radius:0;padding:0;font-size:16px;scroll-margin:120px}
+#grilla td input.hay{font-weight:700;background:var(--gris);border-color:#7d838a}
+#grilla td input.elegido{outline:3px solid var(--tinta);outline-offset:-3px}
+#grilla td.suma,#grilla tfoot td,#grilla tfoot th{font-weight:700}
+#grilla tfoot th,#grilla tfoot td{height:44px;border-top:3px solid var(--chapa)}
+#grilla tfoot td:last-child{background:var(--c);color:var(--sobre);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+#grilla .mm{display:none}
+#barrita{position:sticky;bottom:0;z-index:10;background:var(--tinta);color:#fff;padding:6px 0 calc(8px + env(safe-area-inset-bottom));text-align:center}
+#barrita p{margin:0 0 4px;font-size:16px}
+#barrita div{display:flex;gap:4px;justify-content:center;padding:0 4px}
+#barrita button{min-width:46px;height:48px;border:0;border-radius:4px;background:#fff;font-size:20px;padding:0 6px}
+#barrita #b-teclado{font-size:16px}
+#barrita output{min-width:46px;font:700 30px/48px Titulo,sans-serif}
+#repite{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+#repite label{flex:1 1 140px;display:flex;align-items:center;gap:8px}
+#repite label:nth-child(2){flex:0 1 150px}
+#repite select{flex:1;min-width:0}
+#repite .boton{flex:1 1 100%}
+.pie-grilla{justify-content:space-between;margin:16px 0}
+#g-total{margin:0;font:700 26px/1.1 Titulo,sans-serif;text-transform:uppercase}
+
+#pegar{background:var(--gris);border-block:4px solid var(--chapa)}
+#lista{font-size:18px;line-height:1.6;background:#fff repeating-linear-gradient(#fff 0 27.8px,#dfe2e5 27.8px 28.8px);background-attachment:local;margin-bottom:10px}
+#pegar .fila{flex-wrap:wrap;justify-content:space-between}
+.sel{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#leido{margin-top:16px;font-weight:600}
+#leido ul{padding-left:20px;font-weight:400}
+#dudas{margin-top:12px;background:#fff;border-left:8px solid #b3261e;padding:14px 10px}
+#dudas ul{list-style:none;padding:0;margin:0}
+#dudas li{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#dudas li input{flex:1 1 100%;min-width:0}
+#dudas li p{flex:1 1 100%;margin:0;font-size:16px;color:#8c1d17}
+#dudas li button{flex:1}
+
+.casos{display:flex;flex-direction:column;border-top:3px solid var(--tinta);margin-bottom:18px;align-self:start;width:100%}
+.casos button{min-height:58px;text-align:left;border:0;border-bottom:3px solid var(--tinta);background:#fff;padding:6px 12px;font:700 30px/1 Titulo,sans-serif;text-transform:uppercase}
+#p-n{width:80px}
+#para .colores{margin:6px 0}
+#reparto{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;align-items:end}
+#reparto li span{display:block;height:80px;position:relative;background:var(--gris)}
+#reparto i{position:absolute;inset:0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45);transform-origin:bottom;transition:transform .3s}
+#reparto b{display:block;font:700 28px/1.2 Titulo,sans-serif}
+
+#combinar{background:linear-gradient(#f1f2f3,#dcdfe2);border-top:4px solid var(--chapa);border-bottom:4px solid var(--chapa)}
+#combinar .tipos{max-width:520px}
+.duo{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:8px auto}
+.duo figure{margin:0;text-align:center;min-width:0}
+.duo canvas{width:112%;margin-left:-6%;height:auto;aspect-ratio:1;display:block}
+.duo figcaption{font:700 26px/1.2 Titulo,sans-serif;text-transform:uppercase}
+.centro{display:flex;margin:16px auto 0}
+
+#pila{width:100%;height:auto;aspect-ratio:2;display:block;border-bottom:12px solid var(--chapa);margin-bottom:6px}
+#renglones{list-style:none;padding:0;margin:0 0 16px}
+#renglones li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--linea);padding:6px 0}
+#renglones li i{width:14px;align-self:stretch;background:var(--m);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45);flex:none}
+#renglones li span{flex:1;min-width:0}
+#renglones li button{height:44px;min-width:44px;background:#fff;border:2px solid var(--linea);border-radius:4px;font-size:16px;padding:0 8px}
+fieldset{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+legend{font-weight:600;padding:0;margin-bottom:4px}
+fieldset label{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:2px solid var(--linea);border-radius:4px}
+fieldset input{width:20px;height:20px;min-height:0;accent-color:var(--tinta)}
+fieldset label:has(:checked){border-color:var(--tinta);font-weight:600}
+.campo{display:block;margin-bottom:10px}
+.campo input,.campo textarea{display:block;width:100%}
+.mensaje .boton{width:100%;margin-bottom:8px}
+#mensaje{font:400 17px/1.45 Barlow,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--gris);border-left:8px solid var(--c);padding:12px;margin:0 0 12px;max-height:340px;overflow:auto}
+.boton.wa{background:#0f6b3c;border-color:#0f6b3c}
+.boton[aria-disabled=true]{background:#e4e6e8;border-color:#7d838a;color:#474b50}
+#repetir-2{margin-bottom:14px}
+#preguntas{border-top:4px solid var(--chapa)}
+.pasos-pedir{padding:0;list-style:none;counter-reset:p;margin:0 0 32px}
+.pasos-pedir li{counter-increment:p;display:flex;gap:14px;margin-bottom:14px}
+.pasos-pedir li::before{content:counter(p);font:700 46px/.9 Titulo,sans-serif;min-width:24px}
+details{border-bottom:1px solid var(--linea)}
+summary{min-height:48px;display:list-item;padding:12px 0;font-weight:600}
+
+footer{background:var(--tinta);color:#fff;padding-bottom:110px!important}
+footer .chica,footer figcaption{color:#d0d3d6;font-size:16px}
+address{font:700 40px/1.05 Titulo,sans-serif;font-style:normal;text-transform:uppercase;margin-bottom:12px}
+footer .boton{background:#fff;color:var(--tinta);border-color:#fff;margin-bottom:24px}
+footer figure{margin:0}footer svg{width:100%;height:auto;max-width:520px;display:block}
+.aviso-muestra{margin-top:28px;padding-top:14px;border-top:1px solid #55595e}
+
+#flotante{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:12px;align-items:center;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:4px solid var(--c)}
+#flotante p{margin:0;font-weight:600}
+#aviso{position:fixed;left:8px;right:8px;top:calc(var(--barra) + 6px);z-index:50;max-width:520px;margin:auto;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;background:var(--tinta);color:#fff;border-radius:4px}
+#aviso p{margin:0}
+#aviso button{height:44px;border:0;border-radius:4px;padding:0 12px;background:#fff}
+
+@media (min-width:640px){
+  main>section:not(#estante),footer{padding:64px 24px}
+  .dos-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+  .duo canvas{width:100%;margin:0}
+  .colores.tres{grid-template-columns:repeat(9,minmax(0,44px))}
+}
+/* compu y celular acostado: el panel a un costado y el estante grande */
+@media (min-width:900px),(orientation:landscape) and (max-height:500px) and (min-width:640px){
+  :root{--lado:clamp(372px,31vw,500px)}
+  #menu{display:flex;position:static;width:auto;flex-direction:row;border:0;margin-right:12px}
+  #menu a{border:0;padding:10px 9px;font-size:16px}
+  #b-menu{display:none}
+  #estante{min-height:390px}
+  .lado{position:absolute;left:0;top:var(--barra);bottom:0;width:var(--lado);display:flex;flex-direction:column;justify-content:center;background:var(--gris);border-right:6px solid var(--chapa);z-index:5}
+  .cartel{position:static;height:auto;padding:0 16px 18px;overflow:visible}
+  .cartel h1{font-size:calc(var(--lado)*.25);white-space:normal;margin-bottom:10px}
+  .cartel p{white-space:normal;font-size:18px}
+  #mano{position:static;height:var(--panel);border:0;flex:none;padding:6px 10px}
+  #mano>.colores{width:calc(100% + 20px)}
+  .hueco{left:var(--lado);top:var(--barra);bottom:0}
+  .percha{left:var(--lado);top:calc(var(--barra) + 8px);bottom:8px}
+  #sacudir{left:calc(var(--lado) + 12px);right:auto;top:calc(var(--barra) + 12px)}
+  #estante.afuera .cartel{visibility:visible}
+  #grilla thead th:first-child{width:130px}
+  #grilla thead th:last-child{width:80px}
+}
+@media (orientation:landscape) and (max-height:500px) and (min-width:640px){
+  .cartel{padding-bottom:0}
+  .cartel h1{font-size:40px;white-space:nowrap}
+  .cartel p{display:none}
+  #estante.afuera .cartel{display:none}
+  #menu{display:none;position:absolute;flex-direction:column;width:260px;border:2px solid var(--tinta);max-height:calc(100svh - 60px);overflow:auto;margin:0}
+  #menu.abierto{display:flex}
+  #b-menu{display:block}
+}
+@media (min-width:900px) and (max-width:1100px){#menu a{padding:10px 4px}#menu a:first-child{display:none}}
+@media (min-width:900px) and (min-height:501px){
+  #grilla td{height:54px;padding:0 4px}
+  #grilla td:not(.suma) div{display:flex;justify-content:center}
+  #grilla .mm{display:block;flex:none;width:40px;height:44px;border:1px solid var(--linea);background:#fff;font-size:22px;padding:0}
+  #grilla td input{height:44px;max-width:64px}
+  #grilla tfoot td{padding:0}
+  .mensaje{position:sticky;top:70px}
+  #repite label,#repite label:nth-child(2){flex:0 0 auto}
+  #repite select{flex:0 0 160px}
+  #repite .boton{flex:0 0 auto}
+}
+@media (min-width:1600px){body{font-size:19px}.ancho{max-width:1320px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Lugui","address":{"@type":"PostalAddress","streetAddress":"Soler 6140","addressLocality":"Mar del Plata","addressRegion":"Buenos Aires","addressCountry":"AR"}}</script>
+</head>
+<body>
+<a class="salto" href="#mayor">Ir al pedido por mayor</a>
+<header id="barra">
+  <a class="marca" href="#estante" data-ir="estante">LUGUI</a>
+  <button type="button" id="b-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Secciones">
+    <a href="#estante" data-ir="estante">El estante</a>
+    <a href="#mayor" data-ir="mayor">Por mayor</a>
+    <a href="#pegar" data-ir="pegar">Pegá tu lista</a>
+    <a href="#para" data-ir="para">¿Para qué son?</a>
+    <a href="#combinar" data-ir="combinar">Combinalas</a>
+    <a href="#pedido" data-ir="pedido">Tu pedido</a>
+    <a href="#donde" data-ir="donde">Dónde</a>
+  </nav>
+  <button type="button" id="b-sonido" aria-pressed="false">Sonido no</button>
+</header>
+
+<main>
+<section id="estante" aria-labelledby="titulo">
+  <canvas class="pilas" aria-hidden="true"></canvas>
+  <canvas class="tela" aria-hidden="true"></canvas>
+  <div class="hueco"></div>
+  <div class="percha"></div>
+  <div class="lado">
+    <div class="cartel">
+      <h1 id="titulo">¿Qué color sos?</h1>
+      <p>Ropa lisa por mayor y menor. Mar del Plata.</p>
+    </div>
+    <div id="mano">
+      <div class="colores" role="group" aria-label="Sacar una prenda por color" data-colores="mano"></div>
+      <div class="m-estante">
+        <p class="pista">Pasá el dedo por una pila y tocá para sacarla.</p>
+        <div class="dos">
+          <button type="button" class="boton" data-ir="mayor">Pedir por mayor</button>
+          <button type="button" class="boton claro" data-ir="pegar">Pegar mi lista</button>
+        </div>
+        <button type="button" id="chip" data-ir="pedido"><canvas width="120" height="88" aria-hidden="true"></canvas><span><b>Tu pedido</b><span id="chip-n">vacío</span></span></button>
+        <button type="button" id="repetir-1" class="boton claro" hidden></button>
+      </div>
+      <div class="m-prenda" hidden>
+        <div class="fila nombre"><p id="nombre-color">Rojo</p><button type="button" class="boton claro" id="volver">Volver al estante</button></div>
+        <div class="tipos" role="radiogroup" aria-label="Prenda" id="tipos"></div>
+        <div class="talles" role="radiogroup" aria-label="Talle" id="talles"></div>
+        <div class="fila">
+          <div class="pasos"><button type="button" id="menos" aria-label="Una menos">−</button><input id="cuantas" inputmode="numeric" autocomplete="off" maxlength="3" value="1" aria-label="Cantidad"><button type="button" id="mas" aria-label="Una más">+</button></div>
+          <button type="button" class="boton color" id="sumar">Sumar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button" id="sacudir" hidden>Sacudir</button>
+</section>
+
+<section id="mayor" aria-labelledby="h-mayor">
+  <div class="ancho">
+    <h2 id="h-mayor">La grilla por mayor</h2>
+    <p class="bajada">Filas de color, columnas de talle. Tocá un casillero y escribí, o usá + y −.</p>
+    <div class="pestanas" id="g-prendas" role="tablist" aria-label="Prenda de la grilla"></div>
+    <div id="g-caja" role="tabpanel">
+      <table id="grilla"><caption class="oculto" id="g-titulo"></caption><thead></thead><tbody></tbody><tfoot></tfoot></table>
+    </div>
+    <div id="barrita" hidden role="group" aria-label="Cambiar el casillero elegido">
+      <p id="b-cual"></p>
+      <div><button type="button" data-d="-10">−10</button><button type="button" data-d="-1">−</button><output id="b-n">0</output><button type="button" data-d="1">+</button><button type="button" data-d="10">+10</button><button type="button" id="b-teclado">Escribir</button></div>
+    </div>
+    <form id="repite">
+      <label>Repetir la fila <select id="r-de"></select></label>
+      <label>en <select id="r-a"></select></label>
+      <button type="submit" class="boton claro">Repetir en otro color</button>
+    </form>
+    <div class="fila pie-grilla"><p id="g-total" role="status"></p><button type="button" class="boton claro" id="borrar">Borrar todo</button></div>
+    <p class="chica">Los colores y talles son de ejemplo. Lugui confirma cuáles hay. El buzo cuello redondo se anota acá, sin dibujo.</p>
+  </div>
+</section>
+
+<section id="pegar" aria-labelledby="h-pegar">
+  <div class="ancho dos-col">
+    <div>
+      <h2 id="h-pegar">Pegá tu lista</h2>
+      <p class="bajada">Como te la pasaron por WhatsApp. Se suma a la grilla.</p>
+      <label for="lista" class="oculto">Tu lista</label>
+      <textarea id="lista" rows="7" placeholder="12 negras M, 6 rojas L&#10;negro: 3 S, 4 M&#10;10 buzos azules XL"></textarea>
+      <div class="fila"><label class="sel">Si no dice prenda, son <select id="l-prenda"></select></label><button type="button" class="boton color" id="leer">Pasar a la grilla</button></div>
+    </div>
+    <div aria-live="polite">
+      <div id="leido"></div>
+      <div id="dudas" hidden><h3>Esto no lo entendí</h3><p>Corregilo y probá de nuevo. No se sumó.</p><ul></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="para" aria-labelledby="h-para">
+  <div class="ancho">
+    <h2 id="h-para">¿Para qué son?</h2>
+    <p class="bajada">Elegí el caso y la cantidad. Te dejamos los talles repartidos para arrancar.</p>
+    <div class="dos-col">
+      <div class="casos" role="radiogroup" aria-label="Para qué son" id="casos"></div>
+      <div class="mezcla">
+        <p id="caso-dice"></p>
+        <div class="fila"><label class="sel">Cuántas <input id="p-n" inputmode="numeric" maxlength="3" value="20" autocomplete="off"></label><label class="sel">Prenda <select id="p-prenda"></select></label></div>
+        <div class="colores" role="group" aria-label="Color de la mezcla" data-colores="para"></div>
+        <ul id="reparto" aria-live="polite"></ul>
+        <p class="chica">Es un punto de partida. Ajustalo con los talles de tu gente.</p>
+        <button type="button" class="boton color" id="p-poner">Poner en la grilla</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="combinar" aria-labelledby="h-combinar">
+  <div class="ancho">
+    <h2 id="h-combinar">Combinalas</h2>
+    <p class="bajada">Dos colores lado a lado, para ver cómo queda el grupo.</p>
+    <div class="tipos claros" role="radiogroup" aria-label="Prenda para combinar" id="c-tipos"></div>
+    <div class="duo">
+      <figure><canvas width="520" height="520" id="c-a" role="img"></canvas><figcaption id="c-na"></figcaption><div class="colores tres" role="group" aria-label="Primer color" data-colores="a"></div></figure>
+      <figure><canvas width="520" height="520" id="c-b" role="img"></canvas><figcaption id="c-nb"></figcaption><div class="colores tres" role="group" aria-label="Segundo color" data-colores="b"></div></figure>
+    </div>
+    <button type="button" class="boton color centro" id="c-pedir">Anotar cantidades de las dos</button>
+  </div>
+</section>
+
+<section id="pedido" aria-labelledby="h-pedido">
+  <div class="ancho">
+    <h2 id="h-pedido">Tu pedido</h2>
+    <button type="button" id="repetir-2" class="boton" hidden></button>
+    <div class="dos-col">
+      <div>
+        <canvas id="pila" role="img" aria-label="Pila vacía" width="600" height="300"></canvas>
+        <p id="escala" class="chica"></p>
+        <p id="vacio">Todavía no anotaste nada. Sacá una prenda del estante o usá la grilla.</p>
+        <ul id="renglones"></ul>
+        <fieldset><legend>Compra</legend><label><input type="radio" name="modo" value="mayor" checked> Por mayor</label><label><input type="radio" name="modo" value="menor"> Por menor</label></fieldset>
+        <fieldset><legend>Entrega</legend><label><input type="radio" name="entrega" value="retiro" checked> Retiro en Soler 6140</label><label><input type="radio" name="entrega" value="envio"> Envío</label></fieldset>
+        <label class="campo">Tu nombre <input id="p-nombre" autocomplete="name" maxlength="60"></label>
+        <label class="campo">Nota <textarea id="p-nota" rows="3" maxlength="400" placeholder="Para cuándo, logo, localidad..."></textarea></label>
+      </div>
+      <div class="mensaje">
+        <h3>Así sale el mensaje</h3>
+        <pre id="mensaje" tabindex="0" aria-label="Mensaje del pedido"></pre>
+        <p id="sin-senal" hidden>Sin señal. El pedido queda guardado: mandalo cuando vuelva.</p>
+        <a id="wa" class="boton wa" href="https://wa.me/5492235564359" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+        <button type="button" class="boton claro" id="copiar">Copiar</button>
+        <p><b>El precio y el mínimo los confirma Lugui.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" aria-labelledby="h-preg">
+  <div class="ancho dos-col">
+    <div>
+      <h2 id="h-preg">Cómo se pide</h2>
+      <ol class="pasos-pedir">
+        <li>Elegí color, talle y cantidad en el estante, en la grilla o pegando tu lista.</li>
+        <li>Revisá «Tu pedido» y poné tu nombre.</li>
+        <li>Mandalo por WhatsApp. Lugui confirma precio, mínimo, pago y entrega.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Preguntas</h2>
+      <details><summary>¿Cuánto sale?</summary><p>El precio lo confirma Lugui cuando recibe el pedido.</p></details>
+      <details><summary>¿Venden por menor?</summary><p>Sí, por mayor y por menor. El mínimo por mayor consultalo.</p></details>
+      <details><summary>¿Qué fabrican?</summary><p>Ropa lisa: remera de algodón, chomba piqué, buzo canguro, buzo cuello redondo y campera.</p></details>
+      <details><summary>¿Hay todos los colores y talles?</summary><p>Consultalo con el pedido. Acá los colores y talles son de ejemplo.</p></details>
+      <details><summary>¿Cómo pago y cómo llega?</summary><p>Se arregla con Lugui. Podés pedir retiro en Soler 6140 o preguntar por envío.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="donde">
+  <div class="ancho dos-col">
+    <div>
+      <h2>Dónde</h2>
+      <address>Soler 6140<br>Mar del Plata</address>
+      <p>Consultá el horario por WhatsApp.</p>
+      <a class="boton" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Soler+6140%2C+Mar+del+Plata">Cómo llegar</a>
+    </div>
+    <figure>
+      <svg viewBox="0 0 320 180" role="img" aria-label="Esquema: la calle Soler con la fábrica en el 6140">
+        <rect width="320" height="180" rx="4" fill="#d9dcdf"/>
+        <path d="M0 108H320" stroke="#fff" stroke-width="40"/><path d="M0 108H320" stroke="#9aa0a6" stroke-width="2" stroke-dasharray="10 8"/>
+        <path d="M60 0V180M260 0V180" stroke="#fff" stroke-width="18"/>
+        <path d="M160 100c-16-20-24-31-24-42a24 24 0 0 1 48 0c0 11-8 22-24 42z" style="fill:var(--c)" stroke="#17181a" stroke-width="3"/><circle cx="160" cy="57" r="8" fill="#fff" stroke="#17181a" stroke-width="2"/>
+        <g font-size="18" fill="#17181a" font-family="Barlow,sans-serif" text-anchor="middle"><text x="160" y="150">Soler 6140</text><text x="30" y="150">6100</text><text x="291" y="150">6200</text></g>
+      </svg>
+      <figcaption>Esquema sin escala.</figcaption>
+    </figure>
+  </div>
+  <p class="aviso-muestra ancho">Hecha por Abrimos como muestra. Lugui todavía no la pidió ni la aprobó. Las fotos son de ejemplo.</p>
+</footer>
+
+<div id="flotante" hidden><p></p><button type="button" class="boton color" data-ir="pedido">Ver pedido</button></div>
+<div id="aviso" hidden><p role="status"></p><button type="button" id="deshacer">Deshacer</button></div>
+<script>// «¿Qué color sos?»: estante con pilas que se abren con el dedo; se saca una prenda y se despliega con física de tela. API window.estante; avisa con "estante:cambia".
+(() => {
+  const L = document.querySelector("#estante"), A = L.querySelector(".pilas"), B = L.querySelector(".tela"), x = A.getContext("2d"), $m = Math, cl = (v, a, b) => v < a ? a : v > b ? b : v, mz = (a, b, k) => a + (b - a) * k, quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const COL = { blanco: "#f7f7f5", gris: "#a9adb2", negro: "#242427", rojo: "#c4222c", rosa: "#ee9fb8", amarillo: "#f2bd2c", verde: "#2f7d4c", azul: "#23407f", violeta: "#6a4597" }, NOM = Object.keys(COL);
+  const PR = { remera: [[.33, .063], [.67, .064]], chomba: [[.33, .088], [.67, .087]], canguro: [[.33, .13], [.67, .13]], campera: [[.33, .096], [.67, .095]] };
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), osc = c => 1 - (c[0] + c[1] + c[2]) / 3;
+  const I = {}, sp = {}; let W = 0, H = 0, D = 1, hu = null, pe = null, corre = 0, visto = true, antes = 0, T = 0;
+  const lona = (w, h) => { const c = document.createElement("canvas"); c.width = $m.max(1, $m.round(w)); c.height = $m.max(1, $m.round(h)); return c; };
+  const carga = (n, f) => new Promise((ok, no) => { const i = new Image; i.onload = () => { I[n] = i; ok(i); }; i.onerror = no; i.src = `a/${f}.webp`; });
+  // ——— pilas
+  const P = NOM.map((c, i) => ({ c, col: i % 3, fila: $m.floor(i / 3), n: 5, abre: 0, dedo: 2, vd: 2, falta: 0, az: Array.from({ length: 7 }, (_, k) => [($m.sin(i * 7.3 + k * 12.9) * .5) * .035, ($m.sin(i * 3.1 + k * 5.7)) * .5, (i + k) % 2]) }));
+  function tine(c, w, h) { // prenda doblada teñida, con luz propia para que las oscuras no queden planas
+    const k = c + w; if (sp[k]) return sp[k]; const e = lona(w, h), y = e.getContext("2d", { willReadFrequently: true }); y.drawImage(I.doblada, 0, 0, e.width, e.height); const d = y.getImageData(0, 0, e.width, e.height), q = d.data, C = rgb(COL[c]), o = osc(C);
+    for (let i = 0; i < q.length; i += 4) { const l = q[i] / 255, m = l * (1 - o) + $m.pow(l, 1.5) * o, b = o * .13 * $m.pow(l, 3); for (let j = 0; j < 3; j++) q[i + j] = 255 * (C[j] * (.12 + .92 * m) + b); } y.putImageData(d, 0, 0); return sp[k] = e; }
+  const SUELO = [.212, .556, .9]; // altura donde apoya cada estante en la foto
+  let F = null; // foto encajada: x, y, w, h
+  function medir() {
+    const r = L.getBoundingClientRect(), h = L.querySelector(".hueco").getBoundingClientRect(), p = L.querySelector(".percha").getBoundingClientRect(); W = r.width; H = r.height; D = $m.min(devicePixelRatio || 1, 2);
+    const loc = q => ({ x: q.x - r.x, y: q.y - r.y, w: q.width, h: q.height }); hu = loc(h); pe = loc(p); A.width = W * D; A.height = H * D; if (z) { B.width = W * D; B.height = H * D; }
+    const im = hu.w / hu.h < 1.05 ? I.chico : I.foto, e = $m.max(hu.w / im.width, hu.h / im.height); F = { im, w: im.width * e, h: im.height * e, x: hu.x + (hu.w - im.width * e) / 2, y: hu.y + hu.h - im.height * e };
+    const uw = im === I.foto ? .86 * F.w : F.w, x0 = $m.max(hu.x, F.x + (F.w - uw) / 2), x1 = $m.min(hu.x + hu.w, F.x + (F.w + uw) / 2), cw = (x1 - x0) / 3; let pw = $m.min(cw * .84, F.h * .43);
+    for (const q of P) { q.w = pw; q.h = pw * .215; q.x = x0 + cw * (q.col + .5); q.y = F.y + F.h * SUELO[q.fila] + 1; const techo = q.fila ? F.y + F.h * (SUELO[q.fila - 1] + .048) : $m.max(F.y, hu.y); q.alto = (q.y - techo) * .97; q.n = cl($m.floor(q.alto * .72 / (q.h * .8)), 2, 6); }
+    for (const k in sp) delete sp[k]; pide(); }
+  function pilas() { // de la foto y cada pila
+    x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); x.save(); x.beginPath(); x.rect(hu.x, hu.y, hu.w, hu.h); x.clip(); x.drawImage(F.im, F.x, F.y, F.w, F.h);
+    for (const p of P) { const im = tine(p.c, $m.round(p.w * D), $m.round(p.h * D)), paso = p.h * .8, libre = p.alto - (paso * (p.n - 1) + p.h), g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, "rgba(20,24,28,.55)"); g.addColorStop(.6, "rgba(20,24,28,.3)"); g.addColorStop(1, "rgba(20,24,28,0)"); x.save(); x.translate(p.x + p.w * .02, p.y - 1); x.scale(p.w * .56, p.h * .3); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore();
+      x.save(); x.translate(p.x + p.w * .07, p.y - p.alto * .3); x.scale(p.w * .58, p.alto * .42); x.globalAlpha = .28; x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore();
+      let s = 0, y = p.y; const gs = []; for (let i = 1; i < p.n; i++) { const e = $m.exp(-(($m.abs(i - .5 - p.vd)) ** 2) / .7); gs[i] = e; s += e; }
+      for (let i = 0; i < p.n; i++) { if (i) y -= paso + (gs[i] / $m.max(1, s)) * p.abre * libre * .92; const a = p.az[i], cerca = p.abre * $m.exp(-((i - p.vd) ** 2) / .5), sale = i === p.n - 1 ? p.falta : 0, w = p.w * (1 + cerca * .035), h = p.h * w / p.w; if (sale >= 1) continue;
+        x.save(); x.globalAlpha = 1 - sale; x.translate(p.x + a[0] * p.w + cerca * p.w * .02, y); x.rotate(a[1] * .012 + cerca * .012 * (a[2] ? 1 : -1)); if (a[2]) x.scale(-1, 1); if (i) { x.fillStyle = "rgba(10,10,14,.32)"; x.beginPath(); x.ellipse(0, -h * .04, w * .47, h * .09, 0, 0, 7); x.fill(); } x.drawImage(im, -w / 2, -h, w, h); x.restore(); p.techo = y - h; } }
+    x.restore(); }
+  // ——— la tela: malla con resortes, sostenida de los hombros
+  const NX = 23, NY = 25, N = NX * NY, px = new Float32Array(N), py = new Float32Array(N), pz = new Float32Array(N), ox = new Float32Array(N), oy = new Float32Array(N), oz = new Float32Array(N), U = new Float32Array(N * 2), V = new Float32Array(N * 7), ix = []; let R = [];
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const k = j * NX + i; U[k * 2] = i / (NX - 1); U[k * 2 + 1] = j / (NY - 1); if (i < NX - 1 && j < NY - 1) ix.push(k, k + 1, k + NX, k + 1, k + NX + 1, k + NX); const une = (a, b, d) => a < NX && b < NY && R.push([k, b * NX + a, d]); une(i + 1, j, 1); une(i, j + 1, 1); une(i + 1, j + 1, 1); if (i) une(i - 1, j + 1, 1); une(i + 2, j, .35); une(i, j + 2, .35); }
+  const K = new Uint16Array(R.flatMap(r => [r[0], r[1]])), KR = new Float32Array(R.map(r => $m.hypot(U[r[0] * 2] - U[r[1] * 2], U[r[0] * 2 + 1] - U[r[1] * 2 + 1]))), KF = new Float32Array(R.map(r => r[2])); R = null;
+  let G = null; // la prenda en la mano
+  const tri = (v, n) => { const q = v * n, f = $m.floor(q), r = q - f; return (f % 2 ? 1 - r : r) / n; };
+  const doblado = (k, c, w, h) => { const u = U[k * 2], v = U[k * 2 + 1]; return [c[0] + (tri(u, 3) * 3 - .5) * w, c[1] + (tri(v, 5) * 5 - .5) * h, ($m.floor(u * 2.99) * 6 + $m.floor(v * 4.99) * 3)]; };
+  function pinchos() { const s = G.s, a = G.abre, c = PR[G.tipo], m = (c[0][0] + c[1][0]) / 2; return c.map(q => [G.x + (q[0] - m) * s * mz(.35, 1, a), G.y + q[1] * s, q[0], q[1]]); }
+  function nace(c, tipo, de) { const s = $m.min(pe.w, pe.h); G = { c, tipo, s, de, x: de.x, y: de.y, tx: de.x, ty: de.y, abre: 0, t: 0, fase: "sube", pin: [], gir: 0 }; for (let k = 0; k < N; k++) { const q = doblado(k, [de.x, de.y], de.w, de.h); px[k] = ox[k] = q[0]; py[k] = oy[k] = q[1]; pz[k] = oz[k] = q[2]; } agarra(); }
+  const agarra = () => { G.pin = PR[G.tipo].map(q => $m.round(q[1] * (NY - 1)) * NX + $m.round(q[0] * (NX - 1))); };
+  function fisica(dt) { const g = G; g.t += dt; const s = g.s, cx = pe.x + pe.w / 2, cy = pe.y + (pe.h - s) / 2;
+    if (g.fase === "sube") { const k = 1 - $m.exp(-9 * dt); g.x += (cx - g.x) * k; g.y += (cy - s * .02 - g.y) * k; g.abre = 0; const q = $m.min(1, g.t / .3), w = mz(g.de.w, s * .42, q), h = mz(g.de.h, s * .16, q); for (let i = 0; i < N; i++) { const d = doblado(i, [g.x, g.y + s * .1], w, h); px[i] = ox[i] = d[0]; py[i] = oy[i] = d[1]; pz[i] = oz[i] = d[2]; } if (g.t > .34) { g.fase = "cae"; g.t = 0; cambio("abre"); } return; }
+    if (g.fase === "dobla") { const q = $m.min(1, g.t / .42), e = q * q * (3 - 2 * q); for (let i = 0; i < N; i++) { const d = doblado(i, [mz(g.ax, g.a.x, e), mz(g.ay, g.a.y, e)], g.a.w, g.a.h), k = 1 - $m.exp(-(6 + 26 * q) * dt); px[i] += (d[0] - px[i]) * k; py[i] += (d[1] - py[i]) * k; pz[i] += (d[2] - pz[i]) * k; } if (q >= 1) { const f = g.fin; G = null; f && f(); cambio("dobla"); } return; }
+    // en la mano: cae, se abre y se puede sacudir
+    const suelta = g.mano ? [g.mx, g.my] : [cx, cy], kk = 1 - $m.exp(-(g.mano ? 24 : 5) * dt), sac = g.t < .5 ? $m.sin(g.t / .5 * $m.PI) * -s * .11 : 0; g.x += (suelta[0] - g.x) * kk; g.y += (suelta[1] + sac - g.y) * kk; g.abre += (1 - g.abre) * (1 - $m.exp(-11 * dt));
+    const sub = 3, h = dt / sub, gr = s * 5.2 * h * h, fr = $m.pow(.32, h), calma = g.mano ? 0 : cl((g.t - .75) * .8, 0, 1) * .11;
+    for (let q = 0; q < sub; q++) { const pin = pinchos();
+      for (let k = 0; k < N; k++) { const a = px[k], b = py[k], c = pz[k], vx = (a - ox[k]) * fr, vy = (b - oy[k]) * fr, vz = (c - oz[k]) * fr; ox[k] = a; oy[k] = b; oz[k] = c; px[k] = a + vx - vy * vx * 0; py[k] = b + vy + gr; pz[k] = c + vz + $m.sin(U[k * 2] * 9 + U[k * 2 + 1] * 6 + T * 5) * $m.min(1.2, $m.hypot(vx, vy) * .05); }
+      if (calma) for (let k = 0; k < N; k++) { const tx = g.x + (U[k * 2] - .5) * s, ty = g.y + U[k * 2 + 1] * s; px[k] += (tx - px[k]) * calma; py[k] += (ty - py[k]) * calma; pz[k] *= 1 - calma; }
+      for (let it = 0; it < 7; it++) { for (let i = 0; i < KR.length; i++) { const a = K[i * 2], b = K[i * 2 + 1], dx = px[b] - px[a], dy = py[b] - py[a], dz = pz[b] - pz[a], d = $m.sqrt(dx * dx + dy * dy + dz * dz) || 1e-4, f = (d - KR[i] * s) / d * .5 * KF[i]; px[a] += dx * f; py[a] += dy * f; pz[a] += dz * f; px[b] -= dx * f; py[b] -= dy * f; pz[b] -= dz * f; }
+        for (let i = 0; i < 2; i++) { const k = g.pin[i]; px[k] = pin[i][0]; py[k] = pin[i][1]; pz[k] = 0; } } }
+    if (g.fase === "cae" && g.t > 1.1) { g.fase = "lista"; cambio("lista"); } }
+  const quieta = () => { let m = 0; for (let k = 0; k < N; k += 7) m = $m.max(m, $m.abs(px[k] - ox[k]) + $m.abs(py[k] - oy[k]) + $m.abs(pz[k] - oz[k])); return m < .02; };
+  // ——— dibujo de la tela
+  let z = null, pg, bv, be, u = {}; const TX = {};
+  // WebGL se prepara recién cuando haga falta: al cargar trababa la primera pantalla
+  function prepara() { if (z !== null) return; z = B.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true }) || false; if (!z) return; B.width = W * D; B.height = H * D; const vs = `#version 300 es
+layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec2 t;uniform vec2 r;uniform vec3 d;out vec3 N;out vec2 v;void main(){N=n;v=t;vec2 q=p.xy+d.xy;q=(q-r*.5)*(1.+p.z*.0006)+r*.5;gl_Position=vec4(q.x/r.x*2.-1.,1.-q.y/r.y*2.,-p.z*.0008+d.z,1);}`, fs = `#version 300 es
+precision highp float;in vec3 N;in vec2 v;out vec4 c;uniform sampler2D f;uniform vec3 col;uniform float so,al;void main(){if(so>.5){float a=(textureLod(f,v,5.5).a+textureLod(f,v,4.5).a)*.5;c=vec4(0.,0.,0.,a*.34*al);return;}vec4 t=texture(f,v);if(t.a<.35)discard;vec3 n=normalize(N);float at=step(n.z,0.);n*=mix(1.,-1.,at);vec3 L=normalize(vec3(-.45,-.6,.82));float df=max(0.,dot(n,L)),l=t.r;float o=1.-dot(col,vec3(.333));float luz=.34+.88*df;luz*=mix(1.,.66,at);vec3 b=col*(.1+.93*mix(l,pow(l,1.55),o))*luz;b+=(.05+.16*o)*pow(max(0.,dot(n,normalize(L+vec3(0,0,1)))),9.)*l*.55;float a=smoothstep(.35,.75,t.a)*al;c=vec4(b*a,a);}`;
+    pg = z.createProgram(); for (const [t, s] of [[z.VERTEX_SHADER, vs], [z.FRAGMENT_SHADER, fs]]) { const h = z.createShader(t); z.shaderSource(h, s); z.compileShader(h); if (!z.getShaderParameter(h, z.COMPILE_STATUS)) console.error(z.getShaderInfoLog(h)); z.attachShader(pg, h); } z.linkProgram(pg); z.useProgram(pg);
+    for (const n of ["r", "d", "col", "so", "al"]) u[n] = z.getUniformLocation(pg, n); bv = z.createBuffer(); z.bindBuffer(z.ARRAY_BUFFER, bv); z.bufferData(z.ARRAY_BUFFER, N * 6 * 4, z.DYNAMIC_DRAW); z.enableVertexAttribArray(0); z.vertexAttribPointer(0, 3, z.FLOAT, false, 24, 0); z.enableVertexAttribArray(1); z.vertexAttribPointer(1, 3, z.FLOAT, false, 24, 12);
+    const bt = z.createBuffer(); z.bindBuffer(z.ARRAY_BUFFER, bt); z.bufferData(z.ARRAY_BUFFER, U, z.STATIC_DRAW); z.enableVertexAttribArray(2); z.vertexAttribPointer(2, 2, z.FLOAT, false, 0, 0); be = z.createBuffer(); z.bindBuffer(z.ELEMENT_ARRAY_BUFFER, be); z.bufferData(z.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), z.STATIC_DRAW); z.blendFunc(z.ONE, z.ONE_MINUS_SRC_ALPHA); }
+  const vv = new Float32Array(N * 6); let limpio = true;
+  async function foto(tipo) { prepara(); if (TX[tipo] || !z) return; const im = I[tipo] || await carga(tipo, tipo); if (TX[tipo]) return; const t = z.createTexture(); z.bindTexture(z.TEXTURE_2D, t); z.texImage2D(z.TEXTURE_2D, 0, z.RGBA, z.RGBA, z.UNSIGNED_BYTE, im); z.generateMipmap(z.TEXTURE_2D); z.texParameteri(z.TEXTURE_2D, z.TEXTURE_MIN_FILTER, z.LINEAR_MIPMAP_LINEAR); z.texParameteri(z.TEXTURE_2D, z.TEXTURE_WRAP_S, z.CLAMP_TO_EDGE); z.texParameteri(z.TEXTURE_2D, z.TEXTURE_WRAP_T, z.CLAMP_TO_EDGE); TX[tipo] = t; }
+  function tela() { if (!z) return; if (!G || !TX[G.tipo]) { if (!limpio) { z.clearColor(0, 0, 0, 0); z.clear(z.COLOR_BUFFER_BIT); limpio = true; } return; } limpio = false;
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const k = j * NX + i, a = i ? k - 1 : k, b = i < NX - 1 ? k + 1 : k, c = j ? k - NX : k, d = j < NY - 1 ? k + NX : k, ax = px[b] - px[a], ay = py[b] - py[a], az = pz[b] - pz[a], bx = px[d] - px[c], by = py[d] - py[c], bz = pz[d] - pz[c], o = k * 6; vv[o] = px[k]; vv[o + 1] = py[k]; vv[o + 2] = pz[k]; vv[o + 3] = ay * bz - az * by; vv[o + 4] = az * bx - ax * bz; vv[o + 5] = ax * by - ay * bx; }
+    z.viewport(0, 0, B.width, B.height); z.clearColor(0, 0, 0, 0); z.clear(z.COLOR_BUFFER_BIT | z.DEPTH_BUFFER_BIT); z.bindBuffer(z.ARRAY_BUFFER, bv); z.bufferSubData(z.ARRAY_BUFFER, 0, vv); z.bindTexture(z.TEXTURE_2D, TX[G.tipo]); z.uniform2f(u.r, W, H); z.uniform1f(u.al, 1); z.enable(z.BLEND);
+    z.disable(z.DEPTH_TEST); z.uniform1f(u.so, 1); z.uniform3f(u.d, G.s * .03, G.s * .045, 0); if (G.fase !== "sube" && G.fase !== "dobla") z.drawElements(z.TRIANGLES, ix.length, z.UNSIGNED_SHORT, 0);
+    z.enable(z.DEPTH_TEST); z.uniform1f(u.so, 0); z.uniform3f(u.d, 0, 0, 0); z.uniform3f(u.col, ...(G.cc || rgb(COL[G.c]))); z.drawElements(z.TRIANGLES, ix.length, z.UNSIGNED_SHORT, 0); }
+  // ——— cuadro a cuadro
+  let encima = null;
+  function cuadro(t) { const dt = $m.min(.03, (t - antes) / 1000 || .016); antes = t; T += dt; let sigue = false, cambiaP = sucio;
+    for (const p of P) { const ab = encima === p ? 1 : 0; if ($m.abs(ab - p.abre) > .003) { p.abre += (ab - p.abre) * (1 - $m.exp(-10 * dt)); cambiaP = sigue = true; } else p.abre = ab; if ($m.abs(p.vd - p.dedo) > .01) { p.vd += (p.dedo - p.vd) * (1 - $m.exp(-16 * dt)); cambiaP = sigue = true; } const f = G && G.fase !== "dobla" && G.c === p.c ? 1 : 0; if (p.falta !== f) { p.falta = f ? 1 : $m.max(0, p.falta - dt * 5); cambiaP = true; if (p.falta !== f) sigue = true; } }
+    if (G) { if (G.cc) { const c = rgb(COL[G.c]); let r = 0; for (let i = 0; i < 3; i++) { G.cc[i] += (c[i] - G.cc[i]) * (1 - $m.exp(-9 * dt)); r += $m.abs(c[i] - G.cc[i]); } if (r < .01) G.cc = null; } if (quieto && G.fase !== "dobla") { reposa(); } else fisica(dt); if (G && (G.mano || G.fase !== "lista" || G.t < 2 || !quieta())) sigue = !(quieto && G.fase === "lista") || !!G.mano; else if (!G) sigue = true; }
+    if (cambiaP) { pilas(); sucio = false; } tela(); corre = sigue && visto ? requestAnimationFrame(cuadro) : 0; }
+  let sucio = true; const pide = () => { sucio = true; if (!corre && visto && F) { antes = performance.now(); corre = requestAnimationFrame(cuadro); } };
+  function reposa() { G.x = pe.x + pe.w / 2; G.y = pe.y + (pe.h - G.s) / 2; G.abre = 1; G.t = 9; for (let k = 0; k < N; k++) { px[k] = ox[k] = G.x + (U[k * 2] - .5) * G.s; py[k] = oy[k] = G.y + U[k * 2 + 1] * G.s; pz[k] = oz[k] = 0; } if (G.fase !== "lista") { G.fase = "lista"; queueMicrotask(() => cambio("lista")); } }
+  // ——— manos
+  const estado = () => ({ color: G?.c || null, prenda: tipo, fase: G ? G.fase : "estante" }), cambio = que => dispatchEvent(new CustomEvent("estante:cambia", { detail: { que, ...estado() } }));
+  let tipo = "remera"; const punto = e => { const r = L.getBoundingClientRect(); return [e.clientX - r.x, e.clientY - r.y]; };
+  const cual = (X, Y) => P.find(p => $m.abs(X - p.x) < p.w * .56 && Y < p.y + 8 && Y > p.y - p.alto) || null;
+  const sobre = (X, Y) => { const p = cual(X, Y); if (p) p.dedo = cl((p.y - Y) / (p.y - (p.techo ?? p.y - p.alto)) * p.n - .5, 0, p.n - 1); if (p !== encima) { encima = p; if (p) cambio("abre-pila"); } pide(); return p; };
+  async function saca(c, t) { if (!COL[c]) return; if (t && PR[t]) tipo = t; await foto(tipo); if (G && G.fase !== "dobla") { G.cc = G.cc || rgb(COL[G.c]); G.c = c; if (G.fase === "lista") G.t = $m.min(G.t, 1); sacude(.5); cambio("color"); pide(); return; } const p = P.find(p => p.c === c); encima = null; nace(c, tipo, { x: p.x, y: (p.techo ?? p.y - p.alto / 2) + p.h / 2, w: p.w, h: p.h * .9 }); cambio("saca"); pide(); }
+  function sacude(f = 1) { if (!G || G.fase === "sube" || G.fase === "dobla") return; for (let k = 0; k < N; k++) { const v = U[k * 2 + 1]; ox[k] -= $m.sin(v * 5 + U[k * 2] * 2) * G.s * .012 * f * v; oy[k] += G.s * .008 * f * v; oz[k] -= $m.cos(v * 7) * G.s * .02 * f * v; } G.t = $m.min(G.t, .8); pide(); }
+  async function prenda(t) { if (!PR[t] || t === tipo) return; await foto(t); tipo = t; if (G) { G.tipo = t; agarra(); sacude(1); } cambio("prenda"); pide(); }
+  function guarda(a, fin) { if (!G || G.fase === "dobla") { fin && fin(); return; } const p = P.find(p => p.c === G.c), r = L.getBoundingClientRect(); a = a ? { x: a.x - r.x + a.width / 2, y: a.y - r.y + a.height / 2, w: a.width, h: a.height } : { x: p.x, y: (p.techo ?? p.y - p.alto / 2) + p.h / 2, w: p.w, h: p.h * .9 }; if (quieto) { G = null; pide(); fin && fin(); cambio("dobla"); return; } Object.assign(G, { fase: "dobla", t: 0, a, fin, ax: G.x, ay: G.y + G.s * .45, mano: 0 }); pide(); }
+  let toca = null;
+  A.addEventListener("pointermove", e => { if (G) { if (toca?.id === e.pointerId) { const [X, Y] = punto(e); G.mx = X - toca.dx; G.my = Y - toca.dy; pide(); } return; } const [X, Y] = punto(e), p = sobre(X, Y); if (e.pointerType === "mouse") A.style.cursor = p ? "pointer" : ""; });
+  A.addEventListener("pointerleave", () => { if (!G && encima) { encima = null; pide(); } });
+  A.addEventListener("pointerdown", e => { if (e.button) return; const [X, Y] = punto(e); if (G && G.fase !== "dobla" && G.fase !== "sube") { if ($m.abs(X - G.x) < G.s * .52 && Y > G.y - 20 && Y < G.y + G.s * 1.05) { toca = { id: e.pointerId, dx: X - G.x, dy: Y - G.y }; G.mano = 1; G.mx = G.x; G.my = G.y; try { A.setPointerCapture(e.pointerId); } catch { } cambio("agarra"); pide(); } return; } if (!G) { toca = { id: e.pointerId, X, Y, pila: sobre(X, Y) }; } });
+  const suelta = e => { if (!toca || toca.id !== e.pointerId) return; const t = toca; toca = null; if (G?.mano) { G.mano = 0; G.t = .5; cambio("suelta"); pide(); return; } if (e.type === "pointercancel") { encima = null; pide(); return; } if (!G && t.pila) { const [X, Y] = punto(e), p = cual(X, Y); if (p && $m.abs(X - t.X) < 14 && $m.abs(Y - t.Y) < 30) saca(p.c); else { encima = null; pide(); } } };
+  A.addEventListener("pointerup", suelta); A.addEventListener("pointercancel", suelta);
+  A.addEventListener("touchstart", e => { if (!G || !z) return; const [X, Y] = punto(e.changedTouches[0]); if ($m.abs(X - G.x) < G.s * .52 && Y > G.y - 20 && Y < G.y + G.s * 1.05) e.preventDefault(); }, { passive: false });
+  let rt; new IntersectionObserver(e => { visto = e.at(-1).isIntersecting; if (visto) pide(); }).observe(L);
+  window.estante = { colores: COL, prendas: Object.keys(PR), estado, saca, prenda, sacude, guarda, doblada: (c, w) => tine(c, w, $m.round(w * .215)),
+    listo: (async () => { await Promise.all([carga("foto", "estante"), carga("chico", "estante-m"), carga("doblada", "doblada")]); medir(); new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (L.clientWidth !== $m.round(W) || L.clientHeight !== $m.round(H)) medir(); }, 80); }).observe(L); for (const e of ["pointerdown", "pointermove", "keydown"]) addEventListener(e, () => foto("remera"), { once: true, passive: true }); })() };
+})();
+</script>
+<script>// El pedido: grilla, lista pegada, mezclas, combinaciones y mensaje. El juego vive en estante.js.
+(() => {
+  const E = window.estante, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const el = (t, a = {}, ...h) => { const e = document.createElement(t); for (const k in a) k === "class" ? e.className = a[k] : e.setAttribute(k, a[k]); e.append(...h); return e; };
+  const HEX = E.colores, COLORES = Object.keys(HEX), TALLES = ["S", "M", "L", "XL", "XXL"], CLAVE = "lugui2", quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PRENDAS = { remera: ["Remera", "Remeras"], chomba: ["Chomba", "Chombas piqué"], canguro: ["Canguro", "Buzos canguro"], redondo: ["Cuello redondo", "Buzos cuello redondo"], campera: ["Campera", "Camperas"] };
+  const Cap = s => s[0].toUpperCase() + s.slice(1), num = v => Math.max(0, Math.min(999, typeof v === "number" ? v : parseInt(String(v).replace(/\D/g, ""), 10) || 0)), plural = n => n === 1 ? "1 prenda" : `${n} prendas`;
+  const sobre = c => ["blanco", "gris", "rosa", "amarillo"].includes(c) ? "#17181a" : "#fff";
+
+  // ——— lo que se guarda
+  const vacio = () => ({ items: {}, modo: "mayor", entrega: "retiro", nombre: "", nota: "", dudas: [], color: "rojo", ultimo: null });
+  const limpio = o => { const r = {}; for (const k in o || {}) { const [p, c] = k.split("|"); if (!PRENDAS[p] || !HEX[c]) continue; const f = {}; for (const t of TALLES) { const n = num(o[k][t]); if (n) f[t] = n; } if (Object.keys(f).length) r[k] = f; } return r; };
+  let S = vacio();
+  try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) { S = { ...S, ...g, items: limpio(g.items) }; if (!HEX[S.color]) S.color = "rojo"; if (!Array.isArray(S.dudas)) S.dudas = []; if (S.ultimo) S.ultimo.items = limpio(S.ultimo.items); } } catch { }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch { } };
+  const dame = (p, c, t) => S.items[`${p}|${c}`]?.[t] || 0;
+  const pon = (p, c, t, n) => { const k = `${p}|${c}`, f = S.items[k] || {}; n = num(n); if (n) f[t] = n; else delete f[t]; if (Object.keys(f).length) S.items[k] = f; else delete S.items[k]; };
+  const suma = f => TALLES.reduce((a, t) => a + (f?.[t] || 0), 0), total = (items = S.items) => Object.values(items).reduce((a, f) => a + suma(f), 0);
+  const filas = () => Object.keys(PRENDAS).flatMap(p => COLORES.filter(c => S.items[`${p}|${c}`]).map(c => ({ p, c, f: S.items[`${p}|${c}`] })));
+
+  // ——— avisos con deshacer
+  let antes = null, reloj;
+  const avisar = (texto, previo) => { antes = previo || null; $("#aviso p").textContent = texto; $("#deshacer").hidden = !previo; $("#aviso").hidden = false; clearTimeout(reloj); reloj = setTimeout(() => $("#aviso").hidden = true, previo ? 8000 : 3500); };
+  const foto = () => JSON.stringify({ items: S.items, dudas: S.dudas });
+  $("#deshacer").onclick = () => { if (!antes) return; Object.assign(S, JSON.parse(antes)); antes = null; $("#aviso").hidden = true; $("#leido").textContent = ""; pintar(); pintarDudas(); };
+
+  // ——— ir a una sección (sin ensuciar el historial)
+  const ir = id => { const e = document.getElementById(id); e.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" }); if (!e.matches("a,button,input,select,textarea")) e.tabIndex = -1; e.focus({ preventScroll: true }); };
+  const menu = (si = false) => { $("#menu").classList.toggle("abierto", si); $("#b-menu").setAttribute("aria-expanded", si); };
+  $("#b-menu").onclick = () => menu($("#b-menu").getAttribute("aria-expanded") !== "true");
+  document.addEventListener("click", e => { const a = e.target.closest("[data-ir]"); if (a) { e.preventDefault(); menu(); ir(a.dataset.ir); } else if (!e.target.closest("#barra")) menu(); });
+
+  // ——— sonidos (apagados hasta tocar el botón)
+  let suena = false; const SON = {}, ult = {};
+  const son = (n, v = 1) => { if (!suena || performance.now() - (ult[n] || 0) < 280) return; ult[n] = performance.now(); const a = SON[n]; a.currentTime = 0; a.volume = .6 * v; a.play().catch(() => { }); };
+  $("#b-sonido").onclick = e => { suena = !suena; if (suena) for (const n of ["roce", "sacudon", "doblado"]) SON[n] ||= new Audio(`a/${n}.mp3`); e.currentTarget.setAttribute("aria-pressed", suena); e.currentTarget.textContent = suena ? "Sonido sí" : "Sonido no"; son("roce"); };
+
+  // ——— botones de color
+  const grupos = {};
+  $$("[data-colores]").forEach(g => { const n = g.dataset.colores; grupos[n] = g; for (const c of COLORES) { const b = el("button", { type: "button", "aria-label": Cap(c), title: Cap(c), "aria-pressed": "false", "data-c": c }); b.style.setProperty("--m", HEX[c]); g.append(b); } });
+  const marcar = (n, c) => $$("button", grupos[n]).forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c));
+  const radios = (caja, lista, actual, elegir) => { for (const [v, t] of lista) caja.append(el("button", { type: "button", role: "radio", "data-v": v }, t)); const m = v => $$("button", caja).forEach(b => { const si = b.dataset.v === v; b.setAttribute("aria-checked", si); b.tabIndex = si ? 0 : -1; }); m(actual); caja.onclick = e => { const b = e.target.closest("button"); if (b) { m(b.dataset.v); elegir(b.dataset.v); } }; flechas(caja); return m; };
+  const flechas = caja => caja.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; const b = $$("button", caja), i = (b.indexOf(document.activeElement) + d + b.length) % b.length; e.preventDefault(); b[i].focus(); b[i].click(); });
+
+  const acento = c => { S.color = c; document.documentElement.style.setProperty("--c", HEX[c]); document.documentElement.style.setProperty("--sobre", sobre(c)); };
+
+  // ——— la prenda en la mano
+  let talle = "M", listo = false;
+  const mTipos = radios($("#tipos"), E.prendas.map(p => [p, PRENDAS[p][0]]), "remera", p => E.prenda(p));
+  radios($("#talles"), TALLES.map(t => [t, t]), talle, t => talle = t);
+  const cuantas = $("#cuantas"), cuanto = () => Math.max(1, num(cuantas.value));
+  $("#menos").onclick = () => cuantas.value = Math.max(1, cuanto() - 1); $("#mas").onclick = () => cuantas.value = Math.min(999, cuanto() + 1);
+  cuantas.oninput = () => cuantas.value = cuantas.value.replace(/\D/g, ""); cuantas.onblur = () => cuantas.value = cuanto(); cuantas.onfocus = () => cuantas.select();
+  const sacar = async c => { if (!listo) await E.listo; await E.saca(c); };
+  grupos.mano.onclick = e => { const b = e.target.closest("button"); if (b) sacar(b.dataset.c); };
+  const afuera = si => { $("#estante").classList.toggle("afuera", si); $(".m-estante").hidden = si; $(".m-prenda").hidden = !si; $("#sacudir").hidden = !si; if (!si) marcar("mano", null); };
+  const guardaPrenda = destino => { if (E.estado().fase === "estante") return; son("doblado"); const conFoco = $("#mano").contains(document.activeElement) || document.activeElement === $("#sacudir"), c = E.estado().color; afuera(false); tapar(); E.guarda(destino?.()); if (conFoco) $(`[data-c="${c}"]`, grupos.mano).focus({ preventScroll: true }); };
+  const salir = destino => { guardaPrenda(destino); if (history.state?.prenda) history.back(); };
+  $("#volver").onclick = () => salir(); $("#sacudir").onclick = () => { E.sacude(1.4); son("sacudon"); };
+  addEventListener("popstate", e => { if (!e.state?.prenda) guardaPrenda(); });
+  addEventListener("keydown", e => { if (e.key !== "Escape") return; if ($("#b-menu").getAttribute("aria-expanded") === "true") { menu(); $("#b-menu").focus(); } else if (E.estado().fase !== "estante") salir(); });
+  if (history.state?.prenda) history.replaceState(null, "");
+  $("#sumar").onclick = () => { const { color, prenda, fase } = E.estado(); if (!color || fase === "dobla") return; const n = cuanto(), previo = foto(), hay = dame(prenda, color, talle), va = Math.min(999, hay + n); pon(prenda, color, talle, va); cuantas.value = 1; pintar(); avisar(va - hay < n ? "Máximo 999 por talle y color." : `Sumaste ${n}: ${PRENDAS[prenda][0].toLowerCase()} ${talle}, color ${color}.`, previo); salir(() => { const r = $("#chip canvas").getBoundingClientRect(); return { x: r.x, y: r.y + r.height / 2 - 8, width: r.width, height: 16 }; }); };
+
+  // sin WebGL2 la prenda abierta es la foto teñida
+  let lienzo; const IMG = {};
+  // se pregunta recién con la prenda afuera: ahí estante.js ya pidió su contexto
+  const sinGL = () => lienzo !== undefined ? lienzo : lienzo = $(".tela").getContext("webgl2") ? null : $(".percha").appendChild(el("canvas", { width: 600, height: 600, "aria-hidden": "true" }));
+  const imagen = n => IMG[n] ||= new Promise((ok, no) => { const i = new Image; i.onload = () => ok(i); i.onerror = no; i.src = `a/${n}.webp`; });
+  async function tenir(cv, prenda, color) { const sello = cv.dataset.s = prenda + color, im = await imagen(prenda); if (cv.dataset.s !== sello) return; const x = cv.getContext("2d", { willReadFrequently: true }), w = cv.width; x.clearRect(0, 0, w, w); x.drawImage(im, 0, 0, w, w); const d = x.getImageData(0, 0, w, w), q = d.data, C = [1, 3, 5].map(i => parseInt(HEX[color].slice(i, i + 2), 16) / 255), o = 1 - (C[0] + C[1] + C[2]) / 3;
+    for (let i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; const l = q[i] / 255, m = l * (1 - o) + Math.pow(l, 1.55) * o; for (let j = 0; j < 3; j++) q[i + j] = 255 * (C[j] * (.1 + .93 * m) + o * .1 * l * l * l); } x.putImageData(d, 0, 0); }
+  const tapar = () => { if (lienzo) lienzo.hidden = true; };
+
+  let tocada = false;
+  addEventListener("estante:cambia", ({ detail: d }) => {
+    if (d.color && d.fase !== "dobla") { acento(d.color); marcar("mano", d.color); $("#nombre-color").textContent = Cap(d.color); mTipos(d.prenda); if (sinGL()) { lienzo.hidden = false; tenir(lienzo, d.prenda, d.color); } }
+    if (d.que === "saca") { afuera(true); if (!history.state?.prenda) history.pushState({ prenda: 1 }, ""); guardar(); }
+    if (d.que === "color") guardar();
+    if (d.que === "abre-pila") son("roce", .7); if (d.que === "abre") son("sacudon"); if (d.que === "color" || d.que === "suelta") son("sacudon", .6); if (d.que === "agarra") son("roce");
+  });
+
+  // ——— la grilla
+  let gp = "remera", celda = null;
+  const tbody = $("#grilla tbody");
+  $("#grilla thead").append(el("tr", {}, el("th", { scope: "col" }, "Color"), ...TALLES.map(t => el("th", { scope: "col" }, t)), el("th", { scope: "col", "aria-label": "Total del color" }, "Total")));
+  for (const c of COLORES) {
+    const th = el("th", { scope: "row" }, Cap(c)); th.style.setProperty("--m", HEX[c]);
+    tbody.append(el("tr", { "data-c": c }, th, ...TALLES.map(t => el("td", {}, el("div", {}, el("button", { type: "button", class: "mm", "data-d": "-1", tabindex: "-1", "aria-label": `Una menos, ${c} ${t}` }, "−"), el("input", { inputmode: "numeric", maxlength: "3", autocomplete: "off", "data-t": t, "data-c": c, "aria-label": `${Cap(c)} talle ${t}` }), el("button", { type: "button", class: "mm", "data-d": "1", tabindex: "-1", "aria-label": `Una más, ${c} ${t}` }, "+")))), el("td", { class: "suma" }, "0")));
+  }
+  $("#grilla tfoot").append(el("tr", {}, el("th", { scope: "row" }, "Total"), ...TALLES.map(() => el("td", {}, "0")), el("td", {}, "0")));
+  for (const p in PRENDAS) $("#g-prendas").append(el("button", { type: "button", role: "tab", "data-v": p, id: "tab-" + p, "aria-controls": "g-caja" }, PRENDAS[p][0], el("b", {})));
+  const elegirPrenda = p => { gp = p; soltar(); pintar(); };
+  $("#g-prendas").onclick = e => { const b = e.target.closest("button"); if (b) elegirPrenda(b.dataset.v); }; flechas($("#g-prendas"));
+  const soltar = () => { celda?.classList.remove("elegido"); celda = null; $("#barrita").hidden = true; };
+  const barrita = () => { if (!celda) return; const { c, t } = celda.dataset; $("#b-cual").textContent = `${PRENDAS[gp][0]} ${c}, talle ${t}`; $("#b-n").textContent = dame(gp, c, t); };
+  const elegir = i => { if (celda === i) return; celda?.classList.remove("elegido"); celda = i; i.classList.add("elegido"); $("#barrita").hidden = false; $("#r-de").value = i.dataset.c; barrita(); setTimeout(() => { if (celda !== i) return; const tapa = i.getBoundingClientRect().bottom - $("#barrita").getBoundingClientRect().top; if (tapa > 0) scrollBy({ top: tapa + 8, behavior: "instant" }); }, 60); };
+  const cambiar = (i, n) => { pon(gp, i.dataset.c, i.dataset.t, n); pintar(); };
+  // con el dedo: el primer toque elige (sin teclado), el segundo o «Escribir» lo abre
+  tbody.addEventListener("pointerdown", e => { const i = e.target.closest("input"); if (i) i.inputMode = e.pointerType === "touch" && celda !== i ? "none" : "numeric"; });
+  tbody.addEventListener("click", e => { const b = e.target.closest(".mm"); if (b) { const i = $("input", b.parentElement); elegir(i); cambiar(i, dame(gp, i.dataset.c, i.dataset.t) + +b.dataset.d); return; } const i = e.target.closest("input"); if (i && i.inputMode === "numeric" && document.activeElement === i) { i.blur(); i.focus(); i.select(); } });
+  tbody.addEventListener("focusin", e => { if (e.target.matches("input")) { elegir(e.target); e.target.select(); } });
+  tbody.addEventListener("input", e => { const i = e.target; i.value = i.value.replace(/\D/g, "").slice(0, 3); pon(gp, i.dataset.c, i.dataset.t, i.value); pintar(i); });
+  tbody.addEventListener("keydown", e => { const i = e.target; if (!i.matches("input")) return; const r = COLORES.indexOf(i.dataset.c), k = TALLES.indexOf(i.dataset.t), va = (f, c) => { const d = $(`input[data-c="${COLORES[f]}"][data-t="${TALLES[c]}"]`, tbody); if (d) { e.preventDefault(); d.inputMode = "numeric"; d.focus(); } };
+    if (e.key === "ArrowDown" || e.key === "Enter") va(r + 1, k); else if (e.key === "ArrowUp") va(r - 1, k); else if (e.key === "+" || e.key === "-") { e.preventDefault(); cambiar(i, dame(gp, i.dataset.c, i.dataset.t) + (e.key === "+" ? 1 : -1)); } });
+  $("#barrita").addEventListener("pointerdown", e => e.preventDefault());
+  $("#barrita").onclick = e => { const b = e.target.closest("button"); if (!b || !celda) return; if (b.id === "b-teclado") { const i = celda; i.blur(); i.inputMode = "numeric"; i.focus(); i.select(); return; } cambiar(celda, dame(gp, celda.dataset.c, celda.dataset.t) + +b.dataset.d); };
+  // al hacer clic (no al apoyar): si la barrita se fuera antes, el botón de abajo se corre y el toque se pierde
+  document.addEventListener("click", e => { if (celda && !e.target.closest("#grilla,#barrita,#repite")) soltar(); });
+  for (const c of COLORES) { $("#r-de").append(el("option", { value: c }, c)); $("#r-a").append(el("option", { value: c }, c)); }
+  $("#r-de").value = "negro"; $("#r-a").value = "blanco";
+  $("#repite").onsubmit = e => { e.preventDefault(); const de = $("#r-de").value, a = $("#r-a").value, f = S.items[`${gp}|${de}`]; if (!f) return avisar(`La fila ${de} está vacía.`); if (de === a) return avisar("Elegí otro color."); const previo = foto(); S.items[`${gp}|${a}`] = { ...f }; pintar(); avisar(`Repetiste ${de} en ${a}: ${plural(suma(f))}.`, previo); };
+  $("#borrar").onclick = () => { if (!total()) return avisar("No hay nada anotado."); const previo = foto(); S.items = {}; soltar(); pintar(); avisar("Borraste el pedido.", previo); };
+  function pintarGrilla(escribe) {
+    $$("#g-prendas button").forEach(b => { const si = b.dataset.v === gp, n = COLORES.reduce((a, c) => a + suma(S.items[`${b.dataset.v}|${c}`]), 0); b.setAttribute("aria-selected", si); b.tabIndex = si ? 0 : -1; $("b", b).textContent = n || ""; });
+    $("#g-caja").setAttribute("aria-labelledby", "tab-" + gp); $("#g-titulo").textContent = PRENDAS[gp][1] + " por color y talle";
+    const cols = [0, 0, 0, 0, 0];
+    for (const tr of tbody.rows) { const c = tr.dataset.c; $$("input", tr).forEach((i, k) => { const n = dame(gp, c, i.dataset.t); if (i !== escribe) i.value = n || ""; i.classList.toggle("hay", !!n); cols[k] += n; }); tr.lastChild.textContent = suma(S.items[`${gp}|${c}`]); }
+    const pie = $("#grilla tfoot tr").cells; cols.forEach((n, k) => pie[k + 1].textContent = n); pie[6].textContent = cols.reduce((a, n) => a + n, 0);
+    $("#g-total").textContent = `En total: ${plural(total())}`; barrita();
+  }
+
+  // ——— la lista pegada
+  const COLOR = {}; for (const [c, f] of Object.entries({ blanco: "blanco blanca blancos blancas", gris: "gris grises", negro: "negro negra negros negras", rojo: "rojo roja rojos rojas", rosa: "rosa rosas rosado rosada rosados rosadas", amarillo: "amarillo amarilla amarillos amarillas", verde: "verde verdes", azul: "azul azules", violeta: "violeta violetas" })) f.split(" ").forEach(w => COLOR[w] = c);
+  const PREN = { remera: "remera", remeras: "remera", chomba: "chomba", chombas: "chomba", canguro: "canguro", canguros: "canguro", campera: "campera", camperas: "campera", redondo: "redondo", redondos: "redondo" };
+  const TALLE = { s: "S", m: "M", l: "L", xl: "XL", xxl: "XXL", "2xl": "XXL" };
+  const RELLENO = new Set("de del en x talle talles t color colores unidad unidades u un y las los la el cuello pique algodon son quiero necesito hola".split(" "));
+  // una parte de renglón: devuelve lo anotado, o por qué no; ctx = lo que ya se dijo antes en el renglón
+  function parte(texto, ctx, def) {
+    const t = texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/(\d)\s*x\s*(?=\d)/g, "$1 ");
+    const w = t.match(/-?\d+xl(?![a-z])|[a-z]+|\d+/g) || []; let color = null, prenda = null, buzo = false; const q = [], raro = [];
+    for (const x of w) {
+      if (COLOR[x]) { if (color && color !== COLOR[x]) return { mal: "tiene dos colores, separalos con una coma" }; color = COLOR[x]; }
+      else if (PREN[x]) prenda = PREN[x]; else if (x === "buzo" || x === "buzos") buzo = true;
+      else if (TALLE[x]) q.push({ t: TALLE[x] }); else if (/^\d+$/.test(x)) q.push({ n: +x }); else if (!RELLENO.has(x)) raro.push(x);
+    }
+    if (raro.length) { ctx.color = null; return { mal: `no conozco «${raro.join(" ")}»` }; }
+    if (buzo && !prenda) prenda = "canguro";
+    if (color) ctx.color = color; if (prenda) { ctx.prenda = prenda; ctx.buzo = buzo && prenda === "canguro"; }
+    if (!q.length) return color || prenda ? { solo: true } : { mal: "no veo cantidad ni talle" };
+    if (!ctx.color) return { mal: "falta el color" };
+    const n = q.filter(a => "n" in a), tt = q.filter(a => "t" in a);
+    if (!tt.length) return { mal: "falta el talle" }; if (!n.length) return { mal: "falta la cantidad" };
+    if (q.length % 2 || q.some((a, i) => i % 2 === 0 && ("n" in a) === ("n" in q[i + 1]))) return { mal: "no sé qué cantidad va con qué talle" };
+    if (n.some(a => a.n < 1 || a.n > 999)) return { mal: "la cantidad va de 1 a 999" };
+    const van = []; for (let i = 0; i < q.length; i += 2) van.push({ p: ctx.prenda || def, c: ctx.color, t: q[i].t || q[i + 1].t, n: q[i].n || q[i + 1].n });
+    return { van, buzo: ctx.buzo };
+  }
+  function leer(texto, def) {
+    const van = [], mal = []; let buzo = false, cabeza = {}, titulo = null;
+    // un título («negro:», «buzos») que ningún renglón usó también se muestra
+    const suelto = () => { if (titulo) mal.push({ t: titulo, por: "falta cantidad y talle" }); titulo = null; };
+    for (let r of texto.split(/\r?\n/)) {
+      r = r.replace(/^\s*\[[^\]]*\]\s*[^:]{1,40}:\s*/, "").replace(/^\s*(?:[-•*·]|\d{1,2}[.)](?=\s))\s*/, "").trim();
+      if (!r) { if (!titulo) cabeza = {}; continue; }
+      const ctx = { ...cabeza }; let solos = 0; const partes = r.split(/\s*(?:[,;+|]|\.(?=\s|$)|\/|\sy\s)\s*/i).filter(Boolean);
+      for (const s of partes) { const x = parte(s, ctx, def); if (x.van) { van.push(...x.van); buzo ||= x.buzo; titulo = null; } else if (x.solo) solos++; else mal.push({ t: s, por: x.mal }); }
+      // un renglón que solo nombra color o prenda («negro:», «buzos») vale para los de abajo
+      if (partes.length && solos === partes.length) { if (/:\s*$/.test(r) || !ctx.color) { cabeza = ctx; titulo = r; } else mal.push({ t: r, por: "falta cantidad y talle" }); }
+    }
+    suelto();
+    return { van, mal, buzo };
+  }
+  function anotar(r) {
+    let n = 0, tope = 0; const resumen = {};
+    for (const v of r.van) { const hay = dame(v.p, v.c, v.t), va = Math.min(999, hay + v.n); tope += hay + v.n - va; pon(v.p, v.c, v.t, va); n += va - hay; const k = `${PRENDAS[v.p][0]}, ${v.c}`; (resumen[k] ||= []).push(`${v.n} ${v.t}`); }
+    const d = $("#leido"); d.textContent = "";
+    if (n) d.append(el("p", {}, `Anoté ${plural(n)} en la grilla.`), el("ul", {}, ...Object.entries(resumen).map(([k, v]) => el("li", {}, `${k}: ${v.join(", ")}`))));
+    if (r.buzo) d.append(el("p", {}, "«Buzo» lo anoté como canguro. Si era cuello redondo, escribí «buzo redondo»."));
+    if (tope) d.append(el("p", {}, `${tope} no entraron: el máximo es 999 por talle y color.`));
+    if (r.van.length) gp = r.van.at(-1).p;
+    return n;
+  }
+  for (const p in PRENDAS) for (const s of ["#l-prenda", "#p-prenda"]) $(s).append(el("option", { value: p }, PRENDAS[p][0]));
+  $("#leer").onclick = () => { const t = $("#lista").value; if (!t.trim()) { avisar("Primero pegá tu lista."); return $("#lista").focus(); } const previo = foto(), r = leer(t, $("#l-prenda").value), n = anotar(r); S.dudas.push(...r.mal); $("#lista").value = ""; soltar(); pintar(); pintarDudas(); if (!n) $("#leido").textContent = "No pude anotar nada."; avisar(n ? `Anoté ${plural(n)}.` : "Revisá lo que no entendí.", previo); };
+  function pintarDudas() {
+    const u = $("#dudas ul"); u.textContent = ""; $("#dudas").hidden = !S.dudas.length;
+    S.dudas.forEach((d, i) => { const inp = el("input", { "aria-label": "Corregir: " + d.t }); inp.value = d.t; const si = el("button", { type: "button", class: "boton" }, "Probar de nuevo"), no = el("button", { type: "button", class: "boton claro" }, "Descartar");
+      si.onclick = () => { const previo = foto(), r = leer(inp.value, $("#l-prenda").value); if (!r.van.length) { S.dudas[i] = { t: inp.value, por: r.mal[0]?.por || "no veo cantidad ni talle" }; guardar(); return pintarDudas(); } S.dudas.splice(i, 1, ...r.mal); const n = anotar(r); pintar(); pintarDudas(); avisar(`Anoté ${plural(n)}.`, previo); };
+      no.onclick = () => { const previo = foto(); S.dudas.splice(i, 1); guardar(); pintarDudas(); avisar("Descartaste un renglón.", previo); };
+      inp.onkeydown = e => { if (e.key === "Enter") si.click(); };
+      u.append(el("li", {}, el("p", {}, Cap(d.por) + "."), inp, si, no)); });
+  }
+
+  // ——— ¿para qué son?
+  const CASOS = { egresados: ["Egresados", "canguro", [15, 35, 30, 15, 5], "Buzos para la promo, con mayoría en M y L."], equipo: ["Un equipo", "remera", [10, 25, 35, 22, 8], "Remeras para jugar o entrenar, tirando a L."], uniforme: ["Negocio con uniforme", "chomba", [10, 25, 35, 20, 10], "Chombas para el local, con algo más de talles grandes."], revender: ["Para revender", "remera", [15, 30, 30, 18, 7], "Surtido de remeras, fuerte en los talles que más se mueven."] };
+  let caso = "egresados", pc = "azul";
+  const reparte = (n, pesos) => { const r = pesos.map(p => n * p / 100), e = r.map(Math.floor); let falta = n - e.reduce((a, b) => a + b, 0); r.map((v, i) => [v - e[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (falta-- > 0) e[i]++; }); return e; };
+  const mezcla = () => { const n = num($("#p-n").value), m = reparte(n, CASOS[caso][2]), max = Math.max(1, ...m); $("#caso-dice").textContent = CASOS[caso][3]; const u = $("#reparto"); if (!u.children.length) TALLES.forEach(t => u.append(el("li", {}, el("span", { "aria-hidden": "true" }, el("i", {})), el("b", {}), t))); [...u.children].forEach((li, i) => { $("b", li).textContent = m[i]; $("i", li).style.transform = `scaleY(${m[i] / max})`; }); marcar("para", pc); return m; };
+  radios($("#casos"), Object.entries(CASOS).map(([k, v]) => [k, v[0]]), caso, k => { caso = k; $("#p-prenda").value = CASOS[k][1]; mezcla(); });
+  $("#p-prenda").value = CASOS[caso][1];
+  $("#p-n").oninput = e => { e.target.value = e.target.value.replace(/\D/g, ""); mezcla(); };
+  grupos.para.onclick = e => { const b = e.target.closest("button"); if (b) { pc = b.dataset.c; mezcla(); } };
+  $("#p-poner").onclick = () => { const m = mezcla(); if (!num($("#p-n").value)) return avisar("Poné cuántas son."); const previo = foto(), p = $("#p-prenda").value, k = `${p}|${pc}`, habia = !!S.items[k]; delete S.items[k]; TALLES.forEach((t, i) => pon(p, pc, t, m[i])); gp = p; soltar(); pintar(); avisar(habia ? `Reemplacé la fila ${pc}.` : `Puse ${plural(total({ k: S.items[k] }))} en la grilla.`, previo); ir("mayor"); };
+
+  // ——— combinalas (se tiñe recién cuando la sección está cerca)
+  let ca = "negro", cb = "amarillo", ct = "canguro", cerca = false;
+  const combina = () => { marcar("a", ca); marcar("b", cb); for (const [i, c] of [["a", ca], ["b", cb]]) { $("#c-n" + i).textContent = c; $("#c-" + i).setAttribute("aria-label", `${PRENDAS[ct][0]} color ${c}`); if (cerca) tenir($("#c-" + i), ct, c); } };
+  radios($("#c-tipos"), E.prendas.map(p => [p, PRENDAS[p][0]]), ct, p => { ct = p; combina(); });
+  grupos.a.onclick = e => { const b = e.target.closest("button"); if (b) { ca = b.dataset.c; combina(); } };
+  grupos.b.onclick = e => { const b = e.target.closest("button"); if (b) { cb = b.dataset.c; combina(); } };
+  new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { cerca = true; o.disconnect(); combina(); } }, { rootMargin: "300px" }).observe($("#combinar"));
+  $("#c-pedir").onclick = () => { gp = ct; soltar(); pintar(); ir("mayor"); const i = $(`input[data-c="${ca}"][data-t="M"]`, tbody); i.inputMode = "none"; i.focus({ preventScroll: true }); $("#r-de").value = ca; $("#r-a").value = cb; avisar(`Anotá ${ca} y ${cb}${ca === cb ? "" : " en sus filas"}.`); };
+
+  // ——— pilas dibujadas
+  function pilaEn(cv, grupos, porCapa, capas) {
+    const x = cv.getContext("2d"), W = cv.width, H = cv.height; x.clearRect(0, 0, W, H); if (!listo || !grupos.length) return;
+    const cols = Math.max(grupos.length, capas > 12 ? 3 : 1), w = Math.min(W / cols * .92, capas > 12 ? 190 : W * .9), h = Math.round(w * .215), paso = Math.min(h * .6, (H - h - 4) / Math.max(1, capas - 1)), ini = (W - grupos.length * (W / cols)) / 2;
+    grupos.forEach((g, i) => { const n = Math.min(capas, Math.ceil(g.n / porCapa)), cx = ini + (i + .5) * W / cols, im = E.doblada(g.c, Math.round(w)); for (let k = 0; k < n; k++) x.drawImage(im, cx - w / 2 + Math.sin(k * 7 + i) * w * .025, H - h - 2 - k * paso, w, h); });
+  }
+  function pintarPilas() {
+    const porColor = COLORES.map(c => ({ c, n: filas().filter(f => f.c === c).reduce((a, f) => a + suma(f.f), 0) })).filter(g => g.n), max = Math.max(0, ...porColor.map(g => g.n)), porCapa = Math.max(1, Math.ceil(max / 20)), n = total();
+    pilaEn($("#pila"), porColor, porCapa, 20);
+    $("#pila").setAttribute("aria-label", n ? "Pila del pedido: " + porColor.map(g => `${g.n} ${g.c}`).join(", ") : "Pila vacía");
+    $("#escala").textContent = porCapa > 1 ? `Cada doblez dibujado son hasta ${porCapa} prendas.` : "";
+    // en la primera pantalla: una sola pila, con los colores en el orden en que están anotados
+    $("#chip canvas").hidden = !n;
+    const x = $("#chip canvas").getContext("2d"); x.clearRect(0, 0, 120, 88); if (listo && n) { const capas = Math.min(11, Math.ceil(Math.sqrt(n) * 1.3)); for (let k = 0; k < capas; k++) { let q = k / capas * n, g = porColor[0]; for (const c of porColor) { g = c; if ((q -= c.n) < 0) break; } x.drawImage(E.doblada(g.c, 110), 5 + Math.sin(k * 5) * 3, 62 - k * 6, 110, 24); } }
+  }
+
+  // ——— tu pedido
+  const texto = () => { const f = filas(); if (!f.length) return ""; const l = [`Hola Lugui, quiero hacer un pedido por ${S.modo}.`];
+    for (const p in PRENDAS) { const g = f.filter(x => x.p === p); if (!g.length) continue; l.push("", PRENDAS[p][1].toUpperCase()); for (const x of g) l.push(`- ${Cap(x.c)}: ${TALLES.filter(t => x.f[t]).map(t => `${x.f[t]} ${t}`).join(", ")} (${suma(x.f)})`); }
+    l.push("", `Total: ${plural(total())}`, `Entrega: ${S.entrega === "retiro" ? "retiro en Soler 6140" : "envío"}`); if (S.nombre.trim()) l.push(`Nombre: ${S.nombre.trim()}`); if (S.nota.trim()) l.push(`Nota: ${S.nota.trim()}`); l.push("", "¿Me confirman precio, mínimo y stock? Gracias."); return l.join("\n"); };
+  function pintarPedido() {
+    const u = $("#renglones"); u.textContent = "";
+    for (const { p, c, f } of filas()) { const i = el("i", { "aria-hidden": "true" }); i.style.setProperty("--m", HEX[c]); const ed = el("button", { type: "button", "aria-label": `Cambiar ${PRENDAS[p][0]} ${c}` }, "Cambiar"), no = el("button", { type: "button", "aria-label": `Quitar ${PRENDAS[p][0]} ${c}` }, "Quitar");
+      ed.onclick = () => { gp = p; soltar(); pintar(); ir("mayor"); const x = $(`input[data-c="${c}"][data-t="${TALLES.find(t => f[t])}"]`, tbody); x.inputMode = "none"; x.focus({ preventScroll: true }); };
+      no.onclick = () => { const previo = foto(); delete S.items[`${p}|${c}`]; pintar(); avisar(`Quitaste ${PRENDAS[p][0].toLowerCase()} ${c}.`, previo); };
+      u.append(el("li", {}, i, el("span", {}, el("b", {}, `${PRENDAS[p][0]}, ${c}`), ` · ${TALLES.filter(t => f[t]).map(t => `${t} ${f[t]}`).join(", ")} (${suma(f)})`), ed, no)); }
+    const m = texto(), n = total(); $("#vacio").hidden = !!n;
+    $("#mensaje").textContent = m || "Cuando anotes prendas, el mensaje aparece acá.";
+    const wa = $("#wa"); wa.href = "https://wa.me/5492235564359" + (m ? "?text=" + encodeURIComponent(m) : ""); wa.setAttribute("aria-disabled", !m);
+    $("#copiar").setAttribute("aria-disabled", !m);
+    $("#chip-n").textContent = n ? plural(n) : "vacío";
+    const hayUltimo = S.ultimo && total(S.ultimo.items) && !n; for (const b of [$("#repetir-1"), $("#repetir-2")]) { b.hidden = !hayUltimo; if (hayUltimo) b.textContent = `Repetir tu último pedido (${plural(total(S.ultimo.items))})`; }
+    $("#repetir-1").previousElementSibling.hidden = !!hayUltimo;
+    flotante();
+  }
+  const enviado = () => { S.ultimo = { items: JSON.parse(JSON.stringify(S.items)), modo: S.modo, entrega: S.entrega, nombre: S.nombre, nota: S.nota }; guardar(); };
+  $("#wa").onclick = e => { if (!total()) { e.preventDefault(); return avisar("Anotá al menos una prenda."); } enviado(); };
+  $("#copiar").onclick = async () => { const m = texto(); if (!m) return avisar("Anotá al menos una prenda."); try { await navigator.clipboard.writeText(m); avisar("Mensaje copiado."); } catch { const r = document.createRange(); r.selectNodeContents($("#mensaje")); getSelection().removeAllRanges(); getSelection().addRange(r); avisar("No pude copiar. Quedó marcado: copialo a mano."); } enviado(); };
+  const repetir = () => { Object.assign(S, JSON.parse(JSON.stringify(S.ultimo))); gp = Object.keys(S.items)[0].split("|")[0]; campos(); pintar(); avisar("Cargué tu último pedido."); ir("pedido"); };
+  $("#repetir-1").onclick = $("#repetir-2").onclick = repetir;
+  const campos = () => { $(`[name=modo][value="${S.modo === "menor" ? "menor" : "mayor"}"]`).checked = true; $(`[name=entrega][value="${S.entrega === "envio" ? "envio" : "retiro"}"]`).checked = true; $("#p-nombre").value = S.nombre; $("#p-nota").value = S.nota; };
+  $("#pedido").addEventListener("input", e => { const i = e.target; if (i.name) S[i.name] = i.value; if (i.id === "p-nombre") S.nombre = i.value; if (i.id === "p-nota") S.nota = i.value; if (i.name || i.id) { guardar(); pintarPedido(); } });
+  const senal = () => $("#sin-senal").hidden = navigator.onLine; addEventListener("online", senal); addEventListener("offline", senal); senal();
+
+  // ——— pedido siempre a mano
+  const veo = new Set;
+  function flotante() { const n = total(); $("#flotante").hidden = !n || veo.has("estante") || veo.has("mayor") || veo.has("pedido") || veo.has("donde"); $("#flotante p").textContent = `Tu pedido: ${plural(n)}`; }
+  const ojo = new IntersectionObserver(es => { for (const e of es) veo[e.intersectionRatio > 0 || e.isIntersecting ? "add" : "delete"](e.target.id); flotante(); }, { rootMargin: "-35% 0px -35% 0px" });
+  ["estante", "mayor", "pedido", "donde"].forEach(i => ojo.observe(document.getElementById(i)));
+
+  function pintar(escribe) { pintarGrilla(escribe); pintarPedido(); pintarPilas(); guardar(); }
+  acento(S.color); campos(); mezcla(); combina(); pintar(); pintarDudas();
+  E.listo.then(() => { listo = true; pintarPilas(); });
+})();
+</script>
+</body>
+</html>
