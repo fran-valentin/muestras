@@ -1,0 +1,183 @@
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Quinto B: armá el buzo de tu curso</title><meta name="description" content="Pintá el buzo de tu curso, escribí la espalda, cargá los talles y mandá el pedido completo por WhatsApp."><meta property="og:title" content="Armá el buzo de tu curso"><meta property="og:image" content="a/portada.webp"><link rel="preload" as="image" href="a/portada.webp">
+<style>
+@font-face{font-family:Chivo;font-weight:800 900;src:url(a/8c26828c2d.woff2) format("woff2")}
+@font-face{font-family:Graduate;src:url(a/b9afad4cb8.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+:root{--noche:#f4ecdc;--pasto:#1f3f37;--tarde:#f0b93a;--crudo:#1d2b27;--linea:#cbbfa6}
+html,body{height:100%}body{background:var(--noche);color:var(--crudo);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.tira{background:var(--pasto);color:#fbf6ea;font-size:12.5px;font-weight:600;text-align:center;padding:4px 8px;flex:none}
+#vista{position:relative;flex:1 1 54%;min-height:210px;background:#5d7a72;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#sin3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#panel{flex:1 1 46%;min-height:0;display:flex;flex-direction:column;background:var(--noche);border-top:3px solid var(--tarde)}
+h1{font:900 21px/1.05 Chivo,sans-serif;letter-spacing:-.01em}
+.cab{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 14px 6px;flex:none}
+#cuenta{font-size:13px;color:#5b5a4c;text-align:right;line-height:1.2}
+nav{display:grid;grid-template-columns:repeat(4,1fr);flex:none;padding:0 10px}
+nav button{background:none;border:0;border-bottom:3px solid var(--linea);color:#6a675a;font:800 14px Chivo,sans-serif;padding:9px 2px;min-height:44px}
+nav button[aria-selected=true]{color:var(--crudo);border-color:var(--tarde)}
+.paso{overflow:auto;padding:12px 14px 16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));flex:1;overscroll-behavior:contain}
+.paso[hidden]{display:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b5422f;outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ficha{background:none;border:1.5px solid #8f8770;color:var(--crudo);padding:8px 12px;min-height:44px;border-radius:4px}
+.ficha[aria-pressed=true]{background:var(--crudo);color:var(--noche);border-color:var(--crudo);font-weight:700}
+.muestras{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.muestras button{height:44px;border:1.5px solid #0005;border-radius:3px;background:var(--c);position:relative}
+.muestras button[aria-pressed=true]{outline:3px solid var(--crudo);outline-offset:2px}
+label{display:block;font-size:14px;margin:0 0 4px;color:#4b4a3f}
+input[type=text],textarea,select{width:100%;background:#fffaf0;border:1.5px solid #8f8770;color:var(--crudo);border-radius:4px;padding:10px;font-size:16px;min-height:44px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.alta{display:grid;grid-template-columns:1fr 92px;gap:8px;margin-bottom:8px}
+.fuerte{background:var(--tarde);color:#1b1206;border:0;border-radius:4px;font:800 16px Chivo,sans-serif;padding:12px 16px;min-height:48px;width:100%}
+p.chico{font-size:14px;color:#56543f;margin-bottom:10px}
+#lista{list-style:none;padding:0;margin:10px 0}
+#lista li{display:grid;grid-template-columns:1fr auto 44px;align-items:center;border-bottom:1px solid var(--linea)}
+#lista .nom,#lista .x,#lista span{display:flex;align-items:center;min-height:44px}#lista .x{justify-content:center}
+#lista .nom{background:none;border:0;color:var(--crudo);text-align:left;min-height:44px;font:16px Graduate,serif}
+#lista .nom.puesto{color:#b5422f}
+#lista .x{background:none;border:0;color:#56543f;font-size:20px;min-height:44px}
+#pedido{white-space:pre-wrap;background:#fffaf0;border-left:4px solid var(--tarde);padding:12px;font:15px/1.45 inherit;margin:10px 0;overflow-wrap:anywhere}
+input[type=range]{width:100%;accent-color:var(--tarde);height:36px}
+a.fuerte{display:block;text-align:center;text-decoration:none}
+.segunda{background:none;border:1.5px solid var(--crudo);color:var(--crudo);margin-top:8px}
+@media(min-width:900px){#app{display:grid;grid-template:auto 1fr/1fr 430px}.tira{grid-column:1/3}#panel{border-top:0;border-left:3px solid var(--tarde)}h1{font-size:27px}}
+@media(max-height:560px) and (orientation:landscape) and (max-width:899px){#app{display:grid;grid-template:auto 1fr/1fr 340px}.tira{grid-column:1/3}#panel{border-top:0}}
+#vista{background:url(a/portada.webp) center/cover}#mandar{display:none}</style></head><body><div id="app">
+<div class="tira">Concepto de Abrimos, empresa inventada</div>
+<div id="vista"><canvas id="c" role="img" aria-label="Buzo en 3D colgado en el aula, frente al pizarrón. Arrastrá para girarlo y tocá una parte para pintarla."></canvas></div>
+<section id="panel">
+<div class="cab"><h1>Quinto B</h1><div id="cuenta" aria-live="polite">Girá el buzo con el dedo y tocalo para pintarlo</div></div>
+<nav role="tablist" aria-label="Pasos"><button role="tab" data-p="0">Color</button><button role="tab" data-p="1">Espalda</button><button role="tab" data-p="2">El curso</button><button role="tab" data-p="3">Pedido</button></nav>
+<div class="paso" data-paso="0">
+<label id="lc">Elegí un color y tocá la parte del buzo que querés pintar</label>
+<div class="muestras" id="colores" role="group" aria-labelledby="lc"></div>
+<label id="lz">También podés pintar desde acá</label><div class="fila" id="zonas" role="group" aria-labelledby="lz"></div>
+</div>
+<div class="paso" data-paso="1" hidden>
+<div class="dos"><div><label for="num">Número</label><input type="text" id="num" maxlength="4" value="27" inputmode="numeric"></div><div><label for="arriba">Arriba</label><input type="text" id="arriba" maxlength="18" value="EGRESADOS"></div></div>
+<label for="abajo">Abajo</label><input type="text" id="abajo" maxlength="22" value="SEXTO B" style="margin-bottom:12px">
+<div class="fila" id="estilo"><button class="ficha" data-v="universidad">Universidad</button><button class="ficha" data-v="gotica">Gótica</button><button class="ficha" data-v="mano">A mano</button></div>
+<label id="lh">Color del hilo</label><div class="muestras" id="hilos" role="group" aria-labelledby="lh"></div>
+<label for="manga">Texto en la manga</label><input type="text" id="manga" maxlength="16" placeholder="Sin texto">
+</div>
+<div class="paso" data-paso="2" hidden>
+<p class="chico">Cada uno que anotás queda escrito en el pizarrón y su buzo aparece en una silla.</p>
+<form id="alta"><div class="alta"><div><label for="apodo">Apodo</label><input type="text" id="apodo" maxlength="12" autocomplete="off"></div><div><label for="talle">Talle</label><select id="talle"></select></div></div><button class="fuerte">Bordar y sumar</button></form>
+<ul id="lista"></ul>
+<details><summary style="min-height:44px;padding:10px 0">Pegar la lista del grupo</summary><label for="pegada">Uno por renglón: apodo y talle</label><textarea id="pegada" rows="5" placeholder="Toti M&#10;Juli S&#10;Rama XL"></textarea><button class="fuerte" id="pegar" type="button" style="margin-top:8px">Sumar la lista</button><p class="chico" id="avisoLista" aria-live="polite" style="margin-top:8px"></p></details>
+<button class="fuerte segunda" id="ver" type="button">Ver el aula entera</button><button class="fuerte segunda" id="foto" type="button">Bajar la foto del curso</button>
+</div>
+<div class="paso" data-paso="3" hidden>
+<div class="dos"><div><label for="curso">Curso</label><input type="text" id="curso" maxlength="30" placeholder="6.º B"></div><div><label for="escuela">Escuela</label><input type="text" id="escuela" maxlength="50"></div></div>
+<label for="quien">Quién hace el pedido</label><input type="text" id="quien" maxlength="40" style="margin-bottom:12px">
+<label id="lt">¿Quieren precio de algo más?</label><div class="fila" id="mas" role="group" aria-labelledby="lt"></div>
+<div id="pedido"></div>
+<a class="fuerte" id="mandar" target="_blank" rel="noopener">Pedir precio por WhatsApp</a><button class="fuerte segunda" id="copiar" type="button">Copiar el pedido</button>
+<p class="chico" style="margin-top:12px">El botón abre el WhatsApp del negocio con el pedido escrito. No se manda nada hasta que lo mandes vos.</p>
+</div></section></div>
+<script src="a/c8b1923978.js"></script>
+<script>(function(){'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],TEL=''; // marca inventada: no hay a quién escribirle
+const COL=[['Crudo','#eadfc8'],['Azul','#1c2947'],['Bordó','#74202f'],['Verde','#2c5540'],['Naranja','#e0793f'],['Mostaza','#d8a93f'],['Marrón','#643a26'],['Gris','#8b8782'],['Celeste','#86b2cf'],['Rosa','#dfa0a4'],['Negro','#1b1b1d'],['Blanco','#f4f1ea']];
+const ZON=[['Cuerpo',['cuerpo']],['Mangas',['mangaIzq','mangaDer']],['Hombros',['franja']],['Capucha',['capucha']],['Forro',['capuchaDentro']],['Puños',['punos']],['Bolsillo',['bolsillo']],['Cordones',['cordones']]];
+const TALLES=['12','14','16','S','M','L','XL','XXL','Especial'],MAS=['Camperas','Chombas','Remeras','Rompevientos','Pantalones cargo','Ropa de trabajo'],MAX=30;
+const nom=c=>(COL.find(x=>x[1]===c)||[c])[0].toLowerCase();
+const E={color:'#e0793f',z:{cuerpo:'#eadfc8',mangaIzq:'#1c2947',mangaDer:'#1c2947',franja:'#e0793f',capucha:'#1c2947',capuchaDentro:'#1c2947',punos:'#1c2947',bolsillo:'#eadfc8',cordones:'#f4f1ea'},num:'27',arriba:'EGRESADOS',abajo:'SEXTO B',estilo:'universidad',hilo:'#1c2947',manga:'',lista:[],puesto:-1,mas:[],curso:'',escuela:'',quien:''};
+const quieto=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+let B=null,P=null,clase=null,paso=0,modo='prenda',giro=.42,meta=.42,vel=0,inclina=0,mancha=9,reloj=0,hamaca=0,paseo=0,pend=null;
+const cose=[1,1],dura=[2.4,2];let nace=[],salen=0,despues=null;
+let mover=()=>{};
+const marcar=(sel,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))));
+function pintar(zs,c,punto){zs.forEach(z=>E.z[z]=c);if(B){if(punto&&!quieto){B.pintarDesde(zs,c,punto);mancha=0}else zs.forEach(z=>B.pintar(z,c));mover()}pedido()}
+let tE=0;function espalda(coser){if(B){B.espalda({numero:E.num||' ',arriba:E.arriba,abajo:E.abajo,estilo:E.estilo,color:E.hilo});B.manga(E.manga,E.hilo);if(coser&&!quieto)cose[0]=0;B.listo.then(()=>mover());tiza()}pedido()}
+function apodo(coser,luego){const a=E.lista[E.puesto];if(!B)return;B.apodo(a?a.n:'',E.hilo);despues=null;
+if(coser&&a){cose[1]=quieto?1:0;dura[1]=Math.min(4.2,1.1+a.n.length*.42);modo='cerca';girar(.16);despues=luego||null}B.listo.then(()=>mover())}
+let tT=0;function tiza(){clearTimeout(tT);tT=setTimeout(()=>{if(P&&P.pizarron(E.curso,E.num,E.lista.map(a=>a.n),E.z.franja))mover()},60)}
+function girar(a){const d=((a-giro+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;meta=giro+d;vel=0;mover()}
+function ir(p){paso=p;$$('nav button').forEach((b,i)=>b.setAttribute('aria-selected',String(i===p)));$$('.paso').forEach((d,i)=>d.hidden=i!==p);despues=null;modo=p>1&&E.lista.length?'clase':'prenda';girar([.42,Math.PI+.22,.16,-.5][p]);if(p===1&&!quieto)cose[0]=0;if(p===3)pedido()}
+function sumar(n,t){n=n.trim().slice(0,12);if(!n||E.lista.length>=60)return false;E.lista.push({n,t});return true}
+/** Los buzos terminados van cayendo a las sillas, uno detrás de otro. */
+function sentar(){if(!clase)return;const n=Math.min(MAX,E.lista.length);while(nace.length>n)nace.pop();for(let i=0;i<n;i++){if(clase.nombres[i]!==E.lista[i].n){clase.nombres[i]=E.lista[i].n;clase.s.apodo(i,E.lista[i].n,E.hilo)}if(nace.length<=i)nace.push(quieto?-9:null)}salen=1;mover()}
+function lista(){const u=$('#lista');u.textContent='';E.lista.forEach((a,i)=>{const l=document.createElement('li'),b=document.createElement('button'),t=document.createElement('span'),x=document.createElement('button');b.className='nom'+(i===E.puesto?' puesto':'');b.textContent=a.n.toUpperCase();b.type=x.type='button';b.setAttribute('aria-label','Ver el buzo de '+a.n);b.onclick=()=>{E.puesto=i;apodo(true);lista()};t.textContent=a.t;x.className='x';x.textContent='×';x.setAttribute('aria-label','Sacar a '+a.n);x.onclick=()=>{E.lista.splice(i,1);E.puesto=Math.min(E.puesto,E.lista.length-1);apodo(false);sentar();lista()};l.append(b,t,x);u.append(l)});
+const n=E.lista.length;$('#cuenta').textContent=n?(n===1?'1 anotado en el pizarrón':n+' anotados en el pizarrón')+(n>MAX?' (se ven '+MAX+')':''):'Girá el buzo con el dedo y tocalo para pintarlo';tiza();pedido()}
+function texto(){const z=E.z,L=[];L.push('Hola Quinto B'+(E.quien?', soy '+E.quien:'')+'.');L.push('Queremos precio para los buzos del curso'+(E.curso?' '+E.curso:'')+(E.escuela?', '+E.escuela:'')+'.','');
+L.push('Colores: cuerpo '+nom(z.cuerpo)+', manga izquierda '+nom(z.mangaIzq)+', manga derecha '+nom(z.mangaDer)+', hombros '+nom(z.franja)+', capucha '+nom(z.capucha)+', forro '+nom(z.capuchaDentro)+', puños '+nom(z.punos)+', bolsillo '+nom(z.bolsillo)+', cordones '+nom(z.cordones)+'.');
+L.push('Espalda: '+[E.arriba,E.num,E.abajo].filter(Boolean).join(' / ')+', letra '+({universidad:'universidad',gotica:'gótica',mano:'a mano'})[E.estilo]+', hilo '+nom(E.hilo)+'.');if(E.manga)L.push('Manga: '+E.manga+'.');
+if(E.lista.length){L.push('','Somos '+E.lista.length+':');E.lista.forEach((a,i)=>L.push((i+1)+'. '+a.n+', '+(a.t==='Especial'?'talle especial':'talle '+a.t)));const c=TALLES.map(t=>[t,E.lista.filter(a=>a.t===t).length]).filter(x=>x[1]);L.push('Total: '+c.map(x=>x[1]+' '+x[0]).join(', ')+'.')}
+if(E.mas.length)L.push('','También queremos precio de: '+E.mas.join(', ').toLowerCase()+'.');return L.join('\n')}
+function pedido(){const t=texto();$('#pedido').textContent=t;$('#mandar').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(t)}
+function muestras(id,fn,ini){const u=$(id);COL.forEach(([n,c])=>{const b=document.createElement('button');b.style.setProperty('--c',c);b.title=n;b.setAttribute('aria-label',n);b.dataset.v=c;b.type='button';b.onclick=()=>{fn(c);marcar(id,c)};u.append(b)});marcar(id,ini)}
+muestras('#colores',c=>E.color=c,E.color);muestras('#hilos',c=>{E.hilo=c;espalda(false);apodo(false);if(clase)clase.nombres=[];sentar();girar(Math.PI+.22)},E.hilo);
+ZON.forEach(([n,zs])=>{const b=document.createElement('button');b.className='ficha';b.type='button';b.textContent=n;b.onclick=()=>{pintar(zs,E.color,B&&new THREE.Vector3(0,0,.1));if(n==='Hombros')tiza();girar(n==='Forro'?.1:.42)};$('#zonas').append(b)});
+MAS.forEach(n=>{const b=document.createElement('button');b.className='ficha';b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>{const i=E.mas.indexOf(n);i<0?E.mas.push(n):E.mas.splice(i,1);b.setAttribute('aria-pressed',String(i<0));pedido()};$('#mas').append(b)});
+TALLES.forEach(t=>{const o=document.createElement('option');o.textContent=t;if(t==='M')o.selected=true;$('#talle').append(o)});
+$$('#estilo button').forEach(b=>b.onclick=()=>{E.estilo=b.dataset.v;marcar('#estilo',E.estilo);espalda(true);girar(Math.PI+.22)});marcar('#estilo',E.estilo);
+for(const k of ['num','arriba','abajo','manga'])$('#'+k).oninput=e=>{E[k]=e.target.value.toUpperCase();clearTimeout(tE);tE=setTimeout(()=>espalda(false),160);girar(k==='manga'?1.35:Math.PI+.22);pedido()};
+for(const k of ['curso','escuela','quien'])$('#'+k).oninput=e=>{E[k]=e.target.value.trim();pedido();if(k==='curso')tiza()};
+const aLaClase=()=>{modo='clase';sentar()};
+$('#alta').onsubmit=e=>{e.preventDefault();if(sumar($('#apodo').value,$('#talle').value)){E.puesto=E.lista.length-1;$('#apodo').value='';lista();apodo(true,aLaClase);if(!B)sentar()}else $('#apodo').focus()};
+$('#pegar').onclick=()=>{let n=0,sin=0;const desde=E.lista.length;$('#pegada').value.split('\n').forEach(r=>{r=r.replace(/^\s*\d+[.)-]\s*/,'').trim();if(!r)return;const m=r.match(/^(.*?)[\s,:-]+(12|14|16|xxl|xl|s|m|l|especial)$/i);let t='Especial',a=r;if(m){a=m[1];t=TALLES.find(x=>x.toLowerCase()===m[2].toLowerCase())}else sin++;if(sumar(a,t))n++});$('#avisoLista').textContent=n?'Sumamos '+n+'.'+(sin?' A '+sin+' les faltaba el talle y quedaron como especial.':''):'No encontramos nombres en la lista.';if(n){E.puesto=desde;$('#pegada').value='';lista();apodo(false);aLaClase()}};
+$('#ver').onclick=()=>{if(!E.lista.length){$('#apodo').focus();$('#cuenta').textContent='Primero anotá al menos a uno';return}despues=null;modo=modo==='clase'?'prenda':'clase';sentar()};
+$('#copiar').onclick=()=>{const b=$('#copiar'),t=texto(),ok=s=>{b.textContent=s;setTimeout(()=>b.textContent='Copiar el pedido',1600)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>ok('Copiado'),()=>ok('No se pudo copiar'))};
+$$('nav button').forEach((b,i)=>b.onclick=()=>ir(i));ir(0);pedido();
+// ---- escena
+const cv=$('#c');let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){cv.style.display='none';const i=document.createElement('img');i.id='sin3d';i.alt='Buzo de egresados colgado en un aula';i.src=window.FOTO||'';$('#vista').append(i);$('#lc').textContent='Elegí un color y tocá abajo la parte que querés pintar';$('#cuenta').textContent='Tu teléfono no muestra el 3D, pero el pedido funciona igual';$('#ver').hidden=$('#foto').hidden=true;return}
+R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=1.02;
+// celulares justos de memoria o de núcleos: tela sin pelusa y texturas más chicas desde el arranque
+const justo=(navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(33,1,.05,40),G=new THREE.Group(),FINO=Math.min(window.devicePixelRatio||1,justo?1.5:2),escalon=[1,.82,.68,.55];let nivel=justo?1:0,fino=null;
+P=crearAula(THREE,R,S);S.add(G);G.position.y=P.BARRA;P.percha.position.y=-P.BARRA;G.add(P.percha);
+B=crearBuzo(THREE,{datos:window.BUZO,estampa:1024,liviano:justo});B.grupo.position.y=.035-P.BARRA;G.add(B.grupo);for(const z in E.z)B.pintar(z,E.z[z]);espalda(false);
+const s0=B.soga(MAX);clase={s:s0,nombres:[]};s0.malla.count=0;P.clase.add(s0.malla);
+const agu=new THREE.Group();let hebra;{const ac=new THREE.MeshStandardMaterial({color:0xe6e9ee,metalness:1,roughness:.18});const n=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.0006,.004],[.0010,.014],[.0012,.040],[.0011,.052],[0,.056]].map(v=>new THREE.Vector2(...v)),10),ac);const ojo=new THREE.Mesh(new THREE.TorusGeometry(.0017,.0005,6,12),ac);ojo.position.y=.0575;ojo.scale.y=1.7;agu.add(n,ojo);agu.scale.setScalar(1.25);
+hebra=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(),new THREE.Vector3(0,.1,0)),26,.00085,5),new THREE.MeshStandardMaterial({roughness:.6}));hebra.frustumCulled=false;agu.visible=hebra.visible=false;S.add(agu,hebra)}
+const tmp=new THREE.Object3D(),v1=new THREE.Vector3(),v3=new THREE.Vector3(),NU=new THREE.Vector3(),pasoTela=[];
+// puntos de la tela por donde pasa la aguja: se buscan una sola vez
+function camino(){if(pasoTela.length)return;for(let i=0;i<=14;i++)pasoTela.push([.25,.5,.78].map(y=>B.enTela(2,i/14,y)))}
+function enPecho(x,y,o){const f=Math.max(0,Math.min(13.999,x*14)),i=f|0,k=y<.5?0:1,t=k?(y-.5)/.28:(y-.25)/.25;const a=v3.copy(pasoTela[i][k]).lerp(pasoTela[i+1][k],f-i),b=NU.copy(pasoTela[i][k+1]).lerp(pasoTela[i+1][k+1],f-i);return o.copy(a).lerp(b,Math.max(0,Math.min(1,t)))}
+const uni=[];function aguja(u){const si=u>0&&u<1&&modo==='cerca';agu.visible=hebra.visible=si;if(!si)return;camino();const [a,b]=B.ancho,x=a+(b-a)*u,pun=u*(b-a)*62,f=pun%1,sube=Math.floor(pun)%2,y=.5+(sube?1:-1)*(f-.5)*.20;
+enPecho(x,y,v1);const sale=Math.sin(f*Math.PI);v1.z+=.002+sale*.030;G.updateMatrixWorld();agu.position.copy(B.grupo.localToWorld(v1));agu.rotation.set(.95-sale*.35,0,-.62+(f-.5)*.35);agu.updateMatrixWorld();
+// hebra: sale de la última puntada, hace una comba y pasa por el ojo de la aguja
+enPecho(Math.max(a,x-.012),y,v1);v1.z+=.001;const d=B.grupo.localToWorld(v1.clone()),o=agu.localToWorld(new THREE.Vector3(0,.0575,0)),m=d.clone().lerp(o,.5);m.z+=.022;m.y-=.018-sale*.012;const cola=o.clone().add(new THREE.Vector3(.030,-.012,.006)),fin=o.clone().add(new THREE.Vector3(.052,-.062+.006*Math.sin(reloj*5),.004));
+const cu=new THREE.CatmullRomCurve3([d,m,o,cola,fin]),g=hebra.geometry.attributes.position,fr=cu.computeFrenetFrames(26,false);for(let i=0;i<=26;i++){const p=cu.getPoint(i/26);for(let j=0;j<=5;j++){const w=j/5*Math.PI*2,s=Math.sin(w)*.00085,c=-Math.cos(w)*.00085,N=fr.normals[i],Q=fr.binormals[i];g.setXYZ(i*6+j,p.x+c*N.x+s*Q.x,p.y+c*N.y+s*Q.y,p.z+c*N.z+s*Q.z)}}g.needsUpdate=true;hebra.material.color.set(E.hilo).offsetHSL(0,0,.10)}
+function acomodar(){let vivos=0;const n=nace.length;for(let i=0;i<n;i++){if(nace[i]===null)nace[i]=reloj+.25+(vivos++)*.085;const t=Math.max(0,Math.min(1,(reloj-nace[i])/.55)),e=1-Math.pow(1-t,3),reb=Math.sin(t*Math.PI)*.05,[x,z,g]=P.lugar[i];if(t<1)salen=1;tmp.position.set(x+Math.sin(g)*.115,P.PISO+.665+(1-e)*.42-reb,z+.112);tmp.rotation.set(-.06,Math.PI+g,(1-e)*.25*(i%2?1:-1));tmp.scale.setScalar(t<=0?.0001:.35+.65*e);tmp.updateMatrix();s0.malla.setMatrixAt(i,tmp.matrix)}s0.malla.count=n;s0.malla.instanceMatrix.needsUpdate=true}
+// cámara
+const K={p:new THREE.Vector3(0,-.02,2.4),m:new THREE.Vector3(0,.02,0),f:33},O={p:new THREE.Vector3(),m:new THREE.Vector3(),f:33};let primera=true;
+function destino(){const a=C.aspect,t33=Math.tan(33*Math.PI/360);
+if(modo==='clase'){O.f=a>1.25?38:a>.95?43:54;O.p.set(.35+paseo*1.6,.62,P.lugar[MAX-1][1]+1.95);O.m.set(paseo*-.2,-.62,2.0)}
+else if(modo==='cerca'){camino();O.f=33;enPecho((B.ancho[0]+B.ancho[1])/2,.5,v1);B.grupo.localToWorld(v1);O.m.copy(v1);const an=.30*Math.max(.55,(B.ancho[1]-B.ancho[0])/.72);const d=Math.max(.17/t33/2*1.25,an/2/(t33*a));O.p.set(v1.x+.045,v1.y+.05,v1.z+d);O.m.y-=.004}
+else{O.f=33;const d=Math.max(.545/t33,.60/(t33*a));O.p.set(0,-.02,d);O.m.set(0,.045,0)}}
+let W=0,H=0;function medir(){const r=cv.parentNode.getBoundingClientRect();W=Math.max(2,r.width);H=Math.max(2,r.height);C.aspect=W/H;fino=null;mover()}
+function resolucion(si){const q=si?FINO:Math.max(.6,Math.min(FINO,1.5)*escalon[nivel]);if(fino===q)return;fino=q;R.setPixelRatio(q);R.setSize(W,H,false)}
+const lejos=(a,b)=>Math.abs(a-b);
+/** Avanza todo un paso y devuelve si algo se sigue moviendo. */
+function avanza(dt){reloj+=dt;let vive=false;
+if(!dedo){if(Math.abs(vel)>.03){giro+=vel*dt;vel*=Math.exp(-dt*2.3);meta=giro;vive=true}else if(lejos(meta,giro)>.0015){giro+=(meta-giro)*(1-Math.exp(-dt*5));vive=true}else giro=meta;if(lejos(inclina,0)>.002){inclina*=Math.exp(-dt*3);vive=true}else inclina=0}else vive=true;
+hamaca*=Math.exp(-dt*1.5);if(hamaca>.02)vive=true;const h=quieto?0:hamaca;G.rotation.set(inclina+h*.030*Math.sin(reloj*5.2),giro,h*.045*Math.sin(reloj*4.1));B.viento(reloj,h*.55);G.updateMatrixWorld();
+if(mancha<1.6){mancha+=dt*1.25;B.mancha(mancha);vive=true}
+destino();for(const i of [0,1])if(cose[i]<1){if(!i||K.p.distanceTo(O.p)<.25||modo!=='cerca')cose[i]=Math.min(1,cose[i]+dt/dura[i]);vive=true;if(i&&cose[1]===1&&despues){pend=setTimeout(()=>{const f=despues;despues=null;if(f)f()},500)}}B.cosido(cose[0],cose[1]);aguja(cose[1]);
+const k=primera?1:1-Math.exp(-dt*(modo==='clase'||K.p.z>4?2.6:4));primera=false;if(K.p.distanceTo(O.p)>.002||K.m.distanceTo(O.m)>.002||lejos(K.f,O.f)>.02){K.p.lerp(O.p,k);K.m.lerp(O.m,k);K.f+=(O.f-K.f)*k;vive=true}
+C.position.copy(K.p);if(C.fov!==K.f||C.userData.a!==C.aspect){C.fov=K.f;C.userData.a=C.aspect;C.updateProjectionMatrix()}C.lookAt(K.m);P.clase.visible=K.p.z>3.1;P.u.uHojas.value=P.clase.visible?1:0;if(salen&&(modo==='clase'||P.clase.visible)){salen=0;acomodar();if(salen)vive=true}
+return vive}
+// solo se dibuja mientras algo se mueve; al quedar quieto se dibuja una vez más, bien nítido, y se frena
+let ant=0,corre=false,mal=0,fueron=0,hasta=0;
+function ciclo(t){const ms=Math.min(200,t-ant);ant=t;const vive=avanza(Math.min(.05,ms/1000));if(vive||t<hasta){resolucion(false);R.render(S,C);if(fueron++>4){mal=mal*.9+ms*.1;if(mal>24&&nivel<3&&fueron>18){nivel++;fueron=0;mal=16}}requestAnimationFrame(ciclo)}else{resolucion(true);R.render(S,C);corre=false}}
+mover=()=>{hasta=performance.now()+250;if(corre||window.SINCICLO||document.hidden)return;corre=true;fueron=0;mal=16;requestAnimationFrame(t=>{ant=t-16;ciclo(t)})};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){corre=false;mover()}});
+let dedo=null;const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+cv.addEventListener('pointerdown',e=>{dedo={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,m:0,t:e.timeStamp};vel=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!dedo)return;const dx=e.clientX-dedo.x,dy=e.clientY-dedo.y,dt=Math.max(4,e.timeStamp-dedo.t)/1000;dedo.t=e.timeStamp;dedo.x=e.clientX;dedo.y=e.clientY;dedo.m=Math.max(dedo.m,Math.hypot(e.clientX-dedo.x0,e.clientY-dedo.y0));if(dedo.m<=7)return;
+if(modo==='clase')paseo=Math.max(-1,Math.min(1,paseo-dx*.004));else{const g=dx*Math.PI*1.15/Math.min(W,420);giro+=g;meta=giro;vel=vel*.55+Math.max(-9,Math.min(9,g/dt))*.45;inclina=Math.max(-.3,Math.min(.3,inclina+dy*.0035));hamaca=Math.min(1,hamaca+Math.abs(dx)*.006)}mover()});
+const soltar=e=>{if(!dedo)return;const d=dedo;dedo=null;if(d.m>7){if(e.timeStamp-d.t>90)vel=0}else if(e.type==='pointerup'){if(modo!=='prenda'){modo='prenda';despues=null}else{const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(v2,C);const t=B.tocar(ray);if(t){pintar([t.zona],E.color,t.punto);if(t.zona==='franja')tiza();hamaca=Math.min(1,hamaca+.35)}}}mover()};
+cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',soltar);cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>mover());
+$('#foto').onclick=()=>{if(!E.lista.length){$('#ver').onclick();return}modo='clase';despues=null;nace=nace.map(()=>-9);while(nace.length<Math.min(MAX,E.lista.length))nace.push(-9);sentar();P.pizarron(E.curso,E.num,E.lista.map(a=>a.n),E.z.franja);const a=C.aspect,p=paseo;paseo=0;C.aspect=1.25;destino();K.p.copy(O.p);K.m.copy(O.m);K.f=O.f;avanza(.001);R.setPixelRatio(1);R.setSize(1350,1080,false);R.render(S,C);const c=document.createElement('canvas');c.width=1350;c.height=1080;const x=c.getContext('2d');x.drawImage(cv,0,0);x.fillStyle='rgba(20,40,35,.8)';x.fillRect(0,1032,1350,48);x.fillStyle='#fff';x.font='24px sans-serif';x.fillText('Quinto B, concepto de Abrimos. Empresa inventada',24,1064);C.aspect=a;paseo=p;fino=null;mover();
+c.toBlob(b=>{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='foto-del-curso.jpg';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),4000)},'image/jpeg',.9)};
+medir();if(window.ResizeObserver)new ResizeObserver(medir).observe(cv.parentNode);tiza();
+window.MUESTRA={E,B,P,C,R,S,K,ir,girar,avanza,cose,foto(si=true){resolucion(si);R.render(S,C)},corre(s,n=20){let v=false;for(let i=0;i<s*n;i++)v=avanza(1/n);return v},fijar(g){giro=meta=g;vel=0;inclina=0;hamaca=0},get modo(){return modo},set modo(m){modo=m},dato:()=>({giro,vel,mancha,nivel,modo,paso})};
+B.listo.then(()=>{espalda(false);mover()});
+})();
+</script></body></html>
