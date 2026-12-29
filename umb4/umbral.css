@@ -113,6 +113,6 @@ footer p+p{margin-top:8px}
   .col:first-child{position:sticky;top:104px}
   h2{max-width:20ch}
   .ventana{aspect-ratio:1/.92}
-  .cabanas{margin-top:0}.cabana{aspect-ratio:16/9}
+  .cabanas{margin-top:0}.cabana{aspect-ratio:16/9}.cabana img{object-position:50% 92%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition-duration:.01ms!important}.paseo{height:300vh}}
