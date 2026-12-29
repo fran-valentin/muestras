@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b5f58">
+<title>Balneario Popeye, muestra de Abrimos</title>
+<meta name="description" content="Muestra: sentá a tu banda en el patio y pedilo entero.">
+<link rel="preload" href="a/caveatbrush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="a/arena.webp" as="image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Balneario Popeye, Villa Gesell (muestra)">
+<meta property="og:description" content="Sentá a tu banda y pedí el patio entero.">
+<meta property="og:image" content="https://fran-valentin.github.io/muestras/k7r2/a/compartir.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%235cc4b2'/%3E%3Cpath d='M0 0l64 64M64 0L0 64' stroke='%230b5f58' stroke-width='4'/%3E%3Crect x='27' y='27' width='10' height='10' fill='%23fffaf0'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Balneario Popeye","address":{"@type":"PostalAddress","streetAddress":"Paseo 121 y playa","addressLocality":"Villa Gesell","addressCountry":"AR"},"telephone":"+5491159369136","sameAs":["https://www.instagram.com/balneariopopeye/"]}</script>
+<style>@font-face{font-family:"Caveat Brush";src:url(a/caveatbrush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(a/hankengrotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--verde:#0b5f58;--agua:#5cc4b2;--sol:#f6bb35;--arena:#dcc298;--tinta:#33200c;--cal:#fffaf0;--dedo:"Caveat Brush",cursive}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--arena);color:var(--tinta);font:500 18px/1.5 Hanken,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
+.cinta{margin:0;height:33px;background:var(--tinta);color:var(--cal);text-align:center;font-size:16px;line-height:33px;white-space:nowrap;overflow:hidden}
+#patio{--techo:132px;--lona:132px;--a62:0;--a85:0;--hoy:1;position:relative;height:calc(100svh - 33px);min-height:560px;max-height:1240px;overflow:hidden;background:var(--arena) url(a/arena.webp) 0 0/900px auto;isolation:isolate}
+.techos{position:absolute;inset:0 0 auto;height:var(--techo);z-index:3;box-shadow:0 14px 26px rgba(66,38,14,.42),0 3px 5px rgba(66,38,14,.4)}
+.techos i{position:absolute;inset:0;background:url(a/t-hoy.webp) 50% 100%/calc(var(--techo)*1.32) auto repeat-x}
+.techos .a85{background-image:url(a/t-1985.webp);opacity:var(--a85)}.techos .a62{background-image:url(a/t-1962.webp);opacity:var(--a62)}
+.techos::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,48,44,.72),rgba(5,48,44,.38) 62%,transparent)}
+.barra{position:absolute;inset:0 0 auto;z-index:6;display:flex;align-items:center;gap:28px;height:78px;padding:0 max(28px,3vw);color:#fff;font-weight:700}
+.barra a{text-decoration:none;padding:10px 0;text-shadow:0 1px 6px rgba(0,40,36,.7)}.barra a:not(.marca):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.marca{font:400 32px/1 var(--dedo);margin-right:auto}
+#sonido{width:46px;height:46px;border:0;border-radius:50%;background:var(--cal);color:var(--verde);display:grid;place-items:center;cursor:pointer}#sonido .ondas,#sonido[aria-pressed=true] .tacha{display:none}#sonido[aria-pressed=true] .ondas{display:block}
+.cabeza{position:absolute;z-index:3;left:max(22px,2.6vw);top:var(--techo);pointer-events:none}
+#titulo{margin:0;font:400 clamp(68px,7.4vw,106px)/1 var(--dedo);white-space:nowrap}
+#que{display:grid;grid-template-areas:"donde" "baja" "ir";justify-items:start;gap:4px;padding-left:12px}#que p{margin:0;line-height:1.3}
+.donde{grid-area:donde;font-weight:800;font-size:20px;color:#063f3a}.baja{grid-area:baja;font-weight:600;font-size:19px}
+.ir{grid-area:ir;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;margin-top:8px;border-radius:8px;background:var(--verde);color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}.ir:hover{background:#0e7269}.ir:active{transform:scale(.97)}
+#titulo span{position:absolute;opacity:0}#titulo canvas{display:block;clip-path:inset(0 100% 0 0)}#titulo.va canvas{animation:escribe 1.1s cubic-bezier(.5,.1,.3,1) forwards}
+@keyframes escribe{to{clip-path:inset(0 0 0 0)}}
+#zona{position:absolute;inset:0;z-index:2;touch-action:pan-y;cursor:default}#zona.agarra{cursor:grabbing}
+#mundo{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;visibility:hidden}.viva #mundo{visibility:visible}
+#mundo>div,#mundo>div>*{position:absolute;left:0;top:0;width:0;height:0}
+#claro{position:absolute;left:24px;right:24px;top:calc(var(--techo) + clamp(74px,8.4vw,120px));bottom:calc(var(--lona) + 4px);pointer-events:none}
+#sillas>.silla{left:-104px;top:-104px;width:208px;height:208px}#cosas>.pasa{left:-58px;top:-58px;width:116px;height:116px}
+.silla{border:0;padding:0;background:none;cursor:grab;-webkit-tap-highlight-color:transparent}.silla:focus-visible{outline:0}
+.silla .sombra,.silla span{position:absolute;left:0;top:0}.silla>.sombra,.silla>.cuerpo{left:104px;top:104px}
+.silla img{position:absolute;left:-90px;top:-105px;width:180px;height:210px;-webkit-user-drag:none}.silla .sombra img{left:-107px;top:-122px;width:214px;height:244px;opacity:.6}
+.silla img:nth-child(1){opacity:var(--hoy)}.silla img:nth-child(2){opacity:var(--a85)}.silla img:nth-child(3){opacity:var(--a62)}
+.silla .sombra img:nth-child(1){opacity:calc(var(--hoy)*.6)}.silla .sombra img:nth-child(2){opacity:calc(var(--a85)*.6)}.silla .sombra img:nth-child(3){opacity:calc(var(--a62)*.6)}
+.silla::after{content:"";position:absolute;inset:0;border-radius:44px}
+.silla.elegida::after,.silla:focus-visible::after{box-shadow:0 0 0 6px var(--sol),0 0 0 9px rgba(51,32,12,.55)}
+.silla.tomada{z-index:5;cursor:grabbing}
+@media(hover:hover){.silla .cuerpo{transition:none}.silla:hover img{filter:brightness(1.05)}}
+.nombre canvas{position:absolute;clip-path:inset(0 100% 0 0)}.nombre.va canvas{animation:escribe .55s .06s cubic-bezier(.5,.1,.3,1) forwards}
+.huella::before{content:"";position:absolute;left:0;top:-66px;width:100px;height:132px;background:linear-gradient(rgba(74,44,16,.5),rgba(255,246,222,.55) 7px,transparent 10px) 0 0/100% 12px no-repeat,linear-gradient(rgba(74,44,16,.5),rgba(255,246,222,.55) 7px,transparent 10px) 0 100%/100% 12px no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}
+.huella.borra::before{opacity:0;transition:opacity 2.4s}
+.mesa::before{content:"";position:absolute;left:-189px;top:-95px;width:378px;height:190px;border-radius:7px;background:url(a/mesa.webp) 0 0/100% 100%;box-shadow:13px 19px 26px rgba(58,34,10,.5),4px 6px 7px rgba(58,34,10,.35)}
+.parado .mesa::before{transform:rotate(90deg);box-shadow:19px -13px 26px rgba(58,34,10,.5),6px -4px 7px rgba(58,34,10,.35)}
+.larga.parado #zona{-webkit-mask:linear-gradient(transparent var(--tapa),#000 calc(var(--tapa) + 20px));mask:linear-gradient(transparent var(--tapa),#000 calc(var(--tapa) + 20px))}
+.cosa{border:0;padding:0;background:none}.cosa img{position:absolute;transform:translate(-50%,-50%) rotate(var(--g,0deg)) scale(1.9);opacity:0;-webkit-user-drag:none}
+.cosa.va img{opacity:1;transform:translate(-50%,-50%) rotate(var(--g,0deg));filter:drop-shadow(4px 6px 4px rgba(40,22,6,.45));transition:transform .34s cubic-bezier(.5,0,.75,.4) ,opacity .12s}
+.cosa.pasa{cursor:pointer;z-index:2}.cosa.pasa img{left:58px;top:58px}.cosa.pasa::after{content:"";position:absolute;inset:0;border-radius:50%}.cosa.pasa:focus-visible{outline:0}.cosa.pasa:focus-visible::after{box-shadow:0 0 0 6px var(--sol)}
+.capa{display:none;position:absolute;inset:0;z-index:4;pointer-events:none}.viejo .capa{display:block}
+.c62{background:#6d4c26;mix-blend-mode:color;opacity:var(--a62)}
+.c85{background:linear-gradient(115deg,#ff9a3c,#f0c46a 55%,#b8703a);mix-blend-mode:soft-light;opacity:calc(var(--a85)*.85)}
+.viejo::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 160px rgba(60,30,6,.55);opacity:calc(var(--a62) + var(--a85)*.6)}
+.lona{position:absolute;inset:auto 0 0;z-index:5;height:var(--lona);background:linear-gradient(rgba(255,255,255,.07),transparent 30%),var(--verde);color:var(--cal);display:grid;grid-template:"dicho dicho dicho dicho" auto "alta vaciar anios boton" auto/minmax(320px,440px) auto minmax(200px,1fr) auto;align-content:center;align-items:end;gap:6px 26px;padding:14px max(28px,3vw) max(12px,env(safe-area-inset-bottom));box-shadow:0 -10px 24px rgba(66,38,14,.35)}
+.lona::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:2px dashed rgba(255,250,240,.42)}
+#dicho{grid-area:dicho;margin:0;font:400 26px/1.1 var(--dedo);color:var(--sol);min-height:29px}#dicho.nuevo{animation:dice .3s cubic-bezier(.2,.8,.3,1)}@keyframes dice{from{opacity:0;transform:translateY(7px)}}
+#alta{grid-area:alta;display:grid;grid-template-columns:minmax(0,1fr) auto;min-width:0;gap:0 8px}#alta label{grid-column:1/-1;font-size:16px;font-weight:600;position:absolute;opacity:0;pointer-events:none}
+#quien{width:100%;height:50px;border:0;border-radius:8px;background:var(--cal);color:var(--tinta);padding:0 16px;font-size:18px;font-weight:600}#quien::placeholder{color:#7a6247;opacity:1}
+#sumar,.boton{height:50px;border:0;border-radius:8px;padding:0 20px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+#sumar{background:var(--agua);color:#06302c}.boton{grid-area:boton;background:var(--sol);color:var(--tinta);padding:0 26px;font-size:19px}#sumar:hover{background:#7ad6c5}.boton:hover{background:#ffcd58}#sumar:active,.boton:active{transform:scale(.97)}
+#vaciar{grid-area:vaciar;height:50px;background:none;border:0;padding:0 4px;text-decoration:underline;text-underline-offset:5px;cursor:pointer;font-weight:600;white-space:nowrap}#vaciar[hidden]{display:block;visibility:hidden}
+.anios{grid-area:anios;display:flex;align-items:center;gap:16px;height:50px;max-width:460px;justify-self:end;width:100%}.anios label{font-weight:600;white-space:nowrap}.anios output{font:400 34px/1 var(--dedo);display:inline-block;min-width:68px;margin-left:4px;vertical-align:-3px}
+#anio{--p:1;-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:none;margin:0;cursor:pointer;touch-action:none}
+#anio::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#c9a26a,#f0c46a 40%,var(--agua))}#anio::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#c9a26a,#f0c46a 40%,var(--agua))}
+#anio::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--cal);border:7px solid var(--sol);box-shadow:0 2px 6px rgba(0,0,0,.4)}#anio::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--cal);border:7px solid var(--sol)}
+@media(max-width:1120px){.lona{grid-template-columns:minmax(260px,1fr) auto minmax(170px,.8fr) auto;gap:6px 16px}.anios label{font-size:0}}
+@media(max-width:860px),(orientation:portrait){
+#patio{--techo:92px;--lona:236px;min-height:600px}
+.barra{height:70px;padding:0 16px}.barra a:not(.marca){display:none}.marca{font-size:29px}
+.cabeza{left:8px;right:8px;top:calc(var(--techo) - 4px)}
+#titulo{font-size:clamp(58px,17.6vw,104px)}
+#que{grid-template:"donde donde" "baja ir"/minmax(0,1fr) auto;align-items:center;gap:2px 10px;margin-top:-6px;padding:0 6px}.donde{font-size:18px}.baja{font-size:17px}.ir{margin:0;min-height:46px;padding:0 14px;font-size:17px}
+#claro{left:6px;right:6px;top:var(--techo);bottom:calc(var(--lona) + 4px)}
+.lona{grid-template:"dicho vaciar" auto "alta alta" auto "anios anios" auto "boton boton" auto/minmax(0,1fr) auto;gap:8px 14px;padding:16px 16px max(12px,env(safe-area-inset-bottom))}
+.anios{max-width:none;height:44px}.anios label{font-size:18px}#dicho{font-size:25px;align-self:center}#vaciar{height:44px;margin:-8px 0 -6px}
+}
+@media(orientation:portrait) and (max-height:740px){#patio{--techo:66px;--lona:180px;min-height:640px}.barra{height:58px}#sonido{width:44px;height:44px}.lona{grid-template:"dicho dicho vaciar" auto "alta alta alta" auto "anios boton boton" auto/minmax(0,1fr) auto auto;padding-top:12px}.anios label{font-size:0}.anios{gap:10px}.boton{padding:0 14px;font-size:18px}#dicho{font-size:22px}
+.cabeza{top:calc(var(--techo) - 10px)}#titulo{font-size:clamp(46px,13vw,52px)}#que{grid-template:"donde ir" "baja ir"/minmax(0,1fr) auto;margin-top:-10px;gap:0 8px}#que p{line-height:1.2}.donde,.baja{font-size:16px}.ir{padding:0 10px;font-size:16px}}
+@media(orientation:landscape) and (min-width:861px) and (min-height:521px){
+#patio{--techo:92px;--lona:118px;--col:clamp(360px,36vw,620px)}.barra{height:70px}
+.cabeza{left:22px;top:var(--techo);bottom:var(--lona);width:calc(var(--col) - 22px);display:flex;flex-direction:column;justify-content:center}
+#titulo{font-size:clamp(60px,calc((var(--col) - 40px) / 5.5),112px)}#que{padding-left:14px;gap:8px}.donde{font-size:clamp(20px,1.8vw,28px)}.baja{font-size:clamp(19px,1.5vw,24px)}
+#claro{left:var(--col);right:12px;top:var(--techo);bottom:calc(var(--lona) + 4px)}
+.larga #zona{-webkit-mask:linear-gradient(90deg,transparent calc(var(--col) - 4px),#000 calc(var(--col) + 16px));mask:linear-gradient(90deg,transparent calc(var(--col) - 4px),#000 calc(var(--col) + 16px))}}
+@media(orientation:portrait) and (min-width:700px){.lona{padding-left:12vw;padding-right:12vw}#patio{--lona:262px}}
+@media(max-height:520px) and (orientation:landscape){#patio{--techo:62px;--lona:70px;min-height:350px}.barra{height:56px}.marca{font-size:26px}.barra a:not(.marca){display:none}.lona{grid-template:"alta dicho boton"/minmax(250px,1fr) 1fr auto;padding-top:10px;padding-bottom:8px;align-items:center}.anios,#vaciar,#vaciar[hidden]{display:none}#claro{left:326px;top:var(--techo);bottom:var(--lona)}.cabeza{left:8px;width:310px;top:var(--techo);bottom:var(--lona);display:flex;flex-direction:column;justify-content:center}#titulo{font-size:56px}#que{gap:2px;padding-left:14px}.donde{font-size:18px}.baja{font-size:16px}.ir{margin-top:6px;min-height:44px}.larga #zona{-webkit-mask:linear-gradient(90deg,transparent 322px,#000 342px);mask:linear-gradient(90deg,transparent 322px,#000 342px)}#dicho{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+@media(max-width:350px) and (orientation:portrait){#que{grid-template:"donde donde" "baja ir"/minmax(0,1fr) auto}}
+@media(max-width:350px){#dicho{font-size:19px}.barra{padding:0 12px}.marca{font-size:26px}}
+@media(max-width:350px) and (orientation:portrait){.lona{column-gap:8px;padding-left:12px;padding-right:12px}.boton{padding:0 10px;font-size:16px}.anios{gap:6px}.anios output{font-size:28px;min-width:46px;margin-left:0}}
+</style>
+<style>/* lo de abajo de la primera pantalla y el menú */
+:root{--borde:clamp(18px,5vw,88px);--tira:62px}
+.abre{display:none;height:44px;min-width:64px;border:2px solid var(--cal);border-radius:8px;background:rgba(5,48,44,.55);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+@media(max-width:860px),(orientation:portrait),(max-height:520px){.barra .abre{display:block}.barra{gap:10px}}
+@media(max-width:350px){.barra .marca{font-size:23px}.abre{min-width:56px}}
+main{display:block;background:var(--arena) url(a/arena.webp) 0 0/900px auto}
+main section{position:relative;scroll-margin-top:var(--tira)}main section:focus{outline:0}
+h2{margin:0;font:400 clamp(52px,8vw,120px)/1 var(--dedo)}h3{margin:0 0 10px;font:400 36px/1.1 var(--dedo)}
+.surco{padding:0 var(--borde)}.surco>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.surco{min-height:1.2em}.surco canvas{display:block;margin:0 0 -.14em -12px;clip-path:inset(0 100% 0 0)}.surco.va canvas{animation:escribe 1s cubic-bezier(.5,.1,.3,1) forwards}.surco.va canvas+canvas{animation-delay:.55s}.surco canvas+canvas{margin-top:-.3em}
+.bajada{margin:12px 0 0;padding:0 var(--borde);max-width:42em}
+.nota{font-size:16px;line-height:1.4}
+.aviso{margin:6px 0 0;font-weight:700;font-size:16px}.aviso:empty{margin:0}
+.campo{display:block;width:100%;min-height:48px;margin-top:4px;padding:10px 12px;border:2px solid #7a5a36;border-radius:8px;background:var(--cal);color:var(--tinta);font:500 18px/1.4 Hanken,system-ui,sans-serif}textarea.campo{resize:vertical}
+
+/* pedido */
+#pedido{padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(56px,8vw,110px)}
+.arma{display:grid;gap:40px;padding:34px var(--borde) 0;grid-template-columns:minmax(0,1fr)}
+.banda,#datos,.llega{min-width:0}
+#lista{list-style:none;margin:0;padding:0;counter-reset:none}
+#lista li{display:flex;align-items:center;gap:6px;border-bottom:2px solid rgba(74,44,16,.35);box-shadow:0 2px 0 rgba(255,246,222,.6)}
+#lista input{flex:1;min-width:0;height:50px;border:0;background:transparent;font:400 31px/1 var(--dedo);color:var(--tinta);padding:0 6px}
+#lista input:focus{background:var(--cal)}
+#lista button{flex:none;min-width:56px;height:46px;border:0;background:none;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#lista li.sola{border:0;box-shadow:none;font-weight:600;padding:8px 0}
+#otro-mas{display:flex;gap:8px;margin-top:14px}#otro-mas input{flex:1;min-width:0;height:48px;padding:0 12px;border:2px solid #7a5a36;border-radius:8px;background:var(--cal);color:var(--tinta);font-size:18px}
+#otro-mas button,#copiar,#si,#no{min-height:48px;padding:0 16px;border:2px solid var(--verde);border-radius:8px;background:var(--cal);color:var(--verde);font-weight:800;cursor:pointer}
+#datos fieldset{border:0;margin:0 0 22px;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:4px 8px}
+#datos legend{float:left;width:100%;padding:0;font:400 32px/1.1 var(--dedo);margin-bottom:6px}
+#datos fieldset>label{position:relative;display:flex}
+#datos [type=radio]{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#datos label span{position:relative;display:flex;align-items:center;min-height:48px;padding:4px 16px;font-weight:700}
+#datos label span::after{content:"";position:absolute;inset:3px 1px;border:3px solid var(--verde);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;opacity:0;transform:scale(1.14) rotate(-2deg);transition:opacity .16s,transform .25s}
+#datos input:checked+span{color:#063f3a}#datos input:checked+span::after{opacity:1;transform:rotate(-.8deg)}
+#datos input:not(:checked)+span{text-decoration:underline;text-decoration-color:rgba(74,44,16,.35);text-underline-offset:5px}
+#datos input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:1px;border-radius:8px}
+#datos [hidden]{display:none}#otro{flex:1 1 100%}
+#fechas{display:flex;flex-wrap:wrap;gap:10px;width:100%}#fechas label{flex:1 1 140px;font-weight:700;font-size:16px}
+#datos fieldset .aviso{width:100%}
+.renglon{display:block;font-weight:700;margin-bottom:14px}
+.hoja{position:relative;background:var(--cal);padding:30px 26px 26px;border-radius:3px;rotate:.8deg;box-shadow:0 2px 3px rgba(66,38,14,.35),10px 18px 30px rgba(66,38,14,.32)}
+.hoja h3{color:var(--verde)}
+.hoja .peso{position:absolute;right:-8px;top:-34px;width:84px;height:auto;filter:drop-shadow(5px 8px 5px rgba(40,22,6,.4))}
+#mensaje{margin:0;white-space:pre-line;overflow-wrap:anywhere;font-size:19px;line-height:1.6}
+#arriba{display:inline-flex;align-items:center;min-height:48px;font-weight:800;color:var(--verde);text-underline-offset:5px}#arriba[hidden]{display:none}
+.hoja.cae{animation:cae .7s cubic-bezier(.2,.9,.25,1.1) both}@keyframes cae{from{opacity:0;transform:translateY(-44px) rotate(4deg)}}
+.mandar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}.mandar .boton{flex:1 1 100%;height:56px;background:var(--verde);color:#fff}.mandar .boton:hover{background:#0e7269}
+.mandar [aria-disabled=true]{opacity:.55;cursor:not-allowed}
+#denuevo{min-height:48px;margin-left:auto;border:0;background:none;text-decoration:underline;text-underline-offset:5px;font-weight:700;cursor:pointer}
+#seguro{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:14px;border-radius:8px;background:var(--cal)}#seguro[hidden]{display:none}#seguro p{margin:0;width:100%;font-weight:800}
+.llega>.nota{margin:14px 0 0}
+@media(min-width:760px){.arma{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px 46px}.llega{grid-column:1/-1;max-width:640px}}
+@media(min-width:1000px){.arma{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr);gap:40px}.llega{grid-column:auto;position:sticky;top:calc(var(--tira) + 46px);align-self:start}}
+@media(min-width:1500px){.arma{grid-template-columns:minmax(0,420px) minmax(0,480px) minmax(0,560px);gap:80px}}
+
+/* desde 1962: la misma foto, tres épocas */
+#historia{padding-top:clamp(20px,4vw,48px)}
+.recorrido{height:360vh;height:360svh;margin-top:28px}
+.escena{position:sticky;top:var(--tira);height:calc(100vh - var(--tira));height:calc(100svh - var(--tira));min-height:300px;display:flex;flex-direction:column;background:var(--verde);color:var(--cal);overflow:hidden}
+.marco{position:relative;flex:1;min-height:0;overflow:hidden;background:#8d744f}
+.foto{position:absolute;inset:0;overflow:hidden}
+.foto img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.foto.barre{right:auto;width:calc(100% + var(--blando,120px));-webkit-mask:linear-gradient(90deg,#000 calc(100% - var(--blando,120px)),transparent);mask:linear-gradient(90deg,#000 calc(100% - var(--blando,120px)),transparent);transform:translateX(-100%)}
+.barre>div{position:absolute;left:0;top:0;bottom:0;width:calc(100% - var(--blando,120px));transform:translateX(100%)}
+.marco::after{content:"";position:absolute;inset:0 0 auto;height:44%;background:linear-gradient(rgba(30,16,4,.62),transparent);pointer-events:none}
+.gran{position:absolute;z-index:1;left:var(--borde);top:0;margin:0;font:400 clamp(84px,17vw,240px)/1.1 var(--dedo);color:var(--cal);text-shadow:0 3px 18px rgba(30,16,4,.75);font-variant-numeric:tabular-nums;pointer-events:none}
+.pie-foto{display:grid;gap:2px 32px;padding:12px var(--borde) max(10px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr)}
+.relatos{display:grid;text-wrap:balance}.relatos p{grid-area:1/1;margin:0;font:400 clamp(27px,3.2vw,46px)/1.1 var(--dedo);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}.relatos p.va{opacity:1;transform:none}
+.pie-foto .nota{margin:0}
+#epoca{-webkit-appearance:none;appearance:none;width:100%;height:46px;margin:0;background:none;cursor:pointer;touch-action:none}
+#epoca::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#c9a26a,#f0c46a 40%,var(--agua))}#epoca::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#c9a26a,#f0c46a 40%,var(--agua))}
+#epoca::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--cal);border:7px solid var(--sol)}#epoca::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--cal);border:7px solid var(--sol)}
+@media(min-width:861px){.pie-foto{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}.pie-foto .nota{grid-column:1/-1}}
+@media(max-height:520px) and (orientation:landscape){.pie-foto{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 20px;padding-top:6px;padding-bottom:4px;align-items:center}.pie-foto .nota{grid-column:1/-1}.relatos p{font-size:23px}#epoca{height:44px}.gran{font-size:72px}}
+.quieta .recorrido{height:auto}.quieta .escena{position:relative;top:0;height:min(720px,calc(100svh - var(--tira)));min-height:340px}
+
+/* un lugar de amigos: el techo de las carpas */
+#bandas{padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(56px,8vw,110px)}
+blockquote{margin:24px 0 0;padding:0 var(--borde)}blockquote p{margin:0;max-width:20em;font:400 clamp(30px,4vw,54px)/1.15 var(--dedo);color:#063f3a}
+.toldos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:26px var(--borde) 0;box-shadow:0 18px 34px rgba(66,38,14,.4)}
+.puesto{position:relative;aspect-ratio:1;overflow:hidden;background:#d9bd8d url(a/arena.webp) 50% 50%/700px auto;box-shadow:inset 0 8px 18px rgba(66,38,14,.35)}
+.puesto p{position:absolute;inset:14% 0 0;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;visibility:hidden;transition:visibility 0s .5s;font:400 28px/1.1 var(--dedo);text-align:center}
+.puesto p canvas{display:block;margin-block:-8px;max-width:100%}.puesto p.hecho{font-size:0}
+.puesto.abierta p{visibility:visible;transition:none}
+.puesto button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.puesto button img{display:block;width:100%;height:100%;object-fit:fill;box-shadow:0 8px 16px rgba(40,22,6,.5);transition:transform .55s cubic-bezier(.6,0,.2,1)}
+.puesto.abierta button img{transform:translateY(-86%)}
+@media(hover:hover){.puesto:not(.abierta) button:hover img{transform:translateY(-7%)}}
+.puesto button:focus-visible{outline:4px solid var(--tinta);outline-offset:-6px}
+@media(min-width:700px){.toldos{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1140px}.puesto{aspect-ratio:4/3}.puesto p{font-size:40px}}
+
+/* desde la carpa: la foto de fondo y el cartel del QR */
+#carpa{isolation:isolate;overflow:hidden;color:var(--cal);padding:clamp(48px,7vw,100px) var(--borde);display:grid;gap:28px;justify-items:center}
+#carpa .fondo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+#carpa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(3,35,31,.86),rgba(3,35,31,.62))}
+#carpa .texto{justify-self:start;max-width:34em}#carpa h2{font-size:clamp(50px,7vw,104px);text-wrap:balance}#carpa .texto p{margin:14px 0 0;font-weight:600}
+.chapa{display:grid;justify-items:center;gap:6px;width:min(250px,100%);padding:16px 18px 14px;background:var(--cal);color:var(--tinta);border-radius:14px;text-decoration:none;rotate:-2.5deg;box-shadow:0 20px 36px rgba(3,22,20,.6);transition:transform .25s}
+.chapa b{font:400 40px/1 var(--dedo)}.chapa .qr{display:block;width:100%;height:auto}.chapa span{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border-radius:8px;background:var(--verde);color:#fff;font-weight:800}
+@media(hover:hover){.chapa:hover{transform:translateY(-6px)}}.chapa:active{transform:scale(.97)}
+@media(min-width:800px){#carpa{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:60px}}
+
+/* la carta: la mesa de madera, lo que cae y la comanda */
+#carta{width:min(980px,100%);max-width:100%;height:100%;max-height:100%;margin:auto;padding:0;border:0;background:var(--arena) url(a/arena.webp) 0 0/900px auto;color:var(--tinta)}
+#carta[open]{display:flex;flex-direction:column;animation:dice .25s}#carta::backdrop{background:rgba(30,16,4,.7)}
+.c-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:var(--verde);color:var(--cal)}.c-cab h2{font-size:36px}.c-cab p{margin:0;font-weight:700;font-size:16px;color:var(--sol)}
+.c-cerrar{min-height:44px;padding:0 14px;border:2px solid var(--cal);border-radius:8px;background:none;color:var(--cal);font-weight:800;font-size:16px;cursor:pointer}
+.c-cuerpo{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px;display:grid;gap:14px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.c-mesa{position:relative;height:128px;overflow:hidden;border-radius:8px;background:url(a/mesa.webp) 50% 50%/cover;box-shadow:0 10px 18px rgba(58,34,10,.4)}
+.c-mesa p{position:absolute;inset:0;margin:0;display:grid;place-items:center;font:400 28px/1.1 var(--dedo);color:var(--cal);text-shadow:0 2px 8px #2a1704;text-align:center}.c-mesa.hay p{display:none}
+.c-mesa img{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;object-fit:contain;filter:drop-shadow(4px 7px 5px rgba(40,22,6,.5));animation:caida .42s cubic-bezier(.4,.1,.3,1.3) both}
+@keyframes caida{from{opacity:0;transform:translateY(-90px) rotate(-40deg) scale(1.6)}}
+.c-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.c-lista li{position:relative;display:flex;flex-direction:column;background:var(--cal);border-radius:10px;box-shadow:0 4px 8px rgba(66,38,14,.3)}
+.c-mas{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-height:116px;padding:8px 4px;border:0;background:none;font-weight:800;font-size:17px;cursor:pointer;flex:1}
+.c-mas img{width:74px;height:74px;object-fit:contain}.c-mas:active img{transform:scale(.88)}
+.c-menos{min-height:44px;border:0;border-top:2px dashed rgba(74,44,16,.4);background:none;font-weight:700;font-size:16px;cursor:pointer}.c-menos[aria-disabled=true]{opacity:.62;cursor:default}
+.c-lista output{position:absolute;right:6px;top:6px;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sol);font:400 24px/1 var(--dedo)}.c-lista output[data-n="0"]{display:none}
+.comanda{position:relative;background:var(--cal);padding:16px 18px 24px;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,radial-gradient(circle at 50% 0,#000 8px,transparent 9px) bottom/18px 9px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,radial-gradient(circle at 50% 0,#000 8px,transparent 9px) bottom/18px 9px repeat-x}
+.comanda h3{border-bottom:2px dashed rgba(74,44,16,.5)}.c-texto{margin:0 0 12px;white-space:pre-line;overflow-wrap:anywhere;font:400 27px/1.25 var(--dedo)}.comanda label{font-weight:700;font-size:16px}.comanda .nota{margin:10px 0 0}
+.c-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:var(--verde);color:var(--cal)}
+.c-total{margin:0;font-weight:700;font-size:16px}.c-total b{font:400 36px/1 var(--dedo);color:var(--sol)}.c-mandar{flex:1}.c-estado{width:100%;margin:0;font-weight:700;font-size:16px;text-align:center}.c-estado:empty{display:none}
+#carta :focus-visible{outline-color:var(--tinta)}.c-cab :focus-visible,.c-pie :focus-visible{outline-color:var(--cal)!important}
+@media(min-width:760px){#carta{height:min(720px,94%);border-radius:14px}.c-cuerpo{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto 1fr}.c-mesa{grid-column:1}.c-lista{grid-column:1;grid-template-columns:repeat(3,minmax(0,1fr))}.comanda{grid-column:2;grid-row:1/span 2;align-self:start}}
+@media(max-height:520px){.c-cab{padding:4px 12px}.c-cab h2{font-size:28px}.c-cab p{display:inline}.c-mesa{height:80px}.c-pie{padding-top:4px;padding-bottom:4px}}
+
+/* llegar: la lona con su volado */
+#llegar{background:var(--verde);color:var(--cal);padding:clamp(56px,7vw,100px) var(--borde) clamp(48px,6vw,88px);display:grid;gap:22px 60px;justify-items:start}
+#llegar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;background:radial-gradient(circle at 50% 100%,var(--verde) 21px,transparent 22px) 50% 0/44px 22px repeat-x}
+#llegar h2{font-size:clamp(50px,7.6vw,116px);max-width:11em;text-wrap:balance}
+.abierto{margin:0;font-weight:700;font-size:21px;color:var(--sol)}
+#llegar dl{margin:0;display:flex;flex-wrap:wrap;gap:12px 56px}#llegar dt{font-size:16px}#llegar dd{margin:0;font:400 34px/1.3 var(--dedo)}#llegar dd a{display:inline-block;min-height:44px}
+#llegar .boton{grid-area:auto;min-height:56px;height:auto;min-width:240px}
+#llegar :focus-visible{outline-color:var(--cal)}
+#llegar .hoy{display:none}
+@media(min-width:900px){#llegar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center}#llegar>*{grid-column:1}#llegar .hoy{display:block;grid-column:2;grid-row:1/span 4;width:100%;height:0;min-height:100%;object-fit:cover;object-position:56% 62%;border-radius:4px;box-shadow:0 18px 30px rgba(3,30,27,.5)}}
+
+#preguntas{padding:clamp(56px,7vw,100px) var(--borde) clamp(64px,8vw,110px);display:grid;gap:24px 60px}
+#preguntas h2{font-size:clamp(52px,6vw,92px)}
+details{border-bottom:2px dashed rgba(74,44,16,.5)}
+summary{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;padding:8px 0;list-style:none;cursor:pointer;font-weight:800;font-size:20px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;font:400 40px/1 var(--dedo);color:var(--verde);transition:transform .25s}details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;max-width:34em}details[open] p{animation:dice .3s}
+@media(min-width:900px){#preguntas{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+footer{background:var(--tinta);color:var(--cal);padding:30px var(--borde) max(30px,env(safe-area-inset-bottom));font-size:16px}footer p{margin:0;max-width:46em}
+
+/* barra al bajar y menú */
+#tira{position:fixed;z-index:20;inset:0 0 auto;height:var(--tira);display:flex;align-items:center;gap:22px;padding:0 var(--borde);background:var(--verde);color:var(--cal);box-shadow:0 6px 14px rgba(66,38,14,.35);transition:transform .25s,visibility 0s}
+#tira[hidden]{display:flex;visibility:hidden;transform:translateY(-110%);transition:transform .25s,visibility 0s .25s}
+#tira .marca{display:flex;align-items:center;min-height:44px;margin-right:auto;white-space:nowrap;text-decoration:none;font-size:28px}
+#tira nav{display:flex;gap:26px}#tira nav a{display:flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}#tira nav a:hover{text-decoration:underline;text-underline-offset:6px}
+#tira .boton{height:44px;padding:0 16px;font-size:17px}
+@media(max-width:940px){#tira{gap:8px;padding:0 12px}#tira nav{display:none}#tira .abre{display:block}}
+@media(max-width:400px){#tira .marca{font-size:22px}}
+#menu{width:min(360px,calc(100% - 32px));max-height:calc(100% - 24px);border:0;border-radius:14px;padding:14px;background:var(--verde);color:var(--cal)}
+#menu[open]{display:flex;flex-direction:column;animation:dice .25s}#menu::backdrop{background:rgba(30,16,4,.6)}
+#menu a{display:flex;align-items:center;min-height:52px;flex:none;padding:0 10px;font:400 31px/1 var(--dedo);text-decoration:none;border-bottom:2px dashed rgba(255,250,240,.35)}
+#menu button{flex:none;min-height:48px;margin-top:12px;border:2px solid var(--cal);border-radius:8px;background:none;color:var(--cal);font-weight:800;cursor:pointer}
+@media(max-height:520px){#menu[open]{display:grid;grid-template-columns:1fr 1fr;width:min(560px,calc(100% - 32px));column-gap:12px}#menu button{grid-column:1/-1}}
+.oculta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:16px}
+
+/* en el celu la mesa queda pegada arriba, para ver caer lo que se suma */
+@media(max-width:759px){.c-cuerpo{display:flex;flex-direction:column;scroll-padding-top:140px}.c-cuerpo>*{flex:none}.c-mesa{position:sticky;top:0;z-index:2}}
+@media(max-width:759px) and (max-height:520px){.c-cuerpo{scroll-padding-top:92px}}
+</style>
+</head>
+<body>
+<p class="cinta">Muestra de Abrimos. No es la página oficial.</p>
+<header id="patio">
+  <div class="techos" aria-hidden="true"><i class="hoy"></i><i class="a85"></i><i class="a62"></i></div>
+  <nav class="barra" aria-label="Secciones"><a class="marca" href="#patio">Balneario Popeye</a><a href="#pedido">Tu patio</a><a href="#carpa">Desde la carpa</a><a href="#historia">Más de 60 años</a><a href="#llegar">Dónde queda</a><button id="sonido" type="button" aria-pressed="false" aria-label="Prender el sonido"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor"/><path class="ondas" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.7 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="tacha" d="M15.4 9.4l5 5.2m0-5.2l-5 5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><button class="abre" type="button" aria-haspopup="dialog">Menú</button></nav>
+  <div class="cabeza">
+    <h1 id="titulo" data-t="Los de siempre"><span>Los de siempre</span></h1>
+    <div id="que"><p class="donde">Balneario en Villa Gesell</p><p class="baja">Sentá a tu banda y pedí tu patio.</p><a class="ir" href="https://www.google.com/maps/search/?api=1&amp;query=Balneario+Popeye+Paseo+121+y+playa+Villa+Gesell" target="_blank" rel="noopener">Cómo llegar</a></div>
+  </div>
+  <div id="zona"><div id="mundo"><div id="nombres" aria-hidden="true"></div><div id="huellas" aria-hidden="true"></div><div id="sillas" role="group" aria-label="La banda"></div><div id="mesas" aria-hidden="true"></div><div id="cosas"></div></div></div>
+  <i id="claro" aria-hidden="true"></i>
+  <i class="capa c62" aria-hidden="true"></i><i class="capa c85" aria-hidden="true"></i>
+  <div class="lona">
+    <p id="dicho" role="status">Cada banda vuelve a su patio.</p>
+    <form id="alta" autocomplete="off"><label id="quien-l" for="quien">¿Quién viene?</label><input id="quien" maxlength="18" placeholder="Un nombre" enterkeyhint="done" autocapitalize="words"><button id="sumar">Sentar</button></form>
+    <div class="anios"><label for="anio">Año <output id="anio-n" for="anio">2027</output></label><input id="anio" type="range" min="1962" max="2027" value="2027"></div>
+    <a id="volvemos" class="boton" href="#pedido">Pedir el patio</a>
+    <button id="vaciar" type="button" aria-label="Vaciar la mesa" hidden>Vaciar</button>
+  </div>
+</header>
+<main>
+<section id="pedido" tabindex="-1" aria-labelledby="t-pedido">
+  <h2 id="t-pedido" class="surco" data-lineas="Pedí el|patio entero"><span>Pedí el patio entero</span></h2>
+  <p class="bajada">Un patio es el sector del balneario donde la misma banda se junta cada verano.</p>
+  <p class="bajada">La banda entera pide junta. Al balneario le llega un solo mensaje, completo.</p>
+  <div class="arma">
+    <div class="banda">
+      <h3 id="t-banda">La banda</h3>
+      <ul id="lista" aria-labelledby="t-banda"></ul>
+      <form id="otro-mas" autocomplete="off"><input id="nuevo" maxlength="18" aria-label="Otro nombre para la mesa" placeholder="Otro nombre" autocapitalize="words" enterkeyhint="done"><button>Sumar a otro</button></form>
+      <p id="aviso-banda" class="aviso" role="status"></p>
+    </div>
+    <form id="datos" autocomplete="off">
+      <fieldset><legend>¿Qué patio?</legend>
+        <label><input type="radio" name="patio" value="sur" checked><span>Patio Sur</span></label>
+        <label><input type="radio" name="patio" value="otro"><span>Otro</span></label>
+        <label><input type="radio" name="patio" value="libre"><span>El que esté libre</span></label>
+        <input id="otro" name="otro" class="campo" maxlength="30" aria-label="¿Cuál es tu patio?" placeholder="¿Cuál? Escribilo" hidden>
+      </fieldset>
+      <fieldset><legend>¿Cuándo?</legend>
+        <label><input type="radio" name="cuando" value="e1"><span>1ª quincena de enero</span></label>
+        <label><input type="radio" name="cuando" value="e2" checked><span>2ª quincena de enero</span></label>
+        <label><input type="radio" name="cuando" value="feb"><span>Febrero</span></label>
+        <label><input type="radio" name="cuando" value="dias"><span>Unos días</span></label>
+        <div id="fechas" hidden><label>Llegan<input type="date" name="desde" class="campo"></label><label>Se van<input type="date" name="hasta" class="campo"></label></div>
+        <p id="aviso-fecha" class="aviso" role="alert"></p>
+      </fieldset>
+      <fieldset><legend>¿Ya venían?</legend>
+        <label><input type="radio" name="vez" value="vuelven" checked><span>Volvemos</span></label>
+        <label><input type="radio" name="vez" value="primera"><span>Primera vez</span></label>
+      </fieldset>
+      <label class="renglon">¿Quién escribe?<input name="quien" class="campo" maxlength="30" autocapitalize="words"></label>
+      <label class="renglon">Una nota, si hace falta<textarea name="nota" class="campo" rows="2" maxlength="300"></textarea></label>
+    </form>
+    <div class="llega">
+      <div class="hoja">
+        <img class="peso" src="a/c-mate.webp" alt="" width="107" height="112" loading="lazy">
+        <h3>Así llega</h3>
+        <p id="mensaje" aria-live="polite"></p>
+        <a id="arriba" href="#patio" hidden>Ir a la mesa</a>
+      </div>
+      <div class="mandar">
+        <a id="wa" class="boton" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+        <button id="copiar" type="button">Copiar</button>
+        <button id="denuevo" type="button">Empezar de nuevo</button>
+      </div>
+      <div id="seguro" role="group" aria-labelledby="t-seguro" hidden><p id="t-seguro">¿Vaciar la mesa y el pedido?</p><button id="si" type="button">Sí, borrar</button><button id="no" type="button">No, dejarlo</button></div>
+      <p id="aviso-envio" class="aviso" role="status"></p>
+      <p class="nota">Es una muestra: mandátelo a vos y mirá cómo llega.</p>
+    </div>
+  </div>
+</section>
+
+<section id="carpa" tabindex="-1" aria-labelledby="t-carpa">
+  <img class="fondo" src="a/p-hoy.webp" alt="" width="1376" height="768" loading="lazy">
+  <div class="texto">
+    <h2 id="t-carpa">Pedí desde la carpa</h2>
+    <p>Cada carpa con su QR. Lo escaneás, elegís y sale con tu número.</p>
+    <p class="nota">Probalo: tocá el cartel de la carpa 23.</p>
+  </div>
+  <a class="chapa" href="?carpa=23#carpa" aria-haspopup="dialog"><b>Carpa 23</b><!--qr--><svg class="qr" viewBox="0 0 41 41" data-url="https://fran-valentin.github.io/muestras/k7r2/?carpa=23" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path fill="#06302c" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM32 12h1v1h-1zM34 12h1v1h-1zM35 12h1v1h-1zM36 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM34 17h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM33 18h1v1h-1zM34 18h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM36 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM34 22h1v1h-1zM36 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM29 24h1v1h-1zM33 24h1v1h-1zM36 24h1v1h-1zM4 25h1v1h-1zM7 25h1v1h-1zM11 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM34 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM36 26h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM36 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM23 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM35 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM35 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM31 34h1v1h-1zM32 34h1v1h-1zM35 34h1v1h-1zM36 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM15 35h1v1h-1zM18 35h1v1h-1zM22 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM26 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM35 35h1v1h-1zM36 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM19 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM23 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1z"/></svg><!--/qr--><span>Ver la carta</span></a>
+</section>
+
+<section id="historia" tabindex="-1" aria-labelledby="t-historia">
+  <h2 id="t-historia" class="surco" data-lineas="Más de|60 años"><span>Más de 60 años</span></h2>
+  <div class="recorrido">
+    <div class="escena">
+      <div class="marco">
+        <div class="foto"><img src="a/p-1962.webp" alt="El patio con carpas de lona y la mesa larga, en sepia. Foto de ejemplo." width="1376" height="768" loading="lazy"></div>
+        <div class="foto barre"><div><img src="a/p-1985.webp" alt="El mismo patio en 1985. Foto de ejemplo." width="1376" height="768" loading="lazy"></div></div>
+        <div class="foto barre"><div><img src="a/p-hoy.webp" alt="El mismo patio hoy, con carpas verde agua. Foto de ejemplo." width="1376" height="768" loading="lazy"></div></div>
+        <p class="gran" aria-hidden="true">1962</p>
+      </div>
+      <div class="pie-foto">
+        <div class="relatos">
+          <p class="va">Empezó como Balneario Apolo.</p>
+          <p>Los chicos crecieron. La mesa también.</p>
+          <p>Más de 60 años después, los mismos nombres.</p>
+        </div>
+        <input id="epoca" type="range" min="1962" max="2027" value="1962" aria-label="Año de la foto">
+        <p class="nota">Fotos de ejemplo hechas para esta muestra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bandas" tabindex="-1" aria-labelledby="t-bandas">
+  <h2 id="t-bandas" class="surco" data-lineas="Un lugar|de amigos"><span>Un lugar de amigos</span></h2>
+  <blockquote><p>«Qué lindo saber que entre todos construimos un lugar de amigos.»</p></blockquote>
+  <p class="bajada">Tocá una lona y mirá qué hay abajo.</p>
+  <div class="toldos">
+    <div class="puesto"><p data-lineas="Carnaval|en la playa">Carnaval en la playa</p></div>
+    <div class="puesto"><p data-lineas="Juegos para|los chicos">Juegos para los chicos</p></div>
+    <div class="puesto"><p data-lineas="El mate">El mate</p></div>
+    <div class="puesto"><p data-lineas="La música">La música</p></div>
+    <div class="puesto"><p data-lineas="Los|licuados">Los licuados</p></div>
+    <div class="puesto"><p data-lineas="El patio|de siempre">El patio de siempre</p></div>
+  </div>
+</section>
+
+<section id="llegar" tabindex="-1" aria-labelledby="t-llegar">
+  <h2 id="t-llegar">Paseo 121 y playa, Villa Gesell</h2>
+  <p class="abierto">Abierto todos los días, de diciembre a marzo.</p>
+  <dl>
+    <div><dt>WhatsApp</dt><dd>+54 9 11 5936-9136</dd></div>
+    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/balneariopopeye/" target="_blank" rel="noopener">@balneariopopeye</a></dd></div>
+  </dl>
+  <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Balneario+Popeye+Paseo+121+y+playa+Villa+Gesell" target="_blank" rel="noopener">Cómo llegar</a>
+  <img class="hoy" src="a/p-hoy.webp" alt="" width="1376" height="768" loading="lazy">
+</section>
+
+<section id="preguntas" tabindex="-1" aria-labelledby="t-preguntas">
+  <h2 id="t-preguntas">Lo que se pregunta</h2>
+  <div>
+    <details><summary>¿Cuánto sale?</summary><p>El precio te lo pasan por WhatsApp, según las fechas y cuántos son.</p></details>
+    <details><summary>¿Puedo pedir el patio de siempre?</summary><p>Sí, escribí cuál es. Te confirman si está libre.</p></details>
+    <details><summary>¿Y si después se suma alguien?</summary><p>Sentalo en la mesa y mandá el pedido de nuevo.</p></details>
+    <details><summary>¿Se puede ir por el día?</summary><p>Preguntalo en la nota del pedido.</p></details>
+  </div>
+</section>
+</main>
+<footer><p>Hecha por Abrimos como muestra. Balneario Popeye todavía no la pidió ni la aprobó. Fotos y nombres de ejemplo.</p></footer>
+<div id="tira" hidden><a class="marca" href="#patio">Balneario Popeye</a><nav aria-label="Secciones, al bajar"><a href="#carpa">Desde la carpa</a><a href="#historia">Más de 60 años</a><a href="#bandas">Un lugar de amigos</a><a href="#llegar">Cómo llegar</a></nav><a class="boton" href="#pedido">Tu patio</a><button class="abre" type="button" aria-haspopup="dialog">Menú</button></div>
+<dialog id="menu" aria-label="Secciones"><a href="#patio">La mesa</a><a href="#pedido">Pedí el patio</a><a href="#carpa">Pedí desde la carpa</a><a href="#historia">Más de 60 años</a><a href="#bandas">Un lugar de amigos</a><a href="#llegar">Cómo llegar</a><a href="#preguntas">Preguntas</a><button type="button">Cerrar</button></dialog>
+<dialog id="carta" aria-labelledby="t-carta">
+  <div class="c-cab"><div><h2 id="t-carta">Carpa <span>23</span></h2><p>Carta de ejemplo</p></div><button type="button" class="c-cerrar" aria-label="Cerrar la carta">Cerrar</button></div>
+  <div class="c-cuerpo">
+    <div class="c-mesa" aria-hidden="true"><p>Tocá algo y cae a la mesa.</p></div>
+    <ul class="c-lista"></ul>
+    <div class="comanda">
+      <h3>Comanda</h3>
+      <p class="c-texto"></p>
+      <label>Nota, si querés<textarea id="c-nota" class="campo" rows="2" maxlength="200"></textarea></label>
+      <p class="nota">Es una muestra: mandátelo a vos y mirá cómo llega.</p>
+    </div>
+  </div>
+  <div class="c-pie">
+    <p class="c-total"><b>0</b> <span>cosas</span></p>
+    <a class="boton c-mandar" href="https://wa.me/?text=" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+    <p class="c-estado" role="status"></p>
+  </div>
+</dialog>
+<script>"use strict";
+// El patio visto desde arriba: cada nombre trae su reposera y la mesa se junta con otra.
+{
+  const $ = id => document.getElementById(id), J = $("patio"), M = $("mundo"), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PASO = 190, MESA = 380, FONDO = 190, TOPE = 20, CLAVE = "popeye-2";
+  const COSAS = { mate: ["el mate", 66], sandia: ["la sandía", 102], naipes: ["los naipes", 70], mila: ["la mila", 98], licuado: ["un licuado", 58], papas: ["las papas", 84], termo: ["el termo", 122], sombrero: ["el sombrero", 104], lentes: ["los lentes", 74] }, NOMBRES = Object.keys(COSAS);
+  const azar = (id, k) => { const x = Math.sin(id * 91.7 + k * 47.3) * 43758.5453; return x - Math.floor(x); };
+  let gente = [], serie = 1, parado = false, editando = 0, anio = 2027, mueve = 0, antes = 0, ronda = 0, corrida = null, tomada = null;
+  const S = new Map(), mesas = [], cam = { x: 0, y: 0, s: .6, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: .6 };
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; p?.append(e); return e; };
+  const limpio = t => String(t ?? "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 18);
+  const foto = (n, w, h) => { const i = new Image(); i.src = `a/${n}.webp`; i.alt = ""; i.width = w; i.height = h; i.draggable = false; return i; };
+
+  /* ---------- escribir en la arena con el dedo ---------- */
+  function surco(texto, px, ancho, fuerza = 1) {
+    const k = 1.6, c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true }), letra = p => `400 ${p}px "Caveat Brush", cursive`;
+    g.font = letra(px); let w = g.measureText(texto).width; if (w > ancho) { px *= ancho / w; w = ancho; }
+    const mar = 12, W = Math.ceil((w + mar * 2) * k), H = Math.ceil((px * 1.16 + mar * 2) * k); c.width = W; c.height = H; g.scale(k, k); g.font = letra(px); g.textBaseline = "middle"; g.filter = "blur(.5px)"; g.fillText(texto, mar, mar + px * .6);
+    const d = g.getImageData(0, 0, W, H), n = W * H, m = new Float32Array(n), a = d.data; for (let i = 0; i < n; i++) m[i] = a[i * 4 + 3] / 255;
+    const borra = (o, r) => { const t = new Float32Array(n), q = new Float32Array(n), v = 1 / (2 * r + 1); for (let y = 0; y < H; y++) { let s = 0; for (let x = -r; x < W; x++) { if (x + r < W) s += o[y * W + x + r]; if (x - r - 1 >= 0) s -= o[y * W + x - r - 1]; if (x >= 0) t[y * W + x] = s * v; } } for (let x = 0; x < W; x++) { let s = 0; for (let y = -r; y < H; y++) { if (y + r < H) s += t[(y + r) * W + x]; if (y - r - 1 >= 0) s -= t[(y - r - 1) * W + x]; if (y >= 0) q[y * W + x] = s * v; } } return q; };
+    const b = borra(borra(m, 2), 1), l = borra(borra(m, 5), 4), h = new Float32Array(n); let z = 7; const r = () => (z = (z * 16807) % 2147483647) / 2147483647; for (let i = 0; i < n; i++) h[i] = -b[i] * 3.1 + Math.max(0, l[i] - b[i] * .8) * 2.4 + (r() - .5) * (.1 + b[i] * .5 + l[i] * .34);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, j = i * 4, dx = h[y * W + Math.min(W - 1, x + 1)] - h[y * W + Math.max(0, x - 1)], dy = h[Math.min(H - 1, y + 1) * W + x] - h[Math.max(0, y - 1) * W + x], luz = (dx * .62 + dy * .78) * .46 * Math.min(1, l[i] * 9), v = luz - b[i] * .74 * fuerza; if (v < 0) { a[j] = 66; a[j + 1] = 38; a[j + 2] = 14; a[j + 3] = Math.min(.93, -v) * 255; } else { a[j] = 255; a[j + 1] = 246; a[j + 2] = 224; a[j + 3] = Math.min(.85, v) * 255; } }
+    g.putImageData(d, 0, 0); c.style.width = W / k + "px"; c.style.height = H / k + "px"; c.w = W / k; c.h = H / k; return c;
+  }
+
+  /* ---------- dónde va cada cosa ---------- */
+  const modulos = () => Math.max(1, Math.ceil(gente.length / 4));
+  function lugar(i) { const lado = i % 2 ? 1 : -1, u = (Math.floor(i / 2) - (modulos() * 2 - 1) / 2) * PASO, v = lado * (FONDO / 2 + 74); return parado ? { x: v, y: u, r: lado * 90, lado, u } : { x: u, y: v, r: lado > 0 ? 180 : 0, lado, u }; }
+  const xy = (u, v) => parado ? [v, u] : [u, v];
+  function acomoda(seco) {
+    const n = modulos(); while (mesas.length < n) { const e = el("i", "mesa", $("mesas")), [x, y] = xy(mesas.length ? 2600 : 0, 0); mesas.push({ e, x, y, vx: 0, vy: 0 }); if (mesas.length > 1 && !seco) suena("mesa", .25); } while (mesas.length > n) mesas.pop().e.remove();
+    mesas.forEach((m, k) => { [m.tx, m.ty] = xy((k - (n - 1) / 2) * MESA, 0); });
+    gente.forEach((p, i) => { const s = S.get(p.id), l = lugar(i); if (!s) return; Object.assign(s, { tx: l.x, ty: l.y, lado: l.lado, i }); const giro = ((l.r - s.tr) % 360 + 540) % 360 - 180; s.tr += giro; const [ox, oy] = xy(l.u + (azar(p.id, 1) - .5) * 44, l.lado * (50 - azar(p.id, 2) * 6)); s.cx = ox; s.cy = oy; });
+    if (seco || quieto) { for (const s of S.values()) Object.assign(s, { x: s.tx, y: s.ty, r: s.tr, ox: s.cx, oy: s.cy, vx: 0, vy: 0, vr: 0, wx: 0, wy: 0 }); for (const m of mesas) Object.assign(m, { x: m.tx, y: m.ty, vx: 0, vy: 0 }); }
+    encuadra(seco || quieto); pinta(); anda();
+  }
+  function encuadra(seco) {
+    const q = $("claro").getBoundingClientRect(), t = J.getBoundingClientRect(), arriba = parado ? Math.max(q.top, $("que").getBoundingClientRect().bottom + 6) : q.top, r = { left: q.left, width: q.width, top: arriba, height: q.bottom - arriba }, col = modulos() * 2, L = col * PASO + 24, A = 890, w = parado ? A : L, h = parado ? L : FONDO + 2 * 270;
+    const min = parado ? (r.height < 290 ? .32 : .36) : r.height < 260 ? .37 : .46; let s = Math.min(1, r.width / w, r.height / h); if (s < min) s = min; cam.ts = s;
+    cam.cx = r.left - t.left + r.width / 2; cam.cy = r.top - t.top + r.height / 2; cam.sobra = Math.max(0, L - (parado ? r.height : r.width) / s) / 2; if (cam.sobra < 1) cam.sobra = 0; const f = Math.max(-cam.sobra, Math.min(cam.sobra, cam.pan || 0)); cam.pan = f; J.classList.toggle("larga", cam.sobra > 0); J.style.setProperty("--tapa", r.top - t.top + "px"); [cam.tx, cam.ty] = xy(-f, 0);
+    if (seco) Object.assign(cam, { x: cam.tx, y: cam.ty, s: cam.ts, vx: 0, vy: 0, vs: 0 });
+    rehace();
+  }
+
+  /* ---------- movimiento ---------- */
+  const tira = (o, p, v, t, k, c, dt) => { o[v] += ((o[t] - o[p]) * k - o[v] * c) * dt; o[p] += o[v] * dt; return Math.abs(o[v]) > .6 || Math.abs(o[t] - o[p]) > .25; };
+  function paso(dt) {
+    let vivo = false; for (const [id, s] of S) { const c = Math.hypot(s.tx - s.x, s.ty - s.y); if (tomada?.id !== id) { vivo = tira(s, "x", "vx", "tx", 62, 13.5, dt) | tira(s, "y", "vy", "ty", 62, 13.5, dt) || vivo; } vivo = tira(s, "r", "vr", "tr", 90, 12, dt) || vivo; vivo = tira(s, "ox", "wx", "cx", 80, 14, dt) | tira(s, "oy", "wy", "cy", 80, 14, dt) || vivo; if (s.llega && c < 26) llega(id, s); }
+    for (const m of mesas) vivo = tira(m, "x", "vx", "tx", 58, 13, dt) | tira(m, "y", "vy", "ty", 58, 13, dt) || vivo;
+    cam.vs += ((cam.ts - cam.s) * 46 - cam.vs * 12.5) * dt; cam.s += cam.vs * dt; vivo = Math.abs(cam.ts - cam.s) > .0004 || Math.abs(cam.vs) > .002 || vivo; vivo = tira(cam, "x", "vx", "tx", 46, 12.5, dt) | tira(cam, "y", "vy", "ty", 46, 12.5, dt) || vivo; return !!vivo;
+  }
+  function pinta() {
+    M.style.transform = `translate(${cam.cx}px,${cam.cy}px) scale(${cam.s}) translate(${cam.x}px,${cam.y}px)`;
+    for (const [id, s] of S) { const alza = tomada?.id === id ? 1.07 : 1; s.e.style.transform = `translate(${s.x}px,${s.y}px)`; s.c.style.transform = s.f.style.transform = `rotate(${s.r}deg) scale(${alza})`; s.f.parentNode.style.transform = `translate(${alza > 1 ? 22 : 9}px,${alza > 1 ? 32 : 13}px)`; s.o.style.transform = `translate(${s.ox}px,${s.oy}px)`; s.n.style.transform = `translate(${s.x}px,${s.y}px)`; if (s.h) { const dx = s.x - s.hx, dy = s.y - s.hy; s.h.style.transform = `translate(${s.hx}px,${s.hy}px) rotate(${Math.atan2(dy, dx)}rad) scaleX(${Math.hypot(dx, dy) / 100})`; } }
+    for (const m of mesas) m.e.style.transform = `translate(${m.x}px,${m.y}px)`;
+  }
+  function cuadro(t) { const dt = Math.min(.034, (t - antes) / 1000 || .016); antes = t; let v = false; for (let i = 0; i < 2; i++) v = paso(dt / 2); pinta(); mueve = v || tomada ? requestAnimationFrame(cuadro) : 0; }
+  function anda() { if (!mueve && !document.hidden) { antes = performance.now(); mueve = requestAnimationFrame(cuadro); } }
+
+  /* ---------- la gente ---------- */
+  // Ningún nombre baja de 13 px en pantalla: si no entra, va el primer nombre (con inicial si se repite), en dos renglones o cortado.
+  const regla = document.createElement("canvas").getContext("2d"), largo = (t, px) => { regla.font = `400 ${px}px "Caveat Brush", cursive`; return regla.measureText(t).width; };
+  function rotulo(p, s) {
+    const e = Math.min(cam.s, cam.ts) || .6, min = Math.ceil(13.2 / e), px = Math.max(52, min), ancho = parado ? Math.max(120, (J.clientWidth / 2 - .5) / cam.ts - 281) : 188;
+    if (largo(p.nombre, min) <= ancho) return { px, ancho, l: [p.nombre] };
+    const [uno, dos] = p.nombre.split(" "), base = uno.toLocaleLowerCase("es"), repe = dos && gente.some(q => q.id !== p.id && q.nombre.split(" ")[0].toLocaleLowerCase("es") === base), ini = repe ? `${dos[0].toLocaleUpperCase("es")}.` : "";
+    const corta = t => { if (largo(t, min) <= ancho) return t; while (t.length > 1 && largo(t + "…", min) > ancho) t = t.slice(0, -1); return t + "…"; };
+    return { px, ancho, l: !ini ? [corta(uno)] : largo(`${uno} ${ini}`, min) <= ancho ? [`${uno} ${ini}`] : parado ? [corta(uno), ini] : [corta(`${uno} ${ini}`)] };
+  }
+  const clave = (s, r) => [s.lado, parado, r.px, Math.round(r.ancho), r.l.join("|")].join(":");
+  function nombre(p, s, r = rotulo(p, s)) {
+    s.n.replaceChildren(); s.n.dataset.dice = r.l.join(" "); const c = r.l.map(t => surco(t, r.px, r.ancho)), g = !parado && J.clientHeight < 400 ? 86 : 108, paso = c[0].h - 22, alto = c[0].h + paso * (c.length - 1);
+    c.forEach((q, k) => { const [x, y] = parado ? [s.lado < 0 ? -g - q.w + 8 : g - 8, -alto / 2] : [-q.w / 2, s.lado < 0 ? -g - alto + 14 : g - 14]; q.style.left = x + "px"; q.style.top = y + k * paso + "px"; q.dataset.px = r.px * Math.min(1, r.ancho / largo(r.l[k], r.px)); s.n.append(q); }); s.nl = clave(s, r);
+  }
+  function llega(id, s) { s.llega = false; const p = gente.find(q => q.id === id); if (!p) return; s.n.classList.add("va"); s.o.classList.add("va"); suena("cosa", .5); if (s.h) { const h = s.h; h.classList.add("borra"); setTimeout(() => { h.remove(); if (s.h === h) s.h = null; }, 2600); } }
+  function crea(p, seco) {
+    const e = el("button", "silla", $("sillas")), f = el("span", "", el("i", "sombra", e)), c = el("span", "cuerpo", e); e.type = "button"; e.dataset.id = p.id; for (const n of ["verde", "amarilla", "vieja"]) { f.append(foto("rs-" + n, 214, 244)); c.append(foto("r-" + n, 180, 210)); }
+    const [q, w] = COSAS[p.cosa], o = el(p.cosa === "mate" ? "button" : "i", "cosa", $("cosas")), io = foto("c-" + p.cosa, w, w); io.style.width = w + "px"; io.style.height = "auto"; io.style.setProperty("--g", Math.round(azar(p.id, 3) * 70 - 35) + "deg"); o.append(io); if (p.cosa === "mate") { o.type = "button"; o.className = "cosa pasa"; o.setAttribute("aria-label", "Pasar el mate"); o.onclick = pasa; }
+    const s = { e, f, c, o, n: el("i", "nombre", $("nombres")), x: 0, y: 0, vx: 0, vy: 0, r: 0, vr: 0, tr: 0, ox: 0, oy: 0, wx: 0, wy: 0, tx: 0, ty: 0, cx: 0, cy: 0, llega: !seco && !quieto }; S.set(p.id, s); e.setAttribute("aria-label", `${p.nombre}: cambiar el nombre o sacar`);
+    const l = lugar(gente.indexOf(p)); s.lado = l.lado; s.tr = s.r = l.r + (seco ? 0 : (azar(p.id, 5) - .5) * 70); const [x, y] = xy(l.u + (azar(p.id, 6) - .5) * 500, l.lado * 1250); s.x = s.hx = x; s.y = s.hy = y; const [a, b] = xy(l.u, l.lado * 45); s.ox = a; s.oy = b; nombre(p, s); if (!s.llega) { s.n.classList.add("va"); s.o.classList.add("va"); } else { s.h = el("i", "huella", $("huellas")); suena("silla", .4); }
+  }
+  function sumar(n, seco) {
+    n = limpio(n); if (!n) { dice("Escribí un nombre."); return 0; } if (gente.length >= TOPE) { dice("Hasta 20 en esta muestra."); return 0; }
+    const usadas = gente.map(p => p.cosa), libre = NOMBRES.filter(c => !usadas.includes(c)), cosa = libre[0] || NOMBRES[1 + serie % (NOMBRES.length - 1)], p = { id: serie++, nombre: n, cosa }; gente.push(p); cam.pan = 1e5; crea(p, seco); acomoda(seco); rehace(); if (!seco) dice(`${n} trajo ${COSAS[cosa][0]}.`); cambio(); return p.id;
+  }
+  function quita(s) { s.e.remove(); s.n.remove(); s.o.remove(); s.h?.remove(); }
+  function sacar(id) { const i = gente.findIndex(p => p.id === id); if (i < 0) return; const [p] = gente.splice(i, 1), s = S.get(id); S.delete(id); quita(s); if (p.cosa === "mate" && gente[0]) { const q = gente[0], t = S.get(q.id); q.cosa = "mate"; quita(t); S.delete(q.id); crea(q, true); } acomoda(); rehace(); dice(`${p.nombre} este año no viene.`); cambio(); }
+  function nombrar(id, n) { n = limpio(n); const p = gente.find(q => q.id === id); if (!p || !n) return; p.nombre = n; const s = S.get(id); nombre(p, s); s.n.classList.remove("va"); void s.n.offsetWidth; s.n.classList.add("va"); s.e.setAttribute("aria-label", `${n}: cambiar el nombre o sacar`); suena("dedo", .5); cambio(); }
+  function vaciar() { for (const s of S.values()) quita(s); S.clear(); gente = []; ronda = 0; acomoda(); dice("Mesa vacía. ¿Quién va primero?"); cambio(); }
+  function rehace() { for (const p of gente) { const s = S.get(p.id); if (!s) continue; const r = rotulo(p, s); if (s.nl === clave(s, r)) continue; const ya = s.n.classList.contains("va"); nombre(p, s, r); if (ya) for (const c of s.n.children) { c.style.animation = "none"; c.style.clipPath = "none"; } } }
+  function pasa() { if (gente.length < 2) { dice("Falta alguien para la ronda."); return; } ronda = (ronda + 1) % gente.length; const m = gente.find(p => p.cosa === "mate"), s = S.get(m.id), l = lugar(ronda), [x, y] = xy(l.u - 52, l.lado * 40); s.cx = x; s.cy = y; if (quieto) { s.ox = x; s.oy = y; pinta(); } dice(`Mate para ${gente[ronda].nombre}.`); suena("mate", .5); anda(); }
+
+  /* ---------- panel ---------- */
+  let turno = 0; const dice = t => { const d = $("dicho"); d.textContent = t; d.classList.remove("nuevo"); if (!quieto) { void d.offsetWidth; d.classList.add("nuevo"); } };
+  function edita(id) { editando = id; const p = gente.find(q => q.id === id); J.classList.toggle("edita", !!p); for (const [k, s] of S) s.e.classList.toggle("elegida", k === id); $("quien-l").textContent = p ? `¿Quién se sienta acá?` : "¿Quién viene?"; $("quien").value = p ? p.nombre : ""; $("sumar").textContent = p ? "Guardar" : "Sentar"; $("vaciar").textContent = p ? "Sacar" : "Vaciar"; $("vaciar").setAttribute("aria-label", p ? `Sacar a ${p.nombre}` : "Vaciar la mesa"); if (p) dice(p.nombre.length > 12 ? "¿Cambio o saco?" : `¿${p.nombre} viene?`); $("vaciar").hidden = !p && !gente.length; if (p && matchMedia("(hover:hover)").matches) { $("quien").focus({ preventScroll: true }); $("quien").select(); } }
+  function cambio() { const n = gente.length; $("volvemos").textContent = n > 1 ? `Volvemos los ${n}` : n ? "Pedir el patio" : "Pedir el patio"; $("vaciar").hidden = !editando && !n; if (editando && !gente.some(p => p.id === editando)) edita(0); try { localStorage.setItem(CLAVE, JSON.stringify({ gente: gente.map(p => [p.nombre, p.cosa]), anio })); } catch { } dispatchEvent(new CustomEvent("patio:cambia", { detail: { gente: gente.map(p => p.nombre), anio } })); }
+  $("alta").addEventListener("submit", e => { e.preventDefault(); const v = $("quien").value; if (editando) { if (limpio(v)) nombrar(editando, v); edita(0); } else if (sumar(v)) $("quien").value = ""; if (matchMedia("(hover:hover)").matches) $("quien").focus({ preventScroll: true }); });
+  $("vaciar").onclick = () => { if (editando) { const id = editando; edita(0); sacar(id); } else vaciar(); };
+  $("quien").addEventListener("keydown", e => { if (e.key === "Escape" && editando) edita(0); });
+
+  /* ---------- los años ---------- */
+  const va = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  function anioa(v, callado) { anio = Math.max(1962, Math.min(2027, Math.round(v))); const a = 1 - va(1968, 1977, anio), b = va(1968, 1977, anio) * (1 - va(1994, 2006, anio)); J.style.setProperty("--a62", a.toFixed(3)); J.style.setProperty("--a85", b.toFixed(3)); J.style.setProperty("--hoy", Math.max(0, 1 - a - b).toFixed(3)); J.classList.toggle("viejo", a + b > .002); $("anio").value = anio; $("anio-n").textContent = anio; $("anio").style.setProperty("--p", (anio - 1962) / 65); $("anio").setAttribute("aria-valuetext", String(anio)); if (!callado) { if (anio < 1973) dice("Cuando era el Balneario Apolo."); else if (anio > 2024) dice("Este verano, el mismo patio."); else dice("Los mismos, en otra década."); } }
+  $("anio").addEventListener("input", e => anioa(+e.target.value)); $("anio").addEventListener("change", cambio);
+
+  /* ---------- agarrar una reposera y cambiarla de lugar; correr la mesa ---------- */
+  const aMundo = e => { const r = J.getBoundingClientRect(); return [(e.clientX - r.left - cam.cx) / cam.s - cam.x, (e.clientY - r.top - cam.cy) / cam.s - cam.y]; };
+  const zona = $("zona"); zona.addEventListener("pointerdown", e => { if (e.button || e.target.closest(".pasa")) return; const b = e.target.closest(".silla"); corrida = { id: b ? +b.dataset.id : 0, x: e.clientX, y: e.clientY, pan: cam.pan || 0, va: false, p: e.pointerId }; });
+  addEventListener("pointermove", e => {
+    const c = corrida; if (!c || c.p !== e.pointerId) return; const dx = e.clientX - c.x, dy = e.clientY - c.y;
+    if (!c.va) { if (Math.hypot(dx, dy) < 9) return; if (!c.id && !cam.sobra) { corrida = null; return; } c.va = true; zona.classList.add("agarra"); if (c.id) { tomada = { id: c.id }; S.get(c.id)?.e.classList.add("tomada"); anda(); } }
+    if (c.id) { const s = S.get(c.id); if (!s) return; const [x, y] = aMundo(e); s.x = x; s.y = y; s.vx = s.vy = 0; let m = 1e9, k = 0; gente.forEach((_, i) => { const l = lugar(i), d = Math.hypot(l.x - x, l.y - y); if (d < m) { m = d; k = i; } }); const i = gente.findIndex(p => p.id === c.id); if (k !== i && m < 170) { [gente[i], gente[k]] = [gente[k], gente[i]]; suena("silla", .3); acomoda(); rehace(); } } else { cam.pan = c.pan - (parado ? dy : dx) / cam.s; encuadra(); cam.x = cam.tx; cam.y = cam.ty; pinta(); }
+  });
+  function suelta(e) { const c = corrida; if (!c || c.p !== e.pointerId) return; corrida = null; zona.classList.remove("agarra"); if (c.va) { zona.dataset.recien = 1; setTimeout(() => delete zona.dataset.recien, 60); } if (tomada) { S.get(tomada.id)?.e.classList.remove("tomada"); tomada = null; suena("cosa", .4); anda(); cambio(); } }
+  addEventListener("pointerup", suelta); addEventListener("pointercancel", suelta);
+  zona.addEventListener("click", e => { if (zona.dataset.recien) return; const b = e.target.closest(".silla"); if (b) edita(editando === +b.dataset.id ? 0 : +b.dataset.id); else if (!e.target.closest(".pasa")) edita(0); });
+  zona.addEventListener("focusin", e => { const b = e.target.closest?.(".silla"); if (b && cam.sobra) { const s = S.get(+b.dataset.id); cam.pan = parado ? s.ty : s.tx; encuadra(); anda(); } });
+
+  /* ---------- sonido, apagado hasta que lo prendan ---------- */
+  let oye = false; const son = {}; function suena(n, v = .5) { if (!oye) return; const a = son[n] ||= new Audio(`a/${n}.mp3`); a.currentTime = 0; a.volume = v; a.play().catch(() => { }); }
+  $("sonido").onclick = () => { oye = !oye; $("sonido").setAttribute("aria-pressed", oye); $("sonido").setAttribute("aria-label", oye ? "Apagar el sonido" : "Prender el sonido"); suena("mate"); };
+
+  /* ---------- arranque ---------- */
+  function titulo() { const h = $("titulo"), px = parseFloat(getComputedStyle(h).fontSize); h.querySelector("canvas")?.remove(); const c = surco(h.dataset.t, px, Math.min(J.clientWidth - 24, 900), 1.12); c.setAttribute("aria-hidden", "true"); h.append(c); h.classList.add("va"); }
+  function mide(seco) { const v = J.clientWidth / J.clientHeight < .95; if (v !== parado) { parado = v; J.classList.toggle("parado", v); for (const s of S.values()) s.tr = s.r; acomoda(true); rehace(); } else { encuadra(true); pinta(); } }
+  async function empieza() {
+    try { await Promise.race([document.fonts.load('400 60px "Caveat Brush"', "Los"), new Promise(r => setTimeout(r, 2500))]); } catch { }
+    parado = J.clientWidth / J.clientHeight < .95; J.classList.toggle("parado", parado); titulo(); let g = null; try { g = JSON.parse(localStorage.getItem(CLAVE)); } catch { }
+    const lista = Array.isArray(g?.gente) ? g.gente.filter(p => Array.isArray(p) && limpio(p[0])).slice(0, TOPE) : null; anioa(Number.isFinite(g?.anio) ? g.anio : 2027, true); acomoda(true); J.classList.add("viva"); document.fonts.ready.then(() => { encuadra(true); pinta(); });
+    if (lista) { for (const [n] of lista) sumar(n, true); encuadra(true); pinta(); } else { const e = ["Cacho", "Marta", "Luli", "Nico", "Beto"]; for (let i = 0; i < e.length; i++) { if (!quieto) await new Promise(r => setTimeout(r, i ? 210 : 60)); sumar(e[i], quieto); } dice("Falta el resto. ¿Quién viene?"); }
+    cambio(); let w = J.clientWidth, h = J.clientHeight; new ResizeObserver(() => { if (J.clientWidth === w && J.clientHeight === h) return; const otro = J.clientWidth !== w; w = J.clientWidth; h = J.clientHeight; if (otro) titulo(); mide(true); }).observe(J); listo();
+  }
+  let listo; const ya = new Promise(r => listo = r); document.addEventListener("visibilitychange", () => { if (!document.hidden) anda(); });
+  window.patio = { surco, sumar, sacar, nombrar, vaciar, pasa, anio: anioa, gente: () => gente.map(p => ({ ...p })), listo: ya, momento(n = 1, dt = 1 / 60) { cancelAnimationFrame(mueve); mueve = 0; let v; for (let i = 0; i < n; i++) v = paso(dt); pinta(); return v; }, estado: () => ({ n: gente.length, mesas: mesas.length, parado, anio, s: cam.s, ts: cam.ts, sobra: cam.sobra, quieta: !mueve, sillas: gente.map(p => { const s = S.get(p.id); return { x: s.x, y: s.y, tx: s.tx, ty: s.ty, r: s.r }; }) }) };
+  empieza();
+}
+</script>
+<script>"use strict";
+// Lo de abajo de la mesa: el pedido, las tres épocas, las lonas y el menú.
+{
+  const $ = id => document.getElementById(id), todos = (s, e = document) => [...e.querySelectorAll(s)], quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; p?.append(e); return e; };
+  const CLAVE = "popeye-2-pedido", datos = $("datos"), lista = $("lista");
+  const limpio = (t, n) => String(t ?? "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+
+  /* ---------- la banda: los mismos nombres que la mesa ---------- */
+  const filas = new Map();
+  function fila(p) {
+    const li = el("li"), i = el("input", "", li), b = el("button", "", li); i.maxLength = 18; i.autocomplete = "off"; i.autocapitalize = "words"; i.enterKeyHint = "done"; i.value = p.nombre; b.type = "button"; b.textContent = "Sacar";
+    let t; const guarda = () => { clearTimeout(t); if (limpio(i.value, 18) && limpio(i.value, 18) !== li.nombre) patio.nombrar(p.id, i.value); };
+    i.oninput = () => { clearTimeout(t); t = setTimeout(guarda, 450); }; i.onchange = guarda; i.onblur = () => { guarda(); i.value = li.nombre; }; i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); guarda(); i.value = li.nombre; } };
+    b.onclick = () => { clearTimeout(t); const sig = li.nextElementSibling || li.previousElementSibling; patio.sacar(p.id); (sig?.isConnected ? sig.querySelector("input") : $("nuevo")).focus({ preventScroll: true }); };
+    li.pone = n => { li.nombre = n; if (document.activeElement !== i) i.value = n; i.setAttribute("aria-label", `Nombre de ${n}`); b.setAttribute("aria-label", `Sacar a ${n}`); }; filas.set(p.id, li); return li;
+  }
+  function banda() {
+    const g = patio.gente(); lista.querySelector(".sola")?.remove();
+    for (const [id, li] of filas) if (!g.some(p => p.id === id)) { li.remove(); filas.delete(id); }
+    g.forEach((p, k) => { const li = filas.get(p.id) || fila(p); li.pone(p.nombre); if (lista.children[k] !== li) lista.insertBefore(li, lista.children[k] || null); });
+    if (!g.length) el("li", "sola", lista).textContent = "La mesa está vacía.";
+  }
+  $("otro-mas").onsubmit = e => { e.preventDefault(); const n = $("nuevo"), av = $("aviso-banda"); av.textContent = ""; if (!limpio(n.value, 18)) av.textContent = "Escribí un nombre."; else if (patio.gente().length >= 20) av.textContent = "Hasta 20 en esta muestra."; else if (patio.sumar(n.value)) n.value = ""; n.focus({ preventScroll: true }); };
+
+  /* ---------- el mensaje ---------- */
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const dos = n => String(n).padStart(2, "0"), hoy = (d => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`)(new Date());
+  const f = () => Object.fromEntries(new FormData(datos));
+  function cuando(d) {
+    if (d.cuando !== "dias") return { t: { e1: "Primera quincena de enero.", e2: "Segunda quincena de enero.", feb: "Febrero." }[d.cuando] || "", mal: "" };
+    const a = d.desde, b = d.hasta; if ((a && a < hoy) || (b && b < hoy)) return { t: "", mal: "Esa fecha ya pasó. Elegí de hoy en adelante." };
+    if (a && b && b < a) return { t: "", mal: "La salida tiene que ser después de la llegada." };
+    if (!a || !b) return { t: "", mal: "Elegí el día que llegan y el día que se van." };
+    const [, m1, d1] = a.split("-").map(Number), [, m2, d2] = b.split("-").map(Number);
+    return { t: a === b ? `El ${d1} de ${MESES[m1 - 1]}.` : m1 === m2 ? `Del ${d1} al ${d2} de ${MESES[m1 - 1]}.` : `Del ${d1} de ${MESES[m1 - 1]} al ${d2} de ${MESES[m2 - 1]}.`, mal: "" };
+  }
+  const juntos = a => a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a.at(-1) : a[0];
+  function mensaje(d, g) {
+    const n = g.length, quien = limpio(d.quien, 30), nota = limpio(d.nota, 300), vuelve = d.vez !== "primera", otro = limpio(d.otro, 30).replace(/^(el|del)\s+/i, "");
+    const patioN = d.patio === "sur" ? "Patio Sur" : d.patio === "otro" && otro ? (/^patio\b/i.test(otro) ? otro : "patio " + otro) : "";
+    let t = quien ? `Hola, soy ${quien}. ` : "Hola. ";
+    if (vuelve) t += n === 1 ? `${patioN ? `Al ${patioN} vuelve` : "Vuelve"} una sola persona: ${g[0]}.` : `${patioN ? `Somos los del ${patioN} y volvemos` : "Volvemos"} los ${n} de siempre: ${juntos(g)}.`;
+    else t += (n === 1 ? `Va una sola persona, ${g[0]}, y es la primera vez.` : `Somos ${n} y es nuestra primera vez.`) + (patioN ? ` Queremos el ${patioN}.` : "");
+    const q = d.patio === "libre" ? "¿Qué patio está libre?" : !vuelve ? (patioN ? "¿Está libre?" : "¿Hay un patio libre?") : "¿Está libre nuestro patio?";
+    const c = cuando(d).t; t += `\n${c ? c + " " : ""}${q}`; if (nota) t += `\n${nota}`; return t;
+  }
+  let texto = "";
+  function arma() {
+    const d = f(), g = patio.gente().map(p => p.nombre), c = cuando(d);
+    $("otro").hidden = d.patio !== "otro"; $("fechas").hidden = d.cuando !== "dias";
+    const hay = d.cuando === "dias" && (datos.desde.value || datos.hasta.value); if ($("aviso-fecha").textContent !== (hay ? c.mal : "")) $("aviso-fecha").textContent = hay ? c.mal : "";
+    datos.hasta.min = datos.desde.value > hoy ? datos.desde.value : hoy;
+    texto = g.length && !c.mal ? mensaje(d, g) : "";
+    const m = !g.length ? "Todavía no hay nadie en la mesa. Sentá a alguien y se arma el pedido." : c.mal ? c.mal : texto; if ($("mensaje").textContent !== m) $("mensaje").textContent = m;
+    $("arriba").hidden = !!g.length;
+    for (const b of [$("wa"), $("copiar")]) b.setAttribute("aria-disabled", !texto);
+    if (texto) $("wa").href = "https://wa.me/?text=" + encodeURIComponent(texto); else $("wa").removeAttribute("href");
+    $("wa").setAttribute("role", texto ? "link" : "button"); $("wa").tabIndex = 0; $("aviso-envio").textContent = "";
+  }
+  const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify(f())); } catch { } };
+  datos.desde.min = datos.hasta.min = hoy;
+  try { const g = JSON.parse(localStorage.getItem(CLAVE)); for (const [k, v] of Object.entries(g || {})) if (datos.elements[k] && typeof v === "string") datos.elements[k].value = v; } catch { }
+  for (const n of ["patio", "cuando", "vez"]) if (!f()[n]) datos.querySelector(`[name=${n}]`).checked = true;
+  datos.oninput = datos.onchange = () => { arma(); guarda(); }; datos.onsubmit = e => e.preventDefault();
+  addEventListener("patio:cambia", () => { banda(); arma(); });
+  $("copiar").onclick = async () => {
+    if (!texto) return; let ok = true; try { await navigator.clipboard.writeText(texto); } catch { const a = el("textarea", "", document.body); a.value = texto; a.select(); ok = document.execCommand("copy"); a.remove(); $("copiar").focus({ preventScroll: true }); }
+    $("aviso-envio").textContent = ok ? "Copiado." : "No se pudo copiar. Seleccioná el texto de la hoja.";
+  };
+  const seguro = v => { $("seguro").hidden = !v; $(v ? "no" : "denuevo").focus({ preventScroll: true }); };
+  $("denuevo").onclick = () => seguro(true); $("no").onclick = () => seguro(false); $("seguro").onkeydown = e => { if (e.key === "Escape") seguro(false); };
+  $("si").onclick = () => { datos.reset(); $("otro").value = ""; $("nuevo").value = ""; patio.vaciar(); try { localStorage.removeItem(CLAVE); } catch { } arma(); seguro(false); $("aviso-envio").textContent = "Listo, empezamos de cero."; };
+  banda(); arma();
+
+  /* ---------- títulos y costumbres escritos en la arena ---------- */
+  function escribe(h, px, ancho) {
+    const g = el("canvas").getContext("2d"); g.font = `400 ${px}px "Caveat Brush"`; let l = h.dataset.lineas.split("|");
+    if (g.measureText(l.join(" ")).width <= ancho) l = [l.join(" ")];
+    todos("canvas", h).forEach(c => c.remove()); for (const t of l) { const c = patio.surco(t, px, ancho, 1.1); c.setAttribute("aria-hidden", "true"); h.append(c); } h.classList.add("hecho");
+  }
+  const titulo = h => { const s = getComputedStyle(h); escribe(h, parseFloat(s.fontSize), h.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)); };
+  const costumbre = p => { const w = p.clientWidth, t = p.textContent.trim(); escribe(p, Math.max(27, Math.min(50, w * .17)), w - 30); const s = el("span", "oculta", p); s.textContent = t; };
+  const fuente = Promise.race([document.fonts.load('400 60px "Caveat Brush"', "Pedí"), new Promise(r => setTimeout(r, 2500))]).catch(() => { });
+
+  /* ---------- las lonas ---------- */
+  todos(".puesto").forEach((q, k) => {
+    const p = q.querySelector("p"), t = p.textContent, b = el("button", "", q), i = el("img", "", b); b.type = "button"; i.src = "a/t-hoy.webp"; i.alt = ""; i.width = i.height = 340; i.loading = "lazy";
+    const pone = v => { q.classList.toggle("abierta", v); b.setAttribute("aria-pressed", v); b.setAttribute("aria-label", v ? `${t}. Volver a poner la lona` : `Correr la lona ${k + 1}`); }; pone(!k); b.onclick = () => pone(!q.classList.contains("abierta"));
+  });
+
+  const cerca = new IntersectionObserver(async v => { for (const e of v) if (e.isIntersecting) { cerca.unobserve(e.target); await fuente; e.target.matches("h2") ? titulo(e.target) : todos("p", e.target).forEach(costumbre); } }, { rootMargin: "500px" });
+  const ve = new IntersectionObserver(async v => { for (const e of v) if (e.isIntersecting) { ve.unobserve(e.target); await fuente; e.target.classList.add(e.target.matches(".hoja") ? "cae" : "va"); } }, { threshold: .25 });
+  todos(".surco").forEach(h => { cerca.observe(h); ve.observe(h); }); cerca.observe(document.querySelector(".toldos")); if (!quieto) ve.observe(document.querySelector(".hoja"));
+  let ancho = innerWidth, espera; addEventListener("resize", () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = setTimeout(() => { todos(".surco.hecho").forEach(titulo); todos(".puesto p.hecho").forEach(p => { p.querySelector(".oculta")?.remove(); p.classList.remove("hecho"); costumbre(p); }); }, 200); });
+
+  /* ---------- la misma foto en tres épocas ---------- */
+  const historia = $("historia"), pista = historia.querySelector(".recorrido"), marco = historia.querySelector(".marco"), fotos = todos(".foto img", marco), barren = todos(".barre", marco), gran = historia.querySelector(".gran"), relatos = todos(".relatos p"), epoca = $("epoca");
+  historia.classList.toggle("quieta", quieto);
+  const PUNTOS = [[0, 1962], [.16, 1965], [.42, 1985], [.58, 1988], [.84, 2025], [1, 2027]];
+  const entre = (x, a, b) => { let k = 1; while (k < PUNTOS.length - 1 && x > PUNTOS[k][a]) k++; const p = PUNTOS[k - 1], q = PUNTOS[k]; return p[b] + (q[b] - p[b]) * Math.max(0, Math.min(1, (x - p[a]) / (q[a] - p[a]))); };
+  const suave = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  let va = 0, meta = 0, cuadro = 0, antes = 0, W = 0, H = 0, B = 120;
+  const largo = () => Math.max(1, pista.offsetHeight - pista.firstElementChild.offsetHeight), arranca = () => pista.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(pista.firstElementChild).top || 0);
+  function medir() {
+    W = marco.clientWidth; H = marco.clientHeight; B = Math.round(W * .16); marco.style.setProperty("--blando", B + "px");
+    const s = Math.max(W / 1376, H / 768), x = Math.min(0, Math.max(W - 1376 * s, W / 2 - 750 * s)), y = Math.min(0, Math.max(H - 768 * s, H * .56 - 440 * s));
+    for (const i of fotos) Object.assign(i.style, { width: 1376 * s + "px", height: 768 * s + "px", left: x + "px", top: y + "px", transformOrigin: `${750 * s}px ${440 * s}px` });
+    pinta();
+  }
+  function pinta() {
+    const z = quieto ? 1 : 1 + va * (W < 700 ? .24 : .34); for (const i of fotos) i.style.transform = `scale(${z.toFixed(4)})`;
+    [suave(.16, .42, va), suave(.58, .84, va)].forEach((t, k) => { const x = (t - 1) * (W + B); barren[k].style.transform = `translateX(${x}px)`; barren[k].firstElementChild.style.transform = `translateX(${-x}px)`; barren[k].style.visibility = t ? "visible" : "hidden"; });
+    const a = Math.round(entre(va, 0, 1)), r = va < .29 ? 0 : va < .71 ? 1 : 2; if (gran.textContent != a) gran.textContent = a;
+    relatos.forEach((p, k) => p.classList.toggle("va", k === r)); epoca.setAttribute("aria-valuetext", String(a)); if (document.activeElement !== epoca) epoca.value = a;
+  }
+  function anda(t) { const dt = Math.min(.05, (t - antes) / 1000 || .016); antes = t; va += (meta - va) * (1 - Math.exp(-dt * 7)); if (Math.abs(meta - va) < .0006) va = meta; pinta(); cuadro = va === meta ? 0 : requestAnimationFrame(anda); }
+  function sigue() { if (quieto) return; meta = Math.max(0, Math.min(1, (scrollY - arranca()) / largo())); const r = pista.getBoundingClientRect(); if (r.bottom < -innerHeight || r.top > innerHeight * 2) { if (va !== meta) { va = meta; pinta(); } return; } if (!cuadro && meta !== va) { antes = performance.now(); cuadro = requestAnimationFrame(anda); } }
+  epoca.addEventListener("input", () => { const p = entre(+epoca.value, 1, 0); if (quieto) { va = meta = p; pinta(); } else scrollTo({ top: arranca() + p * largo(), behavior: "instant" }); });
+  new ResizeObserver(() => { medir(); sigue(); }).observe(marco);
+
+  /* ---------- barra al bajar y menú ---------- */
+  const tira = $("tira"), menu = $("menu"), patioEl = $("patio");
+  const baja = () => { tira.hidden = patioEl.getBoundingClientRect().bottom > 70; };
+  addEventListener("scroll", () => { sigue(); baja(); }, { passive: true }); baja(); sigue(); va = meta; pinta();
+  todos(".abre").forEach(b => b.onclick = () => menu.showModal());
+  menu.querySelector("button").onclick = () => menu.close(); menu.addEventListener("click", e => { if (e.target === menu) menu.close(); });
+  todos("a", menu).forEach(a => a.onclick = e => { e.preventDefault(); menu.close(); const d = document.querySelector(a.hash); d.scrollIntoView(); history.replaceState(null, "", a.hash); if (d.tabIndex === -1) d.focus({ preventScroll: true }); });
+}
+</script>
+<script>"use strict";
+// La carta de la carpa: va aparte del pedido del patio y no guarda nada.
+(() => {
+  const d = document.querySelector("#carta"), $ = s => d.querySelector(s), MAX = 12;
+  const CARTA = [["Licuado", "licuado", "licuados", "c-licuado"], ["Sánguche de mila", "sánguche de mila", "sánguches de mila", "c-mila"], ["Papas", "porción de papas", "porciones de papas", "c-papas"], ["Sandía", "porción de sandía", "porciones de sandía", "c-sandia"], ["Mate listo", "mate listo", "mates listos", "c-mate"], ["Termo de agua", "termo de agua caliente", "termos de agua caliente", "c-termo"]];
+  const van = CARTA.map(() => 0), lista = $(".c-lista"), mesa = $(".c-mesa"), nota = $("#c-nota"), mandar = $(".c-mandar"), estado = $(".c-estado"), total = $(".c-total");
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; p?.append(e); return e; };
+  let carpa = 23, abrio = null, caidos = 0;
+  CARTA.forEach(([n, , , img]) => {
+    const li = el("li", "", lista), mas = el("button", "c-mas", li), i = el("img", "", mas), o = el("output", "", li), menos = el("button", "c-menos", li);
+    mas.type = menos.type = "button"; i.src = `a/${img}.webp`; i.alt = ""; i.loading = "lazy"; el("span", "", mas).textContent = n; mas.setAttribute("aria-label", `Sumar: ${n}`); menos.textContent = "Sacar uno"; menos.setAttribute("aria-label", `Sacar uno: ${n}`); o.setAttribute("aria-live", "off");
+  });
+  const mensaje = () => { const k = CARTA.flatMap(([, uno, varios], i) => van[i] ? [`${van[i]} ${van[i] > 1 ? varios : uno}`] : []), x = nota.value.trim(); return k.length ? `Carpa ${carpa}: ${k.length > 1 ? k.slice(0, -1).join(", ") + " y " + k.at(-1) : k[0]}. ¿Me lo traen?${x ? "\nNota: " + x : ""}` : ""; };
+  function pinta() {
+    const t = van.reduce((a, b) => a + b, 0), m = mensaje();
+    [...lista.children].forEach((li, i) => { const o = li.querySelector("output"); o.textContent = o.dataset.n = van[i]; li.querySelector(".c-menos").setAttribute("aria-disabled", !van[i]); li.querySelector(".c-mas").setAttribute("aria-disabled", van[i] >= MAX); });
+    $("#t-carta span").textContent = carpa; total.firstChild.textContent = t; total.lastChild.textContent = t === 1 ? "cosa" : "cosas"; mesa.classList.toggle("hay", t > 0);
+    $(".c-texto").textContent = m || `Carpa ${carpa}: todavía no sumaste nada.`; mandar.href = "https://wa.me/?text=" + encodeURIComponent(m);
+  }
+  function cae(i) { const x = el("img", "", mesa), k = caidos++; x.src = `a/${CARTA[i][3]}.webp`; x.alt = ""; x.dataset.i = i; x.style.left = 12 + (k * 29) % 77 + "%"; x.style.top = 34 + (k * 41) % 33 + "%"; }
+  lista.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.getAttribute("aria-disabled") === "true") return;
+    const i = [...lista.children].indexOf(b.parentElement), de = b.classList.contains("c-mas") ? 1 : -1; van[i] = Math.max(0, Math.min(MAX, van[i] + de));
+    if (de > 0) cae(i); else [...mesa.querySelectorAll(`img[data-i="${i}"]`)].at(-1)?.remove();
+    pinta(); estado.textContent = `${CARTA[i][0]}: ${van[i]}.${van[i] === MAX ? " Es el máximo." : ""}`;
+  });
+  nota.addEventListener("input", pinta);
+  mandar.addEventListener("click", e => { if (mensaje()) return; e.preventDefault(); estado.textContent = "Sumá algo primero."; lista.querySelector("button").focus(); });
+  const abre = (n, desde) => { carpa = n; abrio = desde; estado.textContent = ""; pinta(); d.showModal(); $(".c-cuerpo").scrollTop = 0; };
+  $(".c-cerrar").addEventListener("click", () => d.close());
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  d.addEventListener("close", () => abrio?.focus({ preventScroll: true }));
+  const chapa = document.querySelector(".chapa");
+  chapa.addEventListener("click", e => { e.preventDefault(); abre(23, chapa); });
+  const q = new URLSearchParams(location.search).get("carpa");
+  if (/^[1-9]\d{0,2}$/.test(q ?? "") && +q <= 200) abre(+q, chapa);
+  window.carta = { mensaje };
+})();
+</script>
+</body>
+</html>
