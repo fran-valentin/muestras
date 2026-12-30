@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Fila FG, impresiones 3D (muestra de Abrimos)</title>
+<meta name="description" content="Muestra de Abrimos para Fila FG: un puesto en 3D para elegir piezas impresas y armar el pedido. No es la página oficial.">
+<meta property="og:type" content="website"><meta property="og:title" content="Fila FG: convertimos filamento en lo que más te guste"><meta property="og:description" content="Muestra de Abrimos. Un puesto en 3D para armar el pedido. No es la página oficial."><meta property="og:image" content="https://fran-valentin.github.io/muestras/s3y9/a/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="a/logo.svg" type="image/svg+xml">
+<link rel="preload" href="a/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"bagel";src:url(a/bagel.woff2) format("woff2");font-display:swap}@font-face{font-family:"gochi";src:url(a/gochi.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:#f4e3c4;color:#2b2320;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea,summary{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit}:focus-visible{outline:3px solid #e8981f;outline-offset:2px}[hidden]{display:none!important}
+#hero{--lado:196px;height:100vh;height:100svh;min-height:500px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);background:#2a8079;overflow:hidden;overflow:clip}
+#alto{background:#14213d;color:#fff8ea;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"av av av" "marca baja bolsa";align-items:center;column-gap:8px;padding:0 10px 6px;position:relative;z-index:2}
+#banda{grid-area:av;margin:0 -10px 6px;padding:5px 10px;background:#f4e3c4;color:#14213d;text-align:center;font-weight:600;font-size:16px;line-height:1.3}
+#marca{grid-area:marca;display:flex;align-items:center;gap:8px;min-width:0}.logo{display:block;width:48px;height:48px;flex:none}#marca h1{font:400 24px/1 bagel;white-space:nowrap}#marca h1 small{display:none;font:400 17px/1.35 system-ui;white-space:normal;margin-top:6px;color:#e7cf9f}
+#baja{grid-area:baja;display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:23px;background:#fff8ea;color:#14213d;font:400 17px/1 bagel;text-decoration:none;white-space:nowrap}
+#bolsa{grid-area:bolsa;position:relative;width:52px;height:56px}#bolsa svg{width:52px;height:56px;display:block}#bolsa b{position:absolute;left:0;right:0;top:27px;text-align:center;font:400 19px/1 bagel;color:#5a2c0d}#bolsa.salta{animation:s .45s}@keyframes s{30%{transform:translateY(5px) scale(1.12,.9)}65%{transform:translateY(-4px)}}
+#cats{display:none}
+@media (max-width:359px){#marca .logo{width:40px;height:40px}#marca h1{font-size:20px}#baja{padding:0 10px;font-size:16px}#alto{column-gap:6px;padding-inline:8px}#banda{margin-inline:-8px}}
+#puesto{position:relative;min-height:0;min-width:0}#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#pista{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);background:#2b2320;color:#fff8ea;border-radius:22px;padding:9px 18px;font-size:16px;line-height:1.3;width:max-content;max-width:calc(100% - 24px);text-align:center;pointer-events:none;transition:opacity .3s}#pista.no{opacity:0}
+#indice{position:absolute;left:8px;top:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;opacity:0;pointer-events:none}#indice:focus-within{opacity:1;pointer-events:auto}#indice button{background:#f4e3c4;min-height:44px;padding:0 12px;border-radius:10px;font-size:16px}
+.hoja{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#f4e3c4;color:#2b2320;padding:12px 16px calc(env(safe-area-inset-bottom) + 10px);transform:translateY(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.3,1),visibility 0s .32s;max-width:560px;margin:auto;overflow:auto;overscroll-behavior:contain}
+.hoja.ve{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.3,1)}
+#mano{border-radius:18px 18px 0 0;box-shadow:0 -6px 20px #0005;max-height:72%}
+#mano header{display:flex;align-items:center;gap:6px}#mano h2{font:400 22px/1.05 bagel;flex:1;text-align:center}#mano header button{width:44px;height:44px;font:400 24px/1 bagel;border-radius:50%;background:#e4cc9f;flex:none}
+#de{font-size:16px;line-height:1.3;color:#5b4532;margin:4px 0 6px}@media (max-height:760px){#de{display:none}}
+.op{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:2px dashed #d3b888;gap:12px;cursor:pointer}.op input{appearance:none;width:52px;height:30px;border-radius:30px;background:#b29665;position:relative;transition:background .2s;flex:none}.op input::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fffaf0;transition:transform .2s}.op input:checked{background:#1f6f68}.op input:checked::after{transform:translateX(22px)}
+.txt{width:100%;border:2px solid #9d7f4a;background:#fffaf0;border-radius:10px;padding:9px 12px;font-size:17px;resize:none;min-height:46px}
+#nombres,#ideas{margin-bottom:6px}
+#fin{display:flex;gap:10px;align-items:center;border-top:2px dashed #d3b888;padding-top:8px}
+.cu{display:flex;align-items:center;gap:2px}.cu button{width:44px;height:48px;font:400 26px/1 bagel;border-radius:12px;background:#e4cc9f}.cu output{min-width:34px;text-align:center;font:400 22px/1 bagel}
+.si{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;background:#b8282a;color:#fff;font:400 19px/1.1 bagel;text-align:center;text-decoration:none;padding:8px 14px}.si:active{transform:translateY(2px)}#fin .si{flex:1;width:auto}
+#saco{top:0;height:100%;background:#e0b176;padding:18px 16px 24px}
+#saco h2{font:400 28px/1 bagel;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}#saco h2 button{font:600 16px/1 system-ui;min-height:44px;padding:0 4px;text-decoration:underline}
+#lista{list-style:none;background:#fffaf0;margin-bottom:14px;box-shadow:0 3px 0 #a87641}#lista li{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:2px dashed #e2cfa9;min-height:56px}#lista li:last-child{border:0}#lista b{font:400 20px/1 bagel;min-width:30px}#lista span{flex:1;font-size:17px;min-width:0}#lista small{display:block;font-size:16px;color:#5b4532;overflow-wrap:anywhere}#lista button{min-height:44px;min-width:48px;font-size:16px;text-decoration:underline}
+#saco label{display:block;font-weight:600;margin:0 0 4px}#saco .txt{margin-bottom:10px}
+.tres{display:grid;gap:8px}.si.azul{background:#14213d}.si.clara{background:#fff8ea;color:#14213d}#letra{font-size:16px;margin-top:10px}
+#mib{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10;width:auto;box-shadow:0 6px 16px #0006}
+@media (min-aspect-ratio:1/1){
+ :root{--panel:318px}
+ #hero{grid-template-columns:var(--lado) minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:340px}
+ #alto{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;padding:10px;min-height:0}
+ #banda{margin:0;border-radius:10px;padding:7px 8px}
+ #marca{flex-direction:column;text-align:center;gap:6px}#marca .logo{width:76px;height:76px}
+ #baja{justify-content:center}#bolsa{align-self:center}
+ .hoja{margin:0;left:auto;right:0;top:0;width:var(--panel);max-width:none;height:100%;max-height:none;border-radius:0;padding:10px 14px;transform:translateX(105%)}
+ #mano{max-height:none;box-shadow:-6px 0 20px #0004}#de{display:none}
+}
+@media (min-aspect-ratio:1/1) and (min-height:600px) and (min-width:900px){
+ :root{--panel:400px}#hero{--lado:clamp(250px,21vw,320px)}#alto{padding:20px;justify-content:flex-start;gap:16px}#marca .logo{width:120px;height:120px}#marca h1{font-size:40px}#marca h1 small{display:block}
+ #cats{display:grid;gap:2px;margin-top:auto}#cats button{min-height:44px;text-align:left;padding:0 12px;border-radius:10px;font:400 18px bagel;color:#fff8ea}#cats button:hover{background:#ffffff1f}
+ #de{display:block;margin:10px 0 14px}.hoja{padding:28px 26px}#mano h2{font-size:28px}.op{min-height:60px}#fin{margin-top:8px;padding-top:14px}
+}
+@media (max-width:359px){#mano h2{font-size:18px}}
+@media (min-aspect-ratio:1/1) and (max-width:720px){:root{--panel:290px}#hero{--lado:160px}.hoja{padding-inline:10px}#mano h2{font-size:18px}.op{gap:8px;font-size:16px}}
+/* sin 3D */
+.plano #c,.plano #pista,.plano #cats{display:none!important}.plano #sin3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.plano #indice{opacity:1;pointer-events:auto;top:auto;bottom:8px;max-height:48%;overflow:auto;justify-content:center}.plano .hoja#mano{max-height:80%}
+/* la página debajo */
+.sec{padding:52px 20px;max-width:1080px;margin:0 auto}.sec h2,#contacto h2{font:400 32px/1.15 bagel;color:#14213d;margin-bottom:10px}.sec .lead{font-size:19px;max-width:34em}
+#cosas{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:28px}
+#cosas li:first-child,#cosas li:last-child{grid-column:1/-1}
+#cosas figure{border-radius:22px;overflow:hidden;background:#1f615b;aspect-ratio:1}#cosas li:first-child figure,#cosas li:last-child figure{aspect-ratio:4/3}#cosas li:nth-child(3){margin-top:30px}
+#cosas img{display:block;width:100%;height:100%;object-fit:cover}#cosas li:last-child img{object-position:50% 12%}#cosas h3{font:400 21px/1.15 bagel;margin-top:10px}#cosas button{min-height:46px;margin-top:8px;padding:0 16px;border-radius:23px;background:#14213d;color:#fff8ea;font:400 17px/1 bagel}
+.nota{font-size:16px;margin-top:22px}
+#pido{max-width:none;background:#14213d;color:#fff8ea}#pido>div{max-width:1040px;margin:0 auto}#pido h2{color:#f6cf55}
+#pasos{list-style:none;counter-reset:p;display:grid;gap:26px;margin-top:22px}#pasos li{counter-increment:p;position:relative;padding-left:72px}#pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:400 26px/1 bagel;background:#e8981f;color:#14213d;box-shadow:0 0 0 6px #e8981f40}#pasos li:not(:last-child)::after{content:"";position:absolute;left:26px;top:62px;bottom:-24px;border-left:3px dotted #f6cf55}
+#pasos h3{font:400 21px/1.2 bagel;margin-bottom:4px}
+details{border-bottom:2px dashed #b99a63}summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font:400 19px/1.25 bagel;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:30px;color:#b8282a}details[open] summary::after{content:"–"}details p{padding:0 0 16px;max-width:36em}
+#contacto{background:#2a8079;color:#fff;text-align:center;padding:48px 20px calc(96px + env(safe-area-inset-bottom))}#contacto h2{color:#fff}#contacto .logo{width:96px;height:96px;margin:0 auto 12px}#contacto p{max-width:32em;margin:auto}
+.acc{display:grid;gap:10px;max-width:340px;margin:20px auto}
+@media (min-width:820px){.sec{padding:76px 40px}.sec h2{font-size:44px}#cosas{grid-template-columns:repeat(4,1fr);gap:28px 22px}#cosas li:first-child,#cosas li:last-child{grid-column:span 2}#cosas li:nth-child(3){margin-top:44px}#cosas li:first-child figure,#cosas li:last-child figure{aspect-ratio:1}
+ #pasos{grid-template-columns:repeat(3,1fr);gap:34px}#pasos li{padding:78px 0 0}#pasos li:nth-child(2){margin-top:40px}#pasos li:not(:last-child)::after{left:66px;right:-24px;top:26px;bottom:auto;border-left:0;border-top:3px dotted #f6cf55}
+ #preg{display:grid;grid-template-columns:.7fr 1fr;gap:40px;align-items:start}.acc{grid-template-columns:repeat(2,1fr);max-width:620px}}
+@media (prefers-reduced-motion:reduce){.hoja,.hoja.ve{transition:none}#bolsa.salta{animation:none}}
+</style></head><body>
+<main>
+<div id="hero">
+<header id="alto"><p id="banda">Muestra de Abrimos. No es la página oficial.</p>
+<div id="marca"><svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Logo de Fila FG"><rect width="100" height="100" rx="50" fill="#14213d"/><circle cx="50" cy="50" r="42" fill="#e7cf9f"/><circle cx="50" cy="50" r="38.5" fill="#efdcb2"/><g fill="#fffdf7" stroke="#c9ad76" stroke-width=".7"><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-12 50 50)"/><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-44 50 50)"/><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-77 50 50)"/><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-110 50 50)"/><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-143 50 50)"/><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-172 50 50)"/></g><path fill="#1b2c50" d="M50 23 L52.4 23.1 L55.6 14.4 L62.9 16.4 L61.4 25.5 L63.5 26.6 L65.5 27.9 L72.7 22.0 L78.0 27.3 L72.1 34.5 L73.4 36.5 L74.5 38.6 L83.6 37.1 L85.6 44.4 L76.9 47.6 L77.0 50.0 L76.9 52.4 L85.6 55.6 L83.6 62.9 L74.5 61.4 L73.4 63.5 L72.1 65.5 L78.0 72.7 L72.7 78.0 L65.5 72.1 L63.5 73.4 L61.4 74.5 L62.9 83.6 L55.6 85.6 L52.4 76.9 L50.0 77.0 L50 64 A14 14 0 0 0 50 36 Z"/><path fill="#e8981f" d="M50 37 A13 13 0 0 0 50 63 Z"/><circle cx="50" cy="50" r="12.5" fill="none" stroke="#efdcb2" stroke-width="0"/></svg><h1>Fila FG<small>Impresiones 3D por encargo</small></h1></div>
+<nav id="cats" aria-label="Ir a"></nav>
+<a id="baja" href="#hacemos">Cómo pido <span aria-hidden="true">&nbsp;↓</span></a>
+<button id="bolsa" type="button" aria-label="Ver la bolsa"><svg viewBox="0 0 52 56" aria-hidden="true"><path d="M16 18v-5a10 10 0 0 1 20 0v5" fill="none" stroke="#e8981f" stroke-width="3"/><path d="M5 15l3.5 3 3.5-3 3.5 3 3.5-3 3.5 3 3.5-3 3.5 3 3.5-3 3.5 3 3.5-3 3.5 3 3-3v39H5z" fill="#e0b176"/><path d="M5 15v39h6V20z" fill="#c48f4d"/></svg><b id="cuantas">0</b></button></header>
+<div id="puesto"><canvas id="c" aria-label="Puesto con las piezas de Fila FG. Con la tecla Tab se elige cada una"></canvas><div id="indice" role="group" aria-label="Piezas del puesto"></div><p id="pista">Arrastrá y tocá lo que te guste</p></div>
+</div>
+<section class="hoja" id="mano" aria-label="Pieza elegida"><header><button type="button" id="antes" aria-label="Pieza anterior">‹</button><h2 id="nombre" aria-live="polite"></h2><button type="button" id="sigue" aria-label="Pieza siguiente">›</button><button type="button" id="vuelve" aria-label="Volver al puesto">×</button></header><p id="de"></p>
+<div id="ideas" hidden><textarea class="txt" id="idea" rows="2" placeholder="Contá tu idea" aria-label="Contá tu idea"></textarea></div>
+<label class="op" id="opg" for="gorro">Con corona de Reyes<input type="checkbox" id="gorro"></label>
+<label class="op" id="opn" for="placa">Con plaquita y nombre<input type="checkbox" id="placa"></label>
+<div id="nombres" hidden><textarea class="txt" id="quien" rows="1" maxlength="200" placeholder="Nombre" aria-label="Nombre para la pieza"></textarea></div>
+<div id="fin"><div class="cu" role="group" aria-label="Cantidad"><button type="button" id="menos" aria-label="Uno menos">−</button><output id="n">1</output><button type="button" id="mas" aria-label="Uno más">+</button></div><button type="button" class="si" id="poner">A la bolsa</button></div></section>
+<section class="hoja" id="saco" aria-label="Tu bolsa"><h2>Tu bolsa <button type="button" id="cierra">Seguir mirando</button></h2><ul id="lista"></ul>
+<div class="pedir" hidden><label for="fecha">¿Para qué día lo necesitás?</label><input class="txt" type="date" id="fecha">
+<label for="nota">¿Algo más? Regalo, cumple, color</label><textarea class="txt" id="nota" rows="2"></textarea>
+<div class="tres"><button type="button" class="si" id="copiar">Copiar el pedido</button><a class="si azul" id="ig" href="https://ig.me/m/fila.fg" target="_blank" rel="noopener">Abrir Instagram</a><a class="si clara" id="mandar" href="https://wa.me/" target="_blank" rel="noopener">Mandar por WhatsApp</a></div>
+<p id="letra">Copiá el pedido y pegalo en el mensaje de Instagram. Precio, tamaño y tiempo te los pasa Fila FG.</p></div></section>
+<section class="sec" id="hacemos"><h2>Qué hacemos</h2><p class="lead">Convertimos filamento en lo que más te guste. Trabajamos por encargo.</p><ul id="cosas"><li><figure><img src="a/p-coronaoro.webp" alt="Corona dorada impresa en 3D" loading="lazy" width="640" height="656"></figure><h3>Coronas de Reyes</h3><button type="button" data-pieza="coronaoro">Verla y sumarla</button></li><li><figure><img src="a/p-gatogris.webp" alt="Llavero de gatito gris" loading="lazy" width="640" height="656"></figure><h3>Llaveros</h3><button type="button" data-pieza="gatogris">Verla y sumarla</button></li><li><figure><img src="a/p-portamate.webp" alt="Portamate con mate" loading="lazy" width="640" height="656"></figure><h3>Mates y portamates</h3><button type="button" data-pieza="portamate">Verla y sumarla</button></li><li><figure><img src="a/p-apoyacelular.webp" alt="Apoyacelular con forma de gato" loading="lazy" width="640" height="656"></figure><h3>Apoyacelular</h3><button type="button" data-pieza="apoyacelular">Verla y sumarla</button></li><li><figure><img src="a/p-carpincho.webp" alt="Carpincho con corona" loading="lazy" width="640" height="656"></figure><h3>Souvenirs</h3><button type="button" data-pieza="botella">Verla y sumarla</button></li><li><figure><img src="a/p-cartel.webp" alt="Cartel con un nombre en letras de volumen" loading="lazy" width="640" height="656"></figure><h3>Carteles con nombre</h3><button type="button" data-pieza="cartel">Verla y sumarla</button></li></ul><p class="nota">Las piezas son ideas modeladas para esta muestra. El precio lo pasa Fila FG: consultá.</p></section>
+<section class="sec" id="pido"><div><h2>Cómo se encarga</h2><ol id="pasos"><li><h3>Armá la bolsa</h3><p>Tocá una pieza, mirala de todos lados y sumala. Si va con nombre, escribilo.</p></li><li><h3>Mandá el pedido</h3><p>Copialo y pegalo en un mensaje de Instagram. También sale por WhatsApp.</p></li><li><h3>Confirmá</h3><p>Te pasan precio, tamaño y cuánto tarda. Si te cierra, lo encargás.</p></li></ol></div></section>
+<section class="sec" id="preg"><h2>Preguntas</h2><div>
+<details><summary>¿Cuánto sale?</summary><p>Depende de la pieza, el tamaño y la cantidad. Mandá el pedido y te lo pasan.</p></details>
+<details><summary>¿Cuánto tarda?</summary><p>Se hace por encargo. Poné para qué día lo necesitás y te confirman.</p></details>
+<details><summary>¿Puedo pedir otra cosa?</summary><p>Sí. Elegí «Algo que no está acá» y contá tu idea.</p></details>
+<details><summary>¿Cómo pago y cómo lo recibo?</summary><p>Consultalo por mensaje al hacer el pedido.</p></details></div></section>
+</main>
+<footer id="contacto"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="50" fill="#14213d"/><circle cx="50" cy="50" r="42" fill="#e7cf9f"/><circle cx="50" cy="50" r="38.5" fill="#efdcb2"/><g fill="#fffdf7" stroke="#c9ad76" stroke-width=".7"><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-12 50 50)"/><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-44 50 50)"/><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-77 50 50)"/><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-110 50 50)"/><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-143 50 50)"/><ellipse cx="50" cy="28.5" rx="5.4" ry="14.5" transform="rotate(-172 50 50)"/></g><path fill="#1b2c50" d="M50 23 L52.4 23.1 L55.6 14.4 L62.9 16.4 L61.4 25.5 L63.5 26.6 L65.5 27.9 L72.7 22.0 L78.0 27.3 L72.1 34.5 L73.4 36.5 L74.5 38.6 L83.6 37.1 L85.6 44.4 L76.9 47.6 L77.0 50.0 L76.9 52.4 L85.6 55.6 L83.6 62.9 L74.5 61.4 L73.4 63.5 L72.1 65.5 L78.0 72.7 L72.7 78.0 L65.5 72.1 L63.5 73.4 L61.4 74.5 L62.9 83.6 L55.6 85.6 L52.4 76.9 L50.0 77.0 L50 64 A14 14 0 0 0 50 36 Z"/><path fill="#e8981f" d="M50 37 A13 13 0 0 0 50 63 Z"/><circle cx="50" cy="50" r="12.5" fill="none" stroke="#efdcb2" stroke-width="0"/></svg><h2>Fila FG</h2><p>Cualquier consulta, por mensaje directo.</p>
+<div class="acc"><a class="si azul" href="https://ig.me/m/fila.fg" target="_blank" rel="noopener">Mensaje por Instagram</a><a class="si clara" id="wa2" href="https://wa.me/" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+<button type="button" class="si verbolsa" style="max-width:340px;margin:auto">Ver mi bolsa</button><p style="margin-top:22px">Muestra de Abrimos. No es la página oficial.</p></footer>
+<button type="button" class="si" id="mib" hidden>Mi bolsa</button>
+<script>window.FOTO='a/feria.webp';</script><script src="a/tres.js"></script><script src="a/base.js"></script><script src="a/piezas.js"></script><script src="a/nuevas.js"></script><script src="a/app.js"></script></body></html>
