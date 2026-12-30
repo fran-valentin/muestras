@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>De Cavros Burgers: armá la última del año (muestra)</title>
+<meta name="description" content="Muestra de Abrimos: armá la hamburguesa piso por piso y pedila. Rosario, zona oeste. No es la página oficial.">
+<meta property="og:title" content="La torre de De Cavros: ¿hasta dónde llegás?">
+<meta property="og:description" content="Muestra de Abrimos. No es la página oficial.">
+<meta property="og:image" content="https://fran-valentin.github.io/muestras/x4b7/a/compartir.jpg">
+<link rel="icon" href="a/icono.png">
+<link rel="preload" href="a/knewave.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Pincel;src:url(a/knewave.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;src:url(a/barlow.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(a/barlow-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--negro:#000;--tiza:#f7f3e8;--amarillo:#ffc71f;--rojo:#d8161d;--cinta:30px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--cinta) + 8px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--negro);color:var(--tiza);font:400 17px/1.4 Barlow,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Pincel,Barlow,sans-serif;font-weight:400;margin:0;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(34px,9vw,58px);margin-bottom:14px;color:var(--amarillo)}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
+.cinta{position:fixed;z-index:20;top:0;left:0;right:0;height:var(--cinta);display:flex;align-items:center;justify-content:center;background:var(--rojo);color:#fff;font:600 16px/1 Barlow,sans-serif;white-space:nowrap}
+button{font:600 18px/1.1 Barlow,sans-serif;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.boton{min-height:48px;padding:10px 18px;border:2px solid var(--tiza);border-radius:8px;background:transparent}
+.boton:active{transform:scale(.96)}
+.boton.grande{border-color:var(--amarillo);background:var(--amarillo);color:#120c00;font:400 24px/1 Pincel,Barlow,sans-serif}
+.boton.grande.rojo{border-color:var(--rojo);background:var(--rojo);color:#fff}
+.boton.linea{border-color:#f7f3e877}
+.boton.texto{border:0;text-decoration:underline}
+.boton:disabled{opacity:.55}
+
+/* el juego: primera pantalla entera */
+#juego{height:100vh;height:100svh;min-height:560px;padding:var(--cinta) 10px 6px;display:flex;flex-direction:column;background:#000;user-select:none;-webkit-user-select:none}
+.cab{display:flex;align-items:center;gap:10px;min-height:62px}
+.logo{display:block;background:#000}
+.cab h1{flex:1;font-size:21px;line-height:1.15}
+.cab h1 b{font-weight:400;color:var(--amarillo);white-space:nowrap}
+.sonido{width:44px;height:44px;padding:8px;background:none;border:0}
+.sonido svg{width:28px;height:28px;fill:var(--tiza);stroke:var(--tiza);stroke-width:2;stroke-linecap:round}
+.sonido svg .on,.sonido svg .off{fill:none}
+.sonido[aria-pressed=true] .off,.sonido[aria-pressed=false] .on{display:none}
+.menu{display:none}
+#lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#lista :is(button,span){display:block;width:100%;min-height:28px;text-align:center;line-height:20px;align-content:center;padding:3px 2px;border:1px dashed #f7f3e866;border-radius:5px;background:none;font-size:16px;font-weight:400;cursor:default;white-space:nowrap}
+#lista .toca>*{border:1px solid var(--amarillo);color:var(--amarillo);font-weight:700}
+#lista .ya>*{border:1px solid var(--amarillo);background:var(--amarillo);color:#120c00;font-weight:700}
+#lista .ya>*::before{content:"✓ "}
+.quieto #lista button{cursor:pointer;min-height:44px}
+.cancha{position:relative;overflow:hidden;flex:1;min-height:0;margin:4px -10px 0;touch-action:manipulation;cursor:pointer}
+#torre{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cuenta{position:absolute;left:12px;top:4px;pointer-events:none;font-size:16px;text-shadow:0 1px 4px #000}
+.cuenta b{font:400 44px/1 Pincel,Barlow,sans-serif;color:var(--amarillo)}
+.nivel{position:absolute;right:12px;top:8px;width:92px;pointer-events:none;font-size:16px;text-align:right;text-shadow:0 1px 4px #000}
+.nivel i{display:block;position:relative;height:8px;margin-top:3px;border-radius:9px;background:linear-gradient(90deg,var(--rojo),#3c3a34 30% 70%,var(--rojo))}
+.nivel b{position:absolute;left:50%;top:-3px;width:6px;height:14px;margin-left:-3px;border-radius:3px;background:#fff;transition:transform .25s}
+#grito{position:absolute;left:0;right:0;top:44%;text-align:center;font:400 34px/1 Pincel,Barlow,sans-serif;color:#fff;text-shadow:0 3px 0 var(--rojo),0 0 14px #000;pointer-events:none;opacity:0}
+#grito.ya{animation:grito .9s ease-out}
+@keyframes grito{0%{opacity:0;transform:scale(1.5)}15%{opacity:1;transform:scale(1) rotate(-3deg)}70%{opacity:1}100%{opacity:0;transform:translateY(-24px) rotate(-3deg)}}
+.mando{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;padding-top:6px}
+#mando .grande{min-height:56px;font-size:30px}
+#final{grid-template-columns:1fr 1fr}
+#fin-txt{grid-column:1/-1;text-align:center;font:400 22px/1.15 Pincel,Barlow,sans-serif}
+#final .grande{grid-column:1/-1}
+#final .boton{min-height:46px}
+#final .linea{font-size:17px;padding:6px}
+.record{text-align:center;font-size:16px;color:#c9c4b6;padding-top:4px}
+
+/* lo que sigue */
+section:not(#juego){padding:52px 18px}
+.papel{background:#e8dec8 url(a/papel.webp);color:#17120a}
+.papel h2{color:var(--rojo)}
+.hoja{display:grid;gap:18px;max-width:940px;margin:0 auto}
+figure{margin:0;padding:16px 10px 10px;background:#000;border-radius:10px;text-align:center;color:var(--tiza);font-size:16px;box-shadow:0 14px 30px #0005;transform:rotate(-1.5deg)}
+figure img{width:min(100%,360px);height:auto}
+.sello{display:inline-block;padding:4px 12px;margin-bottom:8px;background:var(--rojo);color:#fff;font-weight:700;transform:rotate(-2deg)}
+.ingredientes{margin:0;padding:0;list-style:none;font-size:19px;font-weight:600}
+.ingredientes li{padding:7px 0;border-bottom:2px dashed #17120a33}
+.precio{margin:14px 0;font-weight:700}
+.hoja .boton{width:100%}
+
+#pedido,#cavrones{max-width:980px;margin:0 auto}
+form{display:grid;gap:26px}
+.campos{display:grid;gap:18px;min-width:0}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend,.campo{font-weight:700;font-size:18px}
+legend{padding:0 0 8px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f7f3e833}
+.item p{flex:1;display:grid}
+.item b{font:400 21px/1.2 Pincel,Barlow,sans-serif}
+.item span{font-size:16px;color:#c9c4b6}
+.cant{display:flex;align-items:center;gap:6px}
+.cant button{width:46px;height:46px;border-radius:50%;border:2px solid var(--amarillo);background:none;font-size:26px}
+.cant output{min-width:30px;text-align:center;font-size:24px;font-weight:700}
+.sin,.dos{display:flex;flex-wrap:wrap;gap:8px}
+.sin label,.dos label{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px;border:2px solid #f7f3e855;border-radius:8px;cursor:pointer}
+.sin label:has(:checked),.dos label:has(:checked){border-color:var(--amarillo);background:#ffc71f22}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--amarillo)}
+.campo{display:grid;gap:6px}
+.campo input{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:2px solid #f7f3e855;border-radius:8px;background:#141310;color:var(--tiza);font:400 18px Barlow,sans-serif;color-scheme:dark}
+.campo small{font-size:16px;font-weight:400;color:#c9c4b6}
+.comanda{display:grid;gap:10px;align-content:start;min-width:0}
+.comanda h3{font-size:22px}
+#ticket{margin:0;padding:18px 16px;background:var(--tiza) url(a/papel.webp);color:#17120a;font:600 17px/1.45 Barlow,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;transform:rotate(.6deg);box-shadow:0 10px 24px #0008}
+#error{color:#ff8a8a;font-weight:700}
+#error:empty{display:none}
+.nota{font-size:16px;color:#c9c4b6}
+.abierto{font-weight:700;font-size:18px}
+.abierto::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:50%;background:var(--amarillo)}
+.abierto.no::before{background:var(--rojo)}
+
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:19px}
+caption{text-align:left;font-size:16px;color:var(--amarillo);padding-bottom:6px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #f7f3e833}
+th:last-child,td:last-child{text-align:right}
+tr.vos{background:#ffc71f;color:#120c00;font-weight:700}
+.fila{display:flex;flex-wrap:wrap;gap:10px}
+#horarios>*{max-width:600px;margin-left:auto;margin-right:auto}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;list-style:none;padding:0;margin-top:16px;margin-bottom:20px;text-align:center;font-size:16px;font-weight:700}
+.semana li{padding:8px 0;border:2px solid #17120a44;border-radius:6px;opacity:.75}
+.semana li.si{background:#17120a;color:var(--amarillo);opacity:1}
+.semana li.hoy{outline:3px solid var(--rojo);outline-offset:1px}
+dl{margin-top:0;margin-bottom:0}
+dt{font:400 21px Pincel,Barlow,sans-serif;color:var(--rojo);margin-top:14px}
+dd{margin:0;font-size:19px;font-weight:600}
+dd a{display:inline-block;padding:8px 0}
+footer{display:grid;justify-items:center;gap:10px;padding:32px 22px 90px;text-align:center;font-size:16px}
+.flota{position:fixed;z-index:15;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:13px 24px;border-radius:40px;background:var(--amarillo);color:#120c00;font:400 22px/1 Pincel,Barlow,sans-serif;text-decoration:none;box-shadow:0 6px 18px #000a}
+
+/* compu y celular acostado: el juego se arma en dos columnas */
+@media (min-width:820px) and (min-height:600px),(orientation:landscape) and (max-height:599px){
+  #juego{display:grid;grid-template-columns:minmax(330px,38%) 1fr;grid-template-rows:auto auto auto auto auto 1fr;column-gap:24px;padding:calc(var(--cinta) + 14px) max(18px,calc(50% - 640px)) 14px}
+  .cancha{grid-column:2;grid-row:1/-1;margin:0}
+  .cab,.menu,#lista,.mando,.record{grid-column:1}
+  .cab h1{font-size:clamp(22px,3vw,40px)}
+  .menu{display:flex;flex-wrap:wrap;gap:2px 16px;font-weight:600;padding:6px 0}
+  .menu a{padding:6px 0;color:var(--tiza)}
+  #lista{grid-template-columns:1fr 1fr;align-self:start;padding:8px 0}
+  #lista li{order:0}
+  .mando{align-self:start}
+  .record{text-align:left;padding-top:10px}
+}
+@media (orientation:landscape) and (max-height:599px){
+  #juego{min-height:360px;height:100svh;grid-template-columns:minmax(300px,44%) 1fr;column-gap:10px;padding:var(--cinta) 8px 4px}
+  .cab{min-height:52px}.cab .logo{width:48px;height:48px}.cab h1{font-size:18px}
+  .menu,.record{display:none}
+  #lista{grid-template-columns:repeat(4,1fr);padding:2px 0}
+  .mando{padding-top:4px}
+  #mando .grande{min-height:48px;font-size:24px}
+  #final .boton{min-height:40px}
+  #fin-txt{font-size:18px}
+}
+@media (min-width:820px){
+  section:not(#juego){padding:80px 32px}
+  .hoja{grid-template-columns:1fr 1fr;align-items:center;gap:48px}
+  form{grid-template-columns:1.1fr 1fr;gap:44px}
+  .comanda{position:sticky;top:48px;align-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  #grito.ya{opacity:1}
+}
+@media (min-width:1100px) and (min-height:760px){
+  #juego #lista li>*{min-height:42px;font-size:19px}
+  #juego .menu{font-size:19px;padding:12px 0}
+  #mando .grande{min-height:72px;font-size:36px}
+  .record{font-size:18px}
+}
+</style>
+</head>
+<body>
+<p class="cinta">Muestra de Abrimos. No es la página oficial.</p>
+
+<main>
+<section id="juego" aria-labelledby="t-juego">
+  <div class="cab">
+    <img class="logo" src="a/logo.webp" width="56" height="56" alt="De Cavros Burgers">
+    <h1 id="t-juego">Armá la última del año: <b>8 pisos</b></h1>
+    <button type="button" id="sonido" class="sonido" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5q2.6 3.5 0 7M18.6 6q4.4 6 0 12"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+  </div>
+  <nav class="menu" aria-label="Secciones"><a href="#ultima">La del año</a><a href="#pedido">Pedir</a><a href="#cavrones">Cavrones</a><a href="#horarios">Horarios</a></nav>
+  <ol id="lista" aria-label="Ingredientes, de abajo hacia arriba"></ol>
+  <div class="cancha">
+    <canvas id="torre" role="img" aria-label="La torre: el ingrediente va y viene. Tocá o apretá espacio para soltarlo."></canvas>
+    <p class="cuenta" aria-hidden="true"><b id="pisos">0</b> <span id="pisos-txt">pisos</span></p>
+    <p id="grito" role="status" aria-live="polite"></p>
+    <div class="nivel" id="nivel" aria-hidden="true"><span>Equilibrio</span><i><b></b></i></div>
+  </div>
+  <div class="mando" id="mando">
+    <button type="button" id="soltar" class="boton grande">¡Soltalo!</button>
+    <button type="button" id="sinjugar" class="boton linea">Pedir sin jugar</button>
+  </div>
+  <div class="mando" id="final" hidden>
+    <p id="fin-txt"></p>
+    <button type="button" id="pedir-esta" class="boton grande">Pedir esta</button>
+    <button type="button" id="seguir" class="boton linea">Seguir armando</button>
+    <button type="button" id="mandar" class="boton linea">Mandar mi récord</button>
+  </div>
+  <p class="record">Tu récord: <b id="record">0</b> pisos</p>
+</section>
+
+<section id="ultima" class="papel" aria-labelledby="t-ultima">
+  <div class="hoja">
+    <figure><img src="a/entera.webp" width="541" height="653" loading="lazy" alt="Hamburguesa con doble carne, queso, huevo, tocino, cebolla crispy y salsa dorada"><figcaption>Foto de ejemplo</figcaption></figure>
+    <div>
+      <p class="sello">Edición limitada</p>
+      <h2 id="t-ultima">La última del año</h2>
+      <ul class="ingredientes">
+        <li>Pan de papa</li><li>Doble carne de 130 g</li><li>Doble queso tybo</li><li>Huevo</li><li>Tocino caramelizado con miel</li><li>Cebolla crispy</li><li>Salsa mostaza dorada: mayo, miel y mostaza</li>
+      </ul>
+      <p class="precio">Precio del folleto</p>
+      <button type="button" class="boton grande rojo" data-suma="burger">Sumar al pedido</button>
+    </div>
+  </div>
+</section>
+
+<section id="pedido" aria-labelledby="t-pedido">
+  <h2 id="t-pedido">Hacé tu pedido</h2>
+  <form id="form" novalidate>
+    <div class="campos">
+      <fieldset class="items"><legend>Qué querés</legend>
+        <div class="item" data-item="burger"><p><b>La última del año</b><span>Precio del folleto</span></p><div class="cant"><button type="button" data-menos aria-label="Una hamburguesa menos">−</button><output>0</output><button type="button" data-mas aria-label="Una hamburguesa más">+</button></div></div>
+        <div class="item" data-item="pancho"><p><b>Superpancho</b><span>Precio del folleto</span></p><div class="cant"><button type="button" data-menos aria-label="Un superpancho menos">−</button><output>0</output><button type="button" data-mas aria-label="Un superpancho más">+</button></div></div>
+        <div class="item" data-item="patitas"><p><b>Patitas de pollo</b><span>Precio del folleto</span></p><div class="cant"><button type="button" data-menos aria-label="Una porción de patitas menos">−</button><output>0</output><button type="button" data-mas aria-label="Una porción de patitas más">+</button></div></div>
+      </fieldset>
+      <fieldset class="sin"><legend>La hamburguesa, sin…</legend>
+        <label><input type="checkbox" name="sin" value="huevo"> huevo</label><label><input type="checkbox" name="sin" value="tocino"> tocino</label><label><input type="checkbox" name="sin" value="cebolla crispy"> cebolla</label><label><input type="checkbox" name="sin" value="salsa"> salsa</label>
+      </fieldset>
+      <label class="campo">¿Algo más para aclarar?<input type="text" name="nota" maxlength="140" autocomplete="off" placeholder="Ej.: el pancho sin aderezo"></label>
+      <fieldset class="dos"><legend>Cómo lo recibís</legend><label><input type="radio" name="entrega" value="Envío" checked> Envío</label><label><input type="radio" name="entrega" value="Retiro"> Lo retiro</label></fieldset>
+      <label class="campo" id="c-barrio">Barrio y referencia<input type="text" name="barrio" maxlength="120" autocomplete="street-address" placeholder="Barrio, calle, portón…"></label>
+      <label class="campo">Hora (desde las 20)<input type="time" name="hora" min="20:00"><small>Si la dejás vacía: lo antes posible.</small></label>
+      <label class="campo">Tu nombre<input type="text" name="nombre" maxlength="40" autocomplete="given-name"></label>
+      <fieldset class="dos"><legend>Cómo pagás</legend><label><input type="radio" name="pago" value="Efectivo" checked> Efectivo</label><label><input type="radio" name="pago" value="Transferencia"> Transferencia</label></fieldset>
+    </div>
+    <div class="comanda">
+      <p class="abierto" data-abierto></p>
+      <h3>Así le llega a De Cavros</h3>
+      <pre id="ticket" tabindex="0"></pre>
+      <p id="error" role="alert"></p>
+      <button type="submit" class="boton grande">Mandar por WhatsApp</button>
+      <button type="button" id="copiar" class="boton linea">Copiar el pedido</button>
+      <button type="button" id="vaciar" class="boton texto">Borrar todo</button>
+      <p class="nota">En esta muestra WhatsApp se abre sin número: no le llega a nadie.</p>
+    </div>
+  </form>
+</section>
+
+<section id="cavrones" aria-labelledby="t-cav">
+  <h2 id="t-cav">Los cavrones</h2>
+  <p>¿Quién arma la torre más alta?</p>
+  <table><caption>Tabla de ejemplo</caption><thead><tr><th scope="col">Puesto</th><th scope="col">Quién</th><th scope="col">Pisos</th></tr></thead><tbody id="tabla"></tbody></table>
+  <div class="fila"><button type="button" class="boton grande" id="otra">Jugar otra</button><button type="button" class="boton linea" id="mandar2">Mandar mi récord</button></div>
+</section>
+
+<section id="horarios" class="papel" aria-labelledby="t-hor">
+  <h2 id="t-hor">Cuándo y dónde</h2>
+  <p class="abierto" data-abierto></p>
+  <ul class="semana" id="semana"></ul>
+  <dl>
+    <dt>Zona</dt><dd>Rosario, zona oeste</dd>
+    <dt>Pedidos</dt><dd>Por WhatsApp: 341 359-2717</dd>
+    <dt>Instagram</dt><dd><a href="https://www.instagram.com/decavros.ok/" target="_blank" rel="noopener">@decavros.ok</a></dd>
+  </dl>
+</section>
+</main>
+
+<footer><img src="a/logo.webp" width="72" height="72" alt="" loading="lazy"><p>Muestra hecha por Abrimos. No es la página oficial. Fotos de ejemplo.</p></footer>
+<a class="flota" id="flota" href="#pedido" hidden>Pedir</a>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const guarda = (k, v) => { try { localStorage.setItem(k, v); } catch { } }, lee = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.toggle("quieto", quieto);
+
+/* ---------- la torre ---------- */
+// w: ancho · sy: aplastado · cae: cuánto baja la foto del punto de apoyo · sube: cuánto crece la torre
+const CAPAS = {
+  base: { w: 270, sy: 1, cae: 0, sube: 70 }, carne: { w: 262, sy: 1, cae: 30, sube: 32 },
+  queso: { w: 254, sy: 1, cae: 40, sube: 19 }, queso2: { w: 254, sy: 1, cae: 34, sube: 19 },
+  huevo: { w: 230, sy: 1, cae: 26, sube: 14 }, tocino: { w: 248, sy: 1, cae: 24, sube: 15 },
+  crispy: { w: 232, sy: .92, cae: 22, sube: 38 }, salsa: { w: 222, sy: .8, cae: 40, sube: 9 },
+  tapa: { w: 262, sy: 1, cae: 16, sube: 80 } };
+const ORDEN = [["carne", "Carne"], ["queso", "Tybo"], ["carne", "Carne"], ["queso2", "Tybo"], ["huevo", "Huevo"], ["tocino", "Tocino"], ["crispy", "Crispy"], ["salsa", "Salsa"]];
+const cv = $("#torre"), cx = cv.getContext && cv.getContext("2d");
+const IMG = {}, SOMBRA = {};
+let papel;
+const carga = src => new Promise(o => { const i = new Image(); i.onload = () => o(i); i.onerror = () => o(null); i.src = src; });
+let W = 0, H = 0, E = 1, piso = 0; // tamaño del lienzo, escala y altura del mostrador en pantalla
+let pila = [], sobras = [], gotas = [], cae = null, fase = "carga", pisos = 0, lean = 0, wob = 0, wobV = 0, fase0 = -1.15, camY = 0, zoom = 1, golpe = 0, espera = 0, libre = false, record = +lee("cavros_record") || 0, tCae = 0;
+
+const alto = k => CAPAS[k].w * IMG[k].height / IMG[k].width * CAPAS[k].sy;
+const nivel = () => pila.reduce((s, c) => s + CAPAS[c.k].sube, 0);
+const inclina = () => wob + lean * .055;
+const proxima = () => ORDEN[pisos % ORDEN.length][0];
+const velocidad = () => pisos < 3 ? 1.55 + pisos * .12 : Math.min(3.7, 2.05 + (pisos - 3) * .13);
+const amplitud = () => Math.max(60, Math.min(122, W / E / 2 - CAPAS[proxima()].w / 2 + 16));
+const colgadoX = () => objetivoX() * .8 + Math.sin(fase0) * amplitud(); // el gancho acompaña a la torre: siempre se puede errar para los dos lados
+const colgadoY = () => camY + piso / E - 66 - alto(proxima());
+const objetivoX = () => { const c = pila[pila.length - 1]; return c.x + inclina() * (nivel() - CAPAS[c.k].sube); };
+
+function sombraDe(img) { // silueta borrosa: achicar y agrandar
+  const c = document.createElement("canvas"); c.width = 48; c.height = Math.max(8, Math.round(48 * img.height / img.width));
+  const g = c.getContext("2d"); g.drawImage(img, 2, 1, 44, c.height - 2); g.globalCompositeOperation = "source-in"; g.fillStyle = "#1a0900"; g.fillRect(0, 0, c.width, c.height); return c;
+}
+function medir() {
+  const r = cv.getBoundingClientRect(), d = Math.min(1.75, devicePixelRatio || 1);
+  if (!r.width) return;
+  W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); cx.setTransform(d, 0, 0, d, 0, 0);
+  E = Math.min(W / 350, H / 410, 1.7); piso = H - 24 * E; dibuja();
+}
+
+/* ---------- sonido ---------- */
+let conSonido = lee("cavros_sonido") !== "no", audio, buf = {};
+async function prepararSonido() {
+  if (audio || !window.AudioContext) return;
+  audio = new AudioContext();
+  for (const n of ["cae", "golpe", "derrumbe"]) try { buf[n] = await audio.decodeAudioData(await (await fetch(`a/${n}.mp3`)).arrayBuffer()); } catch { }
+}
+function suena(n, vol = 1, tono = 1) {
+  dispatchEvent(new CustomEvent("torre:son", { detail: n }));
+  if (!conSonido || !audio || !buf[n]) return;
+  const s = audio.createBufferSource(), g = audio.createGain(); s.buffer = buf[n]; s.playbackRate.value = tono; g.gain.value = vol; s.connect(g).connect(audio.destination); s.start();
+}
+
+/* ---------- jugar ---------- */
+function grita(t) { const g = $("#grito"); g.textContent = t; g.classList.remove("ya"); void g.offsetWidth; g.classList.add("ya"); }
+function marca() {
+  $("#pisos").textContent = pisos; $("#pisos-txt").textContent = pisos === 1 ? "piso" : "pisos";
+  $$("#lista li").forEach((li, i) => { li.className = i < pisos || libre ? "ya" : i === pisos ? "toca" : ""; });
+  if (libre) $$("#lista li").forEach((li, i) => { li.className = i === pisos % 8 ? "toca" : ""; });
+  $("#nivel b").style.transform = `translateX(${Math.max(-1, Math.min(1, lean)) * 43}px)`;
+}
+function anotar() {
+  if (pisos > record) { record = pisos; guarda("cavros_record", record); }
+  $("#record").textContent = record; tabla();
+}
+function reinicia() {
+  pila = [{ k: "base", x: 0, izq: 0, der: 0 }]; sobras = []; gotas = []; cae = null; pisos = 0; lean = 0; wob = 0; wobV = 0; libre = false; fase = "juega"; fase0 = -1.15; camY = 0; zoom = 1; golpe = 0;
+  $("#t-juego").innerHTML = "Armá la última del año: <b>8 pisos</b>";
+  $("#mando").hidden = false; $("#final").hidden = true; marca();
+}
+function soltar() {
+  if (fase !== "juega" || espera > 0) return;
+  prepararSonido().then(() => audio && audio.resume());
+  if (quieto) return apoya(proxima(), objetivoX(), true);
+  cae = { k: proxima(), x: colgadoX(), y: colgadoY(), v: 0, rot: Math.cos(fase0) * .06 }; fase = "cae"; suena("cae", .7);
+}
+function salpica(x, y, n, color) {
+  if (quieto) return;
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI, v = 90 + Math.random() * 210; gotas.push({ x: x + Math.cos(a) * 90 * Math.random() * (i % 2 ? 1 : 1.4), y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .8, r: 1.4 + Math.random() * 3, t: .5 + Math.random() * .4, color: color || ["#ffd45a", "#f2a516", "#fff1b8", "#c96a12"][i % 4] }); }
+}
+function apoya(k, x, tapa) {
+  const c = CAPAS[k], L = nivel(), ang = inclina(), top = pila[pila.length - 1];
+  let off = x - objetivoX();
+  if (pisos < 3) off *= .55; // las primeras tres perdonan
+  cae = null; fase = "juega";
+  if (k !== "tapa" && Math.abs(off) > c.w * .58) { // le erró
+    sobras.push({ k, x: objetivoX() + off, y: L, vx: Math.sign(off) * 90, vy: 80, a: 0, va: Math.sign(off) * 4, desde: 0, hasta: 1 });
+    suena("golpe", .5, .8);
+    if (pisos < 3) return grita("¡Se te fue!");
+    lean += Math.sign(off) * .5; wobV += Math.sign(off) * .25; marca();
+    return Math.abs(lean) >= 1 ? derrumbe() : grita("¡Cuidado!");
+  }
+  const justo = Math.abs(off) <= 15;
+  let izq = 0, der = 0, dentro = off;
+  if (k === "tapa") dentro = 0;
+  else if (justo) { dentro = off * .2; lean *= .72; }
+  else { // lo que sobra se corta y se desliza
+    const corte = Math.min((Math.abs(off) - 15) * .5, c.w * .2) / c.w;
+    if (corte > .025) {
+      if (off > 0) der = corte; else izq = corte;
+      sobras.push({ k, x: objetivoX() + off, y: L - c.cae, vx: Math.sign(off) * 55, vy: 10, a: 0, va: Math.sign(off) * 2.2, desde: off > 0 ? 1 - corte : 0, hasta: off > 0 ? 1 : corte });
+    }
+    dentro = off * .82;
+    lean += off / (pisos < 3 ? 330 : 165); wobV += off * .0022;
+  }
+  const xx = objetivoX() + dentro - ang * L;
+  pila.push({ k, x: xx, izq, der, apl: quieto ? 0 : 1 });
+  golpe = justo ? 1 : .5; espera = .16;
+  suena("golpe", justo ? 1 : .75, k === "salsa" ? 1.25 : .9 + Math.random() * .2);
+  if (navigator.vibrate) try { navigator.vibrate(justo ? 22 : 10); } catch { }
+  salpica(xx + ang * L, L, justo ? 22 : 7);
+  if (k === "tapa") return gana();
+  pisos++; marca(); anotar();
+  if (Math.abs(lean) >= 1 || Math.abs(xx) > 112) return derrumbe();
+  grita(justo ? (pisos % 3 ? "¡Al centro!" : "¡Jugoso!") : Math.abs(lean) > .65 ? "¡Se mueve!" : "Corrida");
+  dispatchEvent(new CustomEvent("torre:piso", { detail: { justo, pisos } }));
+  if (pisos === 8 && !libre) { if (quieto) return apoya("tapa", objetivoX(), true); fase = "tapa"; espera = .55; }
+}
+function gana() {
+  fase = "ganado"; $("#mando").hidden = true; $("#final").hidden = false;
+  $("#fin-txt").textContent = "¡Armaste la última del año!"; $("#seguir").textContent = "Seguir armando"; $("#pedir-esta").hidden = false;
+  grita("¡Salió!"); dispatchEvent(new Event("torre:gano")); medir();
+}
+function derrumbe() {
+  const s = Math.sign(lean) || Math.sign(pila[pila.length - 1].x) || 1, ang = inclina();
+  let L = 0;
+  pila = pila.map((c, i) => { const y = L; L += CAPAS[c.k].sube; return { ...c, x: c.x + ang * y, y, vx: i ? s * (14 + i * 17 * (.6 + Math.random() * .7)) * (Math.random() < .12 ? -.5 : 1) : 0, vy: i ? Math.random() * 110 : 0, a: 0, va: i ? s * (.4 + Math.random() * 2.6) : 0, suelo: i ? Math.random() * 22 : 0 }; });
+  fase = "derrumbe"; tCae = 0; lean = s; suena("derrumbe", 1); grita("¡Se vino abajo!"); dispatchEvent(new Event("torre:perdio"));
+  if (quieto) finCaida();
+}
+function finCaida() {
+  fase = "perdido"; $("#mando").hidden = true; $("#final").hidden = false; $("#pedir-esta").hidden = false;
+  $("#fin-txt").textContent = `Se cayó con ${pisos} ${pisos === 1 ? "piso" : "pisos"}.`; $("#seguir").textContent = "Jugar otra"; medir();
+}
+function seguir() {
+  if (fase === "ganado") { // modo libre: se saca la tapa y se sigue
+    pila.pop(); libre = true; fase = "juega"; espera = .25; fase0 = -1.15;
+    $("#t-juego").innerHTML = "¿Hasta dónde llegás, <b>cavrón?</b>"; $("#mando").hidden = false; $("#final").hidden = true; marca(); medir();
+  } else { reinicia(); medir(); }
+  $("#soltar").focus({ preventScroll: true });
+}
+function armarEntera() {
+  reinicia(); [...ORDEN.map(o => o[0]), "tapa"].forEach(k => pila.push({ k, x: 0, izq: 0, der: 0 }));
+  pisos = 8; marca(); pisos = 8; fase = "ganado"; $("#mando").hidden = true; $("#final").hidden = false; $("#fin-txt").textContent = "La última del año, entera."; $("#seguir").textContent = "Jugar otra"; medir();
+}
+
+/* ---------- cuadro ---------- */
+function paso(dt) {
+  if (espera > 0) espera -= dt;
+  golpe = Math.max(0, golpe - dt * 4);
+  wobV += (-wob * 42 - wobV * 2.6) * dt; wob += wobV * dt;
+  if (fase === "juega" && Math.abs(lean) > .55) wob += Math.sin(performance.now() / 190) * (Math.abs(lean) - .55) * .0009;
+  pila.forEach(c => c.apl && (c.apl = Math.max(0, c.apl - dt * 4.5)));
+  if (fase === "juega" && !quieto) fase0 += velocidad() * dt;
+  if (fase === "tapa" && espera <= 0) { cae = { k: "tapa", x: objetivoX(), y: camY + piso / E, v: 0, rot: 0 }; fase = "cae"; suena("cae", .7, .8); }
+  if (fase === "cae" && cae) {
+    cae.v += 2500 * dt; cae.y -= cae.v * dt; cae.rot *= 1 - dt * 5;
+    if (cae.y <= nivel() - CAPAS[cae.k].cae) apoya(cae.k, cae.x);
+  }
+  if (fase === "derrumbe") {
+    tCae += dt;
+    pila.forEach(c => { if (!c.vx && !c.vy && !c.va) return; c.vy -= 1500 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.va * dt;
+      if (c.y < c.suelo) { c.y = c.suelo; c.vy = c.vy < -120 ? -c.vy * .24 : 0; c.vx *= .72; c.va *= .55; }
+      const m = W / E / 2 - 20; if (Math.abs(c.x) > m) { c.x = Math.sign(c.x) * m; c.vx *= -.3; } });
+    if (tCae > 2) finCaida();
+  }
+  sobras.forEach(s => { s.vy -= 1100 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.a += s.va * dt; });
+  sobras = sobras.filter(s => s.y > camY - 260);
+  gotas.forEach(g => { g.vy -= 900 * dt; g.x += g.vx * dt; g.y += g.vy * dt; g.t -= dt; }); gotas = gotas.filter(g => g.t > 0);
+  // cámara
+  const L = nivel(), visible = piso / E;
+  let meta = 0, z = 1;
+  if (fase === "ganado") { const total = L + 40; z = Math.min(1, (piso - 40) / (total * E)); }
+  else if (fase === "derrumbe" || fase === "perdido") z = .86;
+  else meta = Math.max(0, L - Math.max(70, visible - 250));
+  const k = quieto ? 1 : 1 - Math.exp(-dt * 6);
+  camY += (meta - camY) * k; zoom += (z - zoom) * k;
+}
+const SX = x => W / 2 + x * E * zoom, SY = y => piso - (y - camY) * E * zoom;
+function pone(k, x, y, ang = 0, desde = 0, hasta = 1, apl = 0, conSombra = false) {
+  const im = IMG[k], e = E * zoom, w = CAPAS[k].w * e, h = alto(k) * e, ax = 1 + apl * .07, ay = 1 - apl * .13;
+  cx.save(); cx.translate(SX(x), SY(y)); // apoyo: abajo, al centro
+  cx.translate(0, -h / 2); cx.rotate(ang); cx.translate(0, h / 2); cx.scale(ax, ay);
+  if (desde > 0 || hasta < 1) { // borde arrancado
+    const a = -w / 2 + desde * w, b = -w / 2 + hasta * w, n = 7; cx.beginPath(); cx.moveTo(a, -h - 4);
+    cx.lineTo(b, -h - 4); for (let i = 0; i <= n; i++) cx.lineTo(b + (hasta < 1 ? Math.sin(i * 2.7 + w) * 5 * e : 4), -h + h * i / n);
+    for (let i = n; i >= 0; i--) cx.lineTo(a + (desde > 0 ? Math.sin(i * 3.1) * 5 * e : -4), -h + h * i / n); cx.closePath(); cx.clip();
+  }
+  if (conSombra) { cx.globalAlpha = .62; cx.drawImage(SOMBRA[k], -w * .52, -h + 9 * e, w * 1.04, h * 1.04); cx.globalAlpha = 1; }
+  cx.drawImage(im, -w / 2, -h, w, h);
+  cx.restore();
+}
+function pintaMostrador(cx) {
+  const e = E * zoom, y = SY(16);
+  cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
+  if (y > H + 80) return;
+  const g = cx.createRadialGradient(W / 2, y - 80 * e, 10, W / 2, y - 80 * e, 300 * e); g.addColorStop(0, "#33220f"); g.addColorStop(.55, "#140d06"); g.addColorStop(1, "#000");
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  cx.save(); cx.beginPath(); // papel manteca
+  [[-168, 40], [-20, 52], [160, 36], [196, -18], [70, -34], [-186, -22]].forEach(([x, yy], i) => cx[i ? "lineTo" : "moveTo"](SX(x), SY(yy))); cx.closePath();
+  cx.fillStyle = "#e6d8b6"; cx.fill();
+  if (papel) { cx.clip(); cx.globalAlpha = .9; cx.drawImage(papel, SX(-200), SY(90), 400 * e, 400 * e); cx.globalAlpha = 1; const s = cx.createRadialGradient(W / 2, y, 20 * e, W / 2, y, 200 * e); s.addColorStop(0, "#0000"); s.addColorStop(1, "#0009"); cx.fillStyle = s; cx.fillRect(0, SY(90), W, 200 * e); }
+  cx.restore();
+  cx.save(); cx.translate(SX(pila[0] ? pila[0].x : 0), SY(8)); cx.scale(1, .14); const sm = cx.createRadialGradient(0, 0, 60 * e, 0, 0, 160 * e); sm.addColorStop(0, "#1a0b00cc"); sm.addColorStop(1, "#1a0b0000"); cx.fillStyle = sm; cx.beginPath(); cx.arc(0, 0, 160 * e, 0, 7); cx.fill(); cx.restore();
+}
+const fondo = document.createElement("canvas"); let clave = "";
+function mostrador() {
+  const k = [cv.width, cv.height, camY.toFixed(1), zoom.toFixed(3), pila[0]?.x.toFixed(0)].join();
+  if (k !== clave) { clave = k; fondo.width = cv.width; fondo.height = cv.height; const g = fondo.getContext("2d"); g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); pintaMostrador(g); }
+  cx.drawImage(fondo, 0, 0, W, H);
+}
+function gancho() {
+  const k = proxima(), e = E, x = colgadoX(), y = colgadoY(), h = alto(k), arriba = y + h + 26, X = SX(x), Y = SY(arriba), w = CAPAS[k].w * e, inc = Math.cos(fase0) * .06;
+  // riel y cadena
+  cx.strokeStyle = "#77736a"; cx.lineWidth = 5 * e; cx.beginPath(); cx.moveTo(0, 6); cx.lineTo(W, 6); cx.stroke();
+  cx.strokeStyle = "#b9b4a6"; cx.lineWidth = 2.5 * e; cx.setLineDash([7 * e, 3 * e]); cx.beginPath(); cx.moveTo(X - inc * 260 * e, 6); cx.lineTo(X, Y); cx.stroke(); cx.setLineDash([]);
+  cx.lineWidth = 1.6 * e; cx.strokeStyle = "#d8d2c0"; cx.beginPath(); cx.moveTo(SX(x) - w * .36, SY(y + h * .55)); cx.lineTo(X, Y); cx.lineTo(SX(x) + w * .36, SY(y + h * .55)); cx.stroke();
+  cx.lineWidth = 4 * e; cx.lineCap = "round"; cx.beginPath(); cx.arc(X, Y - 2 * e, 7 * e, -1.6, 2.4); cx.stroke(); cx.lineCap = "butt";
+  // dónde va a caer
+  const tx = SX(objetivoX()), ty = SY(nivel() + 4); cx.setLineDash([3, 7]); cx.strokeStyle = "#fff5"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(tx, SY(y - 8)); cx.lineTo(tx, ty); cx.stroke(); cx.setLineDash([]);
+  cx.fillStyle = "#ffc71f"; cx.beginPath(); cx.moveTo(SX(x) - 7, SY(y - 6)); cx.lineTo(SX(x) + 7, SY(y - 6)); cx.lineTo(SX(x), SY(y - 6) + 10); cx.fill();
+  pone(k, x, y, inc);
+}
+function dibuja() {
+  if (!cx || !pila.length) return;
+  cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
+  cx.save();
+  if (golpe > 0 && !quieto) cx.translate(0, Math.sin(golpe * 22) * golpe * 5);
+  mostrador();
+  if (fase === "derrumbe" || fase === "perdido") pila.forEach((c, i) => pone(c.k, c.x, c.y - (i ? CAPAS[c.k].cae * .5 : 0), c.a, c.izq, 1 - c.der, 0, i > 0));
+  else {
+    let L = 0; const ang = inclina();
+    pila.forEach((c, i) => { const d = CAPAS[c.k]; if (SY(L + 200) < H) pone(c.k, c.x + ang * L, L - d.cae, ang * .5, c.izq, 1 - c.der, c.apl || 0, i > 0); L += d.sube; });
+    // queso que sigue goteando
+    const q = pila[pila.length - 1];
+    if (q.k.startsWith("queso") && !quieto) { const t = performance.now() / 1000 % 1.6, x = q.x + ang * L - 70, y = L - 62 - (t > 1 ? (t - 1) ** 2 * 260 : 0); cx.fillStyle = "#f4d27a"; cx.beginPath(); cx.ellipse(SX(x), SY(y - Math.min(t, 1) * 8), 3.4 * E, (3.4 + Math.min(t, 1) * 4) * E, 0, 0, 7); cx.fill(); cx.fillStyle = "#fff8"; cx.fillRect(SX(x) - 1.5, SY(y - Math.min(t, 1) * 8) - 3, 2, 3); }
+    if (fase === "juega" && !quieto && espera <= 0) gancho();
+    if (cae) pone(cae.k, cae.x, cae.y, cae.rot);
+  }
+  sobras.forEach(s => pone(s.k, s.x, s.y, s.a, s.desde, s.hasta));
+  gotas.forEach(g => { cx.globalAlpha = Math.min(1, g.t * 3); cx.fillStyle = g.color; cx.beginPath(); cx.arc(SX(g.x), SY(g.y), g.r * E, 0, 7); cx.fill(); }); cx.globalAlpha = 1;
+  cx.restore();
+}
+let antes = 0, seVe = true;
+function cuadro(t) {
+  const dt = Math.min(.034, (t - antes) / 1000 || .016); antes = t;
+  if (seVe && pila.length) { paso(dt); dibuja(); }
+  requestAnimationFrame(cuadro);
+}
+
+/* ---------- controles ---------- */
+$("#lista").innerHTML = ORDEN.map(o => quieto ? `<li><button type="button">${o[1]}</button></li>` : `<li><span>${o[1]}</span></li>`).join("");
+if (quieto) { $("#lista").addEventListener("click", () => soltar()); $("#soltar").textContent = "Sumar piso"; cv.setAttribute("aria-label", "La torre: tocá la lista o el botón para sumar cada ingrediente."); }
+$("#soltar").addEventListener("pointerdown", e => { if (e.button === 0) soltar(); });
+$("#soltar").addEventListener("click", e => { if (!e.detail) soltar(); }); // teclado
+$(".cancha").addEventListener("pointerdown", e => { if (e.button === 0) soltar(); });
+addEventListener("keydown", e => {
+  if ((e.code !== "Space" && e.key !== "Enter") || fase !== "juega" || e.repeat) return;
+  const a = document.activeElement;
+  if ((a === document.body || a === null) && scrollY < innerHeight * .4) { e.preventDefault(); soltar(); }
+});
+$("#seguir").onclick = seguir;
+$("#sinjugar").onclick = () => { armarEntera(); $("#ultima").scrollIntoView(); };
+$("#otra").onclick = () => { reinicia(); medir(); $("#juego").scrollIntoView(); $("#soltar").focus({ preventScroll: true }); };
+function mandarRecord() {
+  const t = `Armé una torre de ${record} ${record === 1 ? "piso" : "pisos"} en la muestra de De Cavros Burgers. ¿Me ganás, cavrón?`;
+  window.open("https://wa.me/?text=" + encodeURIComponent(t + (location.protocol.startsWith("http") ? "\n" + location.href.split("#")[0] : "")), "_blank", "noopener");
+}
+$("#mandar").onclick = mandarRecord; $("#mandar2").onclick = mandarRecord;
+const son = $("#sonido"); son.setAttribute("aria-pressed", conSonido);
+son.onclick = () => { conSonido = !conSonido; son.setAttribute("aria-pressed", conSonido); guarda("cavros_sonido", conSonido ? "si" : "no"); if (conSonido) prepararSonido(); };
+
+function tabla() {
+  const t = [["Cavrón rojo", 17], ["Cavrón amarillo", 13], ["Cavrón tiza", 9]];
+  if (record) t.push(["Vos", record, 1]);
+  t.sort((a, b) => b[1] - a[1]);
+  $("#tabla").innerHTML = t.map((f, i) => `<tr${f[2] ? ' class="vos"' : ""}><td>${i + 1}</td><td>${f[0]}</td><td>${f[1]}</td></tr>`).join("");
+}
+
+/* ---------- horarios (hora de Argentina) ---------- */
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], abre = d => d === 0 || d >= 3;
+function ahora() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { d: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), h: +p.hour };
+}
+function horarios() {
+  const { d, h } = ahora(); let t, si = false;
+  if (abre(d) && h >= 20) { t = "Abierto: hoy desde las 20."; si = true; }
+  else if (abre(d)) t = "Hoy abrimos a las 20.";
+  else { let n = 1; while (!abre((d + n) % 7)) n++; t = `Hoy está cerrado. Abre ${n === 1 ? "mañana " : "el "}${DIAS[(d + n) % 7]} desde las 20.`; }
+  $$("[data-abierto]").forEach(e => { e.textContent = t; e.classList.toggle("no", !si); });
+  $("#semana").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<li class="${abre(i) ? "si" : ""}${i === d ? " hoy" : ""}" title="${DIAS[i]}: ${abre(i) ? "desde las 20" : "cerrado"}"><span aria-hidden="true">${["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"][i]}</span></li>`).join("");
+  $("#semana").setAttribute("aria-label", "Abre de miércoles a domingo desde las 20");
+}
+
+/* ---------- el pedido ---------- */
+const form = $("#form"), cant = { burger: 0, pancho: 0, patitas: 0 };
+const NOMBRE = { burger: ["La última del año", "La última del año"], pancho: ["superpancho", "superpanchos"], patitas: ["porción de patitas de pollo", "porciones de patitas de pollo"] };
+function cuando() {
+  const { d } = ahora(); if (abre(d)) return "Hoy"; let n = 1; while (!abre((d + n) % 7)) n++; return "El " + DIAS[(d + n) % 7];
+}
+function datos() { const f = new FormData(form), g = n => (f.get(n) || "").toString().trim().replace(/\s+/g, " "); return { nota: g("nota"), barrio: g("barrio"), hora: g("hora"), nombre: g("nombre"), entrega: g("entrega"), pago: g("pago"), sin: f.getAll("sin") }; }
+function texto() {
+  const d = datos(), items = Object.entries(cant).filter(([, n]) => n);
+  const l = ["Hola De Cavros, quiero pedir:"];
+  if (!items.length) l.push("• (todavía nada)");
+  items.forEach(([k, n]) => l.push(`• ${n} × ${NOMBRE[k][n > 1 ? 1 : 0]}${k === "burger" && d.sin.length ? ` (sin ${d.sin.join(", sin ")})` : ""}`));
+  if (d.nota) l.push("Aclaración: " + d.nota);
+  l.push("", d.entrega === "Envío" ? `Envío a: ${d.barrio || "…"}` : "Lo paso a retirar", `Para: ${cuando().toLowerCase()}, ${d.hora ? "a las " + d.hora : "lo antes posible"}`, `Nombre: ${d.nombre || "…"}`, `Pago: ${d.pago.toLowerCase()}`, "Precios: los del folleto.");
+  return l.join("\n");
+}
+function pinta() {
+  $$(".item").forEach(i => i.querySelector("output").textContent = cant[i.dataset.item]);
+  $("#c-barrio").hidden = datos().entrega !== "Envío";
+  $("#ticket").textContent = texto(); $("#error").textContent = "";
+  guarda("cavros_pedido", JSON.stringify({ cant, ...datos() }));
+}
+function recupera() {
+  let g; try { g = JSON.parse(lee("cavros_pedido")); } catch { } if (!g) return;
+  for (const k in cant) cant[k] = Math.max(0, Math.min(20, +g.cant?.[k] || 0));
+  for (const n of ["nota", "barrio", "hora", "nombre"]) if (g[n]) form.elements[n].value = g[n];
+  for (const n of ["entrega", "pago"]) $$(`[name=${n}]`).forEach(r => { if (r.value === g[n]) r.checked = true; });
+  $$("[name=sin]").forEach(c => c.checked = (g.sin || []).includes(c.value));
+}
+function falta() {
+  const d = datos();
+  if (!cant.burger && !cant.pancho && !cant.patitas) return ["Sumá algo al pedido.", $(".item [data-mas]")];
+  if (d.entrega === "Envío" && !d.barrio) return ["Poné el barrio y una referencia.", form.elements.barrio];
+  if (d.hora && d.hora < "20:00") return ["Los pedidos salen desde las 20.", form.elements.hora];
+  if (!d.nombre) return ["Poné tu nombre.", form.elements.nombre];
+}
+const revisa = () => { const f = falta(); if (f) { $("#error").textContent = f[0]; f[1].focus(); } return !f; };
+form.addEventListener("input", pinta); form.addEventListener("change", pinta);
+form.addEventListener("click", e => {
+  const b = e.target.closest("[data-mas],[data-menos]"); if (!b) return;
+  const k = b.closest(".item").dataset.item; cant[k] = Math.max(0, Math.min(20, cant[k] + (b.hasAttribute("data-mas") ? 1 : -1))); pinta();
+});
+form.addEventListener("submit", e => { e.preventDefault(); if (revisa()) window.open("https://wa.me/?text=" + encodeURIComponent(texto()), "_blank", "noopener"); });
+$("#copiar").onclick = async e => {
+  if (!revisa()) return; const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(texto()); b.textContent = "¡Copiado!"; }
+  catch { const r = document.createRange(); r.selectNodeContents($("#ticket")); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Seleccionado: copialo"; }
+  setTimeout(() => b.textContent = "Copiar el pedido", 2200);
+};
+$("#vaciar").onclick = () => { form.reset(); for (const k in cant) cant[k] = 0; pinta(); };
+function sumaBurger() { if (!cant.burger) cant.burger = 1; pinta(); $("#pedido").scrollIntoView(); }
+$("[data-suma]").onclick = e => { cant.burger = Math.min(20, cant.burger + 1); pinta(); const b = e.currentTarget; b.textContent = "Sumada. Ver pedido"; b.onclick = () => $("#pedido").scrollIntoView(); };
+$("#pedir-esta").onclick = () => { sumaBurger(); };
+
+recupera(); pinta(); horarios(); setInterval(horarios, 60000); $("#record").textContent = record; tabla();
+if (window.IntersectionObserver) {
+  const ve = {};
+  const io = new IntersectionObserver(l => { l.forEach(x => ve[x.target.id || "pie"] = x.isIntersecting); seVe = ve.juego !== false; $("#flota").hidden = !!(ve.juego || ve.pedido || ve.pie); }, { threshold: .04 });
+  $$("#juego,#pedido,footer").forEach(s => io.observe(s));
+}
+
+(async () => {
+  if (!cx) return;
+  await Promise.all(Object.keys(CAPAS).map(async k => { IMG[k] = await carga(`a/${k}.webp`); if (IMG[k]) SOMBRA[k] = sombraDe(IMG[k]); }));
+  papel = await carga("a/papel.webp"); clave = "";
+  reinicia(); medir(); new ResizeObserver(medir).observe(cv); requestAnimationFrame(cuadro);
+  window.torre = { precarga: n => { while (pisos < n) apoya(proxima(), objetivoX()); gotas = []; }, estado: () => ({ fase, pisos, lean, libre, record, dif: fase === "juega" ? colgadoX() - objetivoX() : null, espera }) };
+})();
+})();
+</script>
+</body>
+</html>
