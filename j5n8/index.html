@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2a1633">
+<title>Kiddie, armá la cartuchera y pedí la lista</title>
+<meta name="description" content="Muestra de Abrimos. Desenrollá la cartuchera, pegá la lista y mandá el pedido armado por WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b2150'/%3E%3Cpath d='M8 8v16M13 8v16M18 8v16' stroke='%23f4b82e' stroke-width='3'/%3E%3Crect x='5' y='17' width='22' height='9' rx='2' fill='%23e4552d'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Capra;src:url(a/capra.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Instr;src:url(a/instr.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ciruela:#3a1638;--tela:#6d2558;--crema:#fbf3e4;--mesa:#ecdcc0;--tomate:#b83a17;--mostaza:#f4b82e;--eco:#1f6340;color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--ciruela);font:17px/1.45 Instr,system-ui,sans-serif;overflow-x:clip}p,h1,h2,h3{margin:0}h1,h2,h3{font-family:Capra,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance}button,textarea,input{font:inherit;color:inherit}ul{list-style:none;margin:0;padding:0}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ciruela);outline-offset:2px;box-shadow:0 0 0 6px var(--mostaza)}
+#cinta{height:28px;display:grid;place-items:center;background:var(--ciruela);color:#fff;font-size:16px;line-height:1;white-space:nowrap}
+.boton{display:inline-grid;place-items:center;grid-auto-flow:column;gap:6px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--tomate);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:transform .12s}.boton:active{transform:scale(.97)}
+.boton.otro{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.boton:disabled,.boton[aria-disabled]{opacity:.55;cursor:default}
+.van:empty{display:none}
+
+/* ——— la mesa: primera pantalla */
+#mesa{height:calc(100svh - 28px);min-height:560px;display:flex;flex-direction:column;gap:8px;padding:6px 12px 10px;background:var(--mesa) repeating-linear-gradient(90deg,transparent 0 46px,rgba(120,80,30,.07) 46px 48px)}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:10px}.barra b{font:400 21px/1.2 Capra,serif}.barra nav{display:flex;align-items:center;gap:24px}.barra a:not(.boton){display:none;color:inherit;min-height:44px;align-items:center}.barra .boton{min-height:44px;padding:0 16px;background:var(--ciruela)}
+h1{font-size:clamp(23px,6.6vw,34px);text-align:center}
+#juego{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+#carto{clip-path:inset(-12px -1px -22px);position:relative;height:clamp(150px,29svh,260px);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;filter:drop-shadow(0 12px 10px rgba(60,25,20,.3))}#carto[data-filas="2"]{height:clamp(190px,34svh,390px)}#carto.abierta{cursor:default}
+.recorte,.tela{position:absolute;inset:0}.recorte{overflow:hidden;border-radius:14px}
+.tela{display:flex;flex-direction:column;gap:6px;padding:8px 42px 9px 4px;background:var(--tela) repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px);border-radius:14px;outline:2px dashed rgba(244,184,46,.75);outline-offset:-7px}
+.fila{flex:1;display:grid;grid-template-columns:repeat(8,1fr);min-height:0}
+.bolsillo{position:relative;min-height:0}.bolsillo::after{content:"";position:absolute;left:1px;right:1px;bottom:0;height:40%;border-radius:2px 2px 9px 9px;background:linear-gradient(#8d3672,#7a2c63);border-top:3px solid var(--mostaza);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 -3px 6px rgba(0,0,0,.22);pointer-events:none}
+.util{display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}.util img{pointer-events:none;max-width:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.bolsillo .util{position:absolute;inset:0;width:100%;height:100%}.bolsillo .util img{position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-90deg}.bolsillo .util.chico img{rotate:0deg;top:48%}
+#rollo{position:absolute;left:0;top:-5px;bottom:-5px;width:104px;padding:0;border:0;border-radius:22px;cursor:grab;transform-origin:0 50%;touch-action:pan-y;background:linear-gradient(90deg,#4a1640,#8b326f 38%,#a34585 52%,#6d2558 75%,#3f1237)}#rollo::before,#rollo::after{content:"";position:absolute;left:9px;right:9px;top:8px;bottom:8px;border-block:2px dashed var(--mostaza)}#rollo::after{display:none}
+#rollo span{position:absolute;left:-5px;right:-5px;top:50%;height:14px;margin-top:-7px;border-radius:4px;background:var(--mostaza)}#rollo span::after{content:"";position:absolute;right:-13px;top:-8px;width:30px;height:30px;border-radius:50%;border:6px solid var(--mostaza);background:var(--tomate)}
+.pista{position:absolute;left:120px;right:4px;top:50%;translate:0 -50%;margin:0;padding:18px 8px;border:2px dashed rgba(58,22,56,.4);border-radius:14px;text-align:center;font-weight:700;pointer-events:none}@media(min-width:1024px){.pista{left:150px}}
+#pila{display:flex;justify-content:safe center;gap:6px;height:62px;flex:none;overflow-x:auto;padding:4px 4px 6px;scrollbar-width:thin;transition:opacity .3s}#pila.cerrada{opacity:0}
+#pila .monton{flex:none;position:relative;width:54px;height:52px;border-radius:10px;background:var(--crema);box-shadow:0 2px 0 rgba(90,50,20,.3)}#pila img{width:46px;height:42px;object-fit:contain}#pila i{position:absolute;right:-3px;top:-3px;min-width:21px;height:21px;border-radius:11px;background:var(--tomate);color:#fff;font:700 16px/21px Instr;font-style:normal}
+.hoja{background:var(--crema);border-radius:18px;padding:10px 12px 8px;box-shadow:0 6px 14px -8px rgba(60,25,20,.5)}.hoja label{display:block;font-weight:700;font-size:16px}
+#lista{display:block;width:100%;height:88px;margin-top:4px;padding:6px 10px;resize:none;border:2px solid var(--ciruela);border-radius:10px;background:#fff;line-height:1.4}#lista::placeholder{color:#6f5570}
+.ejemplos{display:flex;gap:6px;margin-top:6px}.ejemplos button{flex:1;min-height:44px;border:0;border-radius:99px;background:var(--mostaza);font-weight:700;cursor:pointer;touch-action:manipulation}.ejemplos [aria-pressed=true]{background:var(--ciruela);color:#fff}
+.cuenta{margin-top:4px;font-size:16px;line-height:1.35;min-height:22px;text-align:center}
+
+/* ——— lo de abajo */
+main>section{padding:44px max(18px,calc(50vw - 380px));scroll-margin-top:60px}main h2{font-size:clamp(29px,5vw,46px);margin-bottom:10px}main h3{font-size:23px}
+#puertas{background:var(--ciruela);color:var(--crema)}.puertas{display:grid;gap:14px;margin-top:22px}.puertas article{display:grid;justify-items:center;gap:10px;text-align:center;padding:28px 18px 18px;border-radius:999px 999px 14px 14px/120px 120px 14px 14px;color:var(--ciruela)}.p-cole{background:var(--mostaza)}.p-tec{background:#bfdbe4}.p-arte{background:#f6c3b4}.puertas .boton{background:var(--ciruela)}
+#renglones li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;grid-template-areas:"foto nombre nombre" "foto cant eco";align-items:center;gap:4px 10px;padding:12px 0;border-bottom:2px dashed rgba(58,22,56,.25)}#renglones img{grid-area:foto;width:58px;height:54px;object-fit:contain}#renglones p{grid-area:nombre;font-weight:700;overflow-wrap:anywhere}
+.cant{grid-area:cant;display:flex;align-items:center;gap:4px}.cant button{flex:none;width:44px;height:44px;border:2px solid var(--ciruela);border-radius:50%;background:none;font-size:23px;line-height:1;cursor:pointer;touch-action:manipulation}.cant output{min-width:30px;text-align:center;font-weight:700}
+.eco{grid-area:eco;justify-self:end;min-width:64px;min-height:44px;border:2px solid var(--eco);border-radius:99px;background:none;color:var(--eco);font-weight:700;cursor:pointer}.eco[aria-pressed=true]{background:var(--eco);color:#fff}
+#renglones li.raro{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:none}#renglones li.raro p{grid-area:auto}.raro small{display:block;font-size:16px;font-weight:400}.raro button{min-height:44px;padding:0 16px;border:2px solid var(--ciruela);border-radius:99px;background:none;font-weight:700;cursor:pointer}
+.nota{font-size:16px;margin-top:10px}#vacio{margin-top:6px}
+form{margin-top:22px}form>label,legend{display:block;font-weight:700;padding:0}input[type=text]{display:block;width:100%;min-height:48px;margin:4px 0 16px;padding:0 14px;border:2px solid var(--ciruela);border-radius:12px;background:#fff}
+fieldset{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}legend{margin-bottom:8px}fieldset label{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:2px solid var(--ciruela);border-radius:99px;font-weight:700;cursor:pointer}fieldset input{width:19px;height:19px;margin:0;accent-color:var(--tomate)}
+.salida{margin-top:24px}.globo{margin:10px 0 14px;padding:14px 16px;border-radius:4px 18px 18px 18px;background:#dcf5d0;color:#17301c;white-space:pre-wrap;overflow-wrap:anywhere}.globo.sin{background:#fff;color:var(--ciruela)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px}.dice{min-height:25px;font-weight:700}
+#oficina{background:#dfe9d8}#bultos{margin-top:10px}#bultos li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:10px 0;border-bottom:2px dashed rgba(58,22,56,.25)}#bultos p{font-weight:700}#bultos input{width:68px;height:44px;border:2px solid var(--ciruela);border-radius:10px;background:#fff;text-align:center;font-weight:700;appearance:textfield}#bultos input::-webkit-inner-spin-button{display:none}
+#local{background:var(--mostaza)}#local .boton{background:var(--ciruela)}#local .boton.otro{background:none;color:var(--ciruela)}.direccion{font:400 clamp(25px,5vw,38px)/1.25 Capra,serif;margin:6px 0 18px}#local p:last-child{margin-top:14px}
+details{border-bottom:2px solid var(--ciruela)}summary{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:28px}[open]>summary::after{content:"−"}details p{padding-bottom:16px}
+footer{display:grid;justify-items:center;gap:8px;padding:36px 22px 44px;background:var(--ciruela);color:var(--crema);text-align:center}footer .marca{font:400 27px Capra,serif}footer p{max-width:34em}
+#mano{position:fixed;z-index:9;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px max(14px,calc(50vw - 380px));background:var(--ciruela);color:#fff;transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}#mano.esta{transform:none;visibility:visible;transition:transform .25s}#mano b{font:400 21px Capra,serif}#mano .boton{min-height:44px;padding:0 16px}
+
+@media(min-width:700px){.puertas{grid-template-columns:repeat(3,1fr);align-items:stretch}.puertas article{padding-top:52px;align-content:space-between}}
+@media(min-width:1024px){
+  #mesa{display:grid;grid-template-columns:minmax(360px,32vw) minmax(0,1fr);grid-template-rows:auto 1fr auto 1fr;column-gap:48px;padding:10px max(28px,calc(50vw - 620px)) 26px}
+  .barra{grid-column:1/-1}.barra a:not(.boton){display:flex}h1{grid-column:1;grid-row:2;align-self:end;text-align:left;font-size:46px}.hoja{grid-column:1;grid-row:3;padding:18px}#juego{grid-column:2;grid-row:2/-1}
+  #carto{height:min(330px,44vh)}#carto[data-filas="2"]{height:min(470px,60vh)}#lista{height:170px}.cuenta{text-align:left}#rollo{width:130px}#pila{height:88px}#pila .monton{width:80px;height:76px}#pila img{width:70px;height:62px}
+}
+@media(max-height:700px){#lista{height:64px}}
+@media(max-width:374px){.barra b{font-size:18px}#cinta{letter-spacing:-.02em}}
+@media(orientation:landscape) and (max-height:500px){#mesa{height:auto;min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<p id="cinta">Muestra de Abrimos. No es la página oficial.</p>
+<section id="mesa" aria-labelledby="titulo">
+  <header class="barra"><b>Librería Kiddie</b><nav aria-label="Secciones"><a href="#puertas">Cole, técnica, artística</a><a href="#oficina">Oficina</a><a href="#local">El local</a><a class="boton" href="#pedido">Pedido <span class="van"></span></a></nav></header>
+  <h1 id="titulo">Desenrollá la cartuchera.</h1>
+  <div id="juego">
+    <div id="carto">
+      <p class="pista" aria-hidden="true">Arrastrá el rollo para abrirla</p>
+      <div class="recorte"><div class="tela" role="group" aria-label="Bolsillos de la cartuchera"></div></div>
+      <button type="button" id="rollo" aria-expanded="false" aria-label="Desenrollar la cartuchera"><span></span></button>
+    </div>
+    <div id="pila" role="group" aria-label="Lo que va al lado"></div>
+  </div>
+  <div class="hoja">
+    <label for="lista">Pegá la lista, un útil por renglón</label>
+    <textarea id="lista" spellcheck="false" autocomplete="off" placeholder="2 lápices negros&#10;1 goma de borrar"></textarea>
+    <div class="ejemplos" role="group" aria-label="Listas de ejemplo"><button type="button" data-l="cole">Cole</button><button type="button" data-l="tecnica">Técnica</button><button type="button" data-l="arte">Artística</button></div>
+    <p class="cuenta" role="status">O pegá la lista y se abre sola.</p>
+  </div>
+</section>
+<div id="mano"><b>Kiddie</b><a class="boton" href="#pedido">Ver el pedido <span class="van"></span></a></div>
+<main>
+<section id="puertas" aria-labelledby="t-puertas">
+  <h2 id="t-puertas">Tres puertas de entrada</h2>
+  <p>Librería escolar, técnica, artística y papelera. Las listas son de ejemplo.</p>
+  <div class="puertas">
+    <article class="p-cole"><h3>El cole</h3><p>Lápices, tijera, cuadernos y la caja de colores.</p><button type="button" class="boton" data-l="cole">Armar la del cole</button></article>
+    <article class="p-tec"><h3>Técnica</h3><p>Tablero, escuadra, compás y lapiceras.</p><button type="button" class="boton" data-l="tecnica">Armar la de técnica</button></article>
+    <article class="p-arte"><h3>Artística</h3><p>Pinceles, témperas y marcadores.</p><button type="button" class="boton" data-l="arte">Armar la de artística</button></article>
+  </div>
+</section>
+<section id="pedido" aria-labelledby="t-pedido">
+  <h2 id="t-pedido" tabindex="-1">Tu pedido</h2>
+  <p id="vacio">Todavía no hay nada. Pegá la lista o elegí una puerta.</p>
+  <ul id="renglones"></ul>
+  <p class="nota" id="nota-eco">«Eco» pide la opción ecológica. Las etiquetas son de ejemplo.</p>
+  <form onsubmit="return false">
+    <label for="nombre">Nombre</label><input id="nombre" type="text" maxlength="40" autocomplete="off">
+    <fieldset><legend>¿Lo pasás a buscar o te lo mandan?</legend><label><input type="radio" name="entrega" value="paso" checked>Paso a buscar</label><label><input type="radio" name="entrega" value="envio">Que me lo manden</label></fieldset>
+  </form>
+  <div class="salida"><h3>Así va a llegar</h3><p class="globo"></p><div class="acciones"><a class="boton wa" target="_blank" rel="noopener">Mandar por WhatsApp</a><button type="button" class="boton otro copiar">Copiar</button></div><p class="dice" role="status"></p><p class="nota">Es una muestra: mandátelo a vos y mirá cómo llega.</p></div>
+</section>
+<section id="oficina" aria-labelledby="t-oficina">
+  <h2 id="t-oficina">Para la oficina o la empresa</h2>
+  <p>Poné las cantidades y mandá la consulta.</p>
+  <ul id="bultos"></ul>
+  <form onsubmit="return false">
+    <label for="empresa">Nombre de la empresa u oficina</label><input id="empresa" type="text" maxlength="60" autocomplete="organization">
+    <label for="otro">¿Algo más?</label><input id="otro" type="text" maxlength="120" autocomplete="off">
+  </form>
+  <div class="salida"><h3>La consulta</h3><p class="globo"></p><div class="acciones"><a class="boton wa" target="_blank" rel="noopener">Mandar por WhatsApp</a><button type="button" class="boton otro copiar">Copiar</button></div><p class="dice" role="status"></p></div>
+</section>
+<section id="local" aria-labelledby="t-local">
+  <h2 id="t-local">Cómo llegar</h2>
+  <p class="direccion">Joaquín Castellanos 1002<br>Salta capital</p>
+  <div class="acciones"><a class="boton" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Joaqu%C3%ADn+Castellanos+1002%2C+Salta">Abrir en Google Maps</a><a class="boton otro" target="_blank" rel="noopener" href="https://www.instagram.com/libreriakiddie/">Instagram @libreriakiddie</a></div>
+  <p>El horario, preguntalo por WhatsApp.</p>
+</section>
+<section id="preguntas" aria-labelledby="t-preg">
+  <h2 id="t-preg">Preguntas</h2>
+  <details><summary>¿Puedo mandar la foto de la lista?</summary><p>Sí, por WhatsApp. Si la pegás acá, llega ya armada.</p></details>
+  <details><summary>¿Y si falta algo?</summary><p>Te avisan y te ofrecen un reemplazo. <em>(respuesta de ejemplo)</em></p></details>
+  <details><summary>¿Cuánto sale?</summary><p>El total te lo pasan cuando reciben el pedido.</p></details>
+</section>
+</main>
+<footer><p class="marca">Librería Kiddie</p><p>Joaquín Castellanos 1002, Salta</p><p>Son de ejemplo: las fotos de los útiles, las listas, las etiquetas «eco» y la respuesta marcada.</p><p>Página hecha por Abrimos</p></footer>
+<script>"use strict";
+// Entiende la lista de la escuela tal como la mandan: una línea por útil, con cantidades y palabras de todos los días.
+// Lista.leer("2 lápices negros HB\n1 carpeta N.º 3") → [{ clave, cant, texto }]  (clave null = no la conocemos: va tal cual en el pedido)
+window.Lista = (() => {
+  // clave: [nombre en singular, en plural, palabras que lo delatan (sin acentos)]. El orden importa: primero lo más específico.
+  const U = {
+    colores: ["caja de lápices de colores", "cajas de lápices de colores", /(\blapi(z|ces)\b|pinturit\w*|caja)\b.*\bcolor|pinturitas|lapices de color/],
+    marcadores: ["caja de marcadores", "cajas de marcadores", /marcador\w*|fibras?\b|fibrones?/],
+    resaltador: ["resaltador", "resaltadores", /resaltador\w*/],
+    lapiz: ["lápiz negro", "lápices negros", /\blapi(z|ces)\b/],
+    sacapuntas: ["sacapuntas", "sacapuntas", /saca ?puntas?/],
+    voligoma: ["adhesivo en barra", "adhesivos en barra", /voligoma|barra|pegamento en barra/],
+    plasticola: ["adhesivo vinílico", "adhesivos vinílicos", /plasticola\w*|cola vinilica|adhesivo|pegamento/],
+    goma: ["goma de borrar", "gomas de borrar", /\bgomas?\b(?! ?eva)/],
+    regla: ["regla de 20 cm", "reglas de 20 cm", /\breglas?\b/],
+    escuadra: ["escuadra", "escuadras", /escuadras?/],
+    transportador: ["transportador", "transportadores", /transportador\w*/],
+    compas: ["compás", "compases", /compas(es)?/],
+    tijera: ["tijera punta redonda", "tijeras punta redonda", /tijeras?/],
+    birome: ["birome azul", "biromes azules", /birome\w*|boligrafo\w*|lapiceras?/],
+    glace: ["block de papel glasé", "blocks de papel glasé", /glase|glace|cartulina\w*|papel afiche/],
+    temperas: ["caja de témperas", "cajas de témperas", /tempera\w*|acuarela\w*/],
+    pincel: ["pincel", "pinceles", /pincel\w*/],
+    cinta: ["cinta adhesiva", "cintas adhesivas", /cinta/],
+    repuesto: ["repuesto de hojas", "repuestos de hojas", /^(?!.*cuaderno).*(repuesto|hojas (rayad|cuadric)|block\b)/],
+    espiral: ["cuaderno con espiral", "cuadernos con espiral", /cuaderno\w*.*(espiral|universitario|a4)/],
+    cuaderno: ["cuaderno tapa dura", "cuadernos tapa dura", /cuaderno\w*/],
+    carpeta: ["carpeta N.º 3", "carpetas N.º 3", /carpetas?/],
+    cartuchera: ["cartuchera", "cartucheras", /cartucher\w*|canopla\w*/],
+  };
+  const PAL = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, doce: 12, docena: 12 };
+  const llano = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function linea(cruda) {
+    const texto = cruda.replace(/^[\s\-–•*·✓✔☐□▪.)]+/, "").replace(/\s+/g, " ").trim().slice(0, 90); if (!texto || !/[a-záéíóúñ]/i.test(texto)) return null; const t = llano(texto);
+    if (/^(lista|utiles|materiales|grado|nombre|escuela|primer|segundo|tercer|cuarto|quinto|sexto|\d+ ?[°º.]*\s*grado)\b/.test(t) && !Object.values(U).some(u => u[2].test(t))) return null;
+    let cant = 1; const m = t.match(/^\(?(\d{1,2})\)?\s*(?:x|u|un|unid\w*)?\.?\s+(?!cm|mm|hojas)/) || t.match(/\b(?:x|por)\s*(\d{1,2})\b(?!\s*(?:cm|mm|hojas|colores|unid))/) || t.match(/\((\d{1,2})\)\s*$/); if (m) cant = +m[1]; else { const p = t.match(/^(\w+)\b/); if (p && PAL[p[1]]) cant = PAL[p[1]]; }
+    const clave = Object.keys(U).find(k => U[k][2].test(t)) || null; return { clave, cant: Math.max(1, Math.min(40, cant)), texto };
+  }
+  function leer(todo) { const r = []; for (const l of todo.split(/\r?\n|;/).flatMap(x => x.length > 60 && x.includes(",") ? x.split(",") : x.split(/,(?=\s*\d)/))) { const u = linea(l); if (!u) continue; const y = u.clave && r.find(o => o.clave === u.clave); if (y) y.cant = Math.min(40, y.cant + u.cant); else r.push(u); } return r.slice(0, 60); }
+  const nombre = (clave, n = 1) => U[clave][n === 1 ? 0 : 1];
+  const GRADOS = { "1.º a 3.º": "2 lápices negros\n1 caja de lápices de colores\n1 goma de borrar\n1 sacapuntas\n1 tijera punta redonda\n1 adhesivo en barra\n1 adhesivo vinílico\n1 regla\n2 cuadernos tapa dura\n1 block de papel glasé\n1 cartuchera", "4.º a 6.º": "2 lápices negros\n2 biromes azules\n1 caja de lápices de colores\n1 goma\n1 sacapuntas\n1 regla\n1 escuadra\n1 transportador\n1 compás\n1 tijera\n1 adhesivo en barra\n1 carpeta N.º 3\n1 repuesto de hojas\n1 caja de témperas\n1 pincel", Secundario: "3 biromes azules\n1 lápiz negro\n1 goma\n2 resaltadores\n1 regla\n1 escuadra\n1 transportador\n1 compás\n1 carpeta N.º 3\n2 repuestos de hojas\n1 cuaderno con espiral\n1 cinta adhesiva" };
+  return { leer, nombre, claves: Object.keys(U), GRADOS };
+})();
+</script>
+<script>"use strict";
+// La cartuchera enrollable: se desenrolla con el dedo, cada útil se calza en su bolsillo y lo grande se apila al lado.
+// window.cartuchera: poner([{clave,cant}], desde) · abrir(si) · estado() · Avisa "cartuchera:saco" {clave}
+(() => {
+  const J = document.querySelector("#carto"), recorte = J.querySelector(".recorte"), tela = J.querySelector(".tela"), rollo = J.querySelector("#rollo"), pila = document.querySelector("#pila"), quieto = matchMedia("(prefers-reduced-motion:reduce)");
+  // [ancho/alto de la foto, largo en cm]: lo que entra parado en un bolsillo
+  const ENTRA = { lapiz: [17.4, 17.5], birome: [10.4, 15], pincel: [19, 18], resaltador: [4.3, 14], regla: [6.7, 20], tijera: [2.2, 14], compas: [5.6, 15], voligoma: [4.1, 11], plasticola: [2.46, 13], goma: [2.27, 5], sacapuntas: [1.5, 4] }, POR = 8;
+  let p = 0, meta = 0, cuadro = 0, lista = [], puestos = new Map();
+  const nombre = c => Lista.nombre(c);
+  function pintar() { const w = J.clientWidth, r = rollo.offsetWidth; recorte.style.transform = `translateX(${(p - 1) * w}px)`; tela.style.transform = `translateX(${(1 - p) * w}px)`; rollo.style.transform = `translateX(${p * (w - r * .45)}px) scaleX(${1 - .55 * p})`; rollo.firstChild.style.opacity = Math.max(0, 1 - p * 8); J.querySelector(".pista").style.opacity = Math.max(0, 1 - p * 3); }
+  function marca() { const si = meta === 1; rollo.setAttribute("aria-expanded", si); rollo.setAttribute("aria-label", si ? "Enrollar la cartuchera" : "Desenrollar la cartuchera"); J.classList.toggle("abierta", si); pila.classList.toggle("cerrada", !si); tela.inert = !si; pila.inert = !si; }
+  function ir(a) { meta = a; marca(); cancelAnimationFrame(cuadro); if (quieto.matches) { p = a; pintar(); return; } const de = p, t0 = performance.now(), dura = 180 + 420 * Math.abs(a - de); const paso = t => { const k = Math.min(1, Math.max(0, (t - t0) / dura)); p = de + (a - de) * (1 - (1 - k) ** 3); pintar(); if (k < 1) cuadro = requestAnimationFrame(paso); }; cuadro = requestAnimationFrame(paso); }
+  // ——— el dedo: sigue continuo y, al soltar, termina o vuelve
+  let d = null, arrastro = false;
+  J.addEventListener("pointerdown", e => { arrastro = false; if (meta === 1 && !e.target.closest("#rollo")) return; if (e.button) return; d = { id: e.pointerId, x: e.clientX, p, va: 0, ult: e.clientX }; });
+  J.addEventListener("pointermove", e => { if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x; if (!arrastro && Math.abs(dx) < 6) return; if (!arrastro) { arrastro = true; cancelAnimationFrame(cuadro); try { J.setPointerCapture(e.pointerId); } catch { } } d.va = e.clientX - d.ult; d.ult = e.clientX; p = Math.max(0, Math.min(1, d.p + dx / (J.clientWidth * .82))); tela.inert = pila.inert = true; pintar(); });
+  const suelta = e => { if (!d || e.pointerId !== d.id) return; const v = d.va; d = null; if (arrastro) ir(v > 6 ? 1 : v < -6 ? 0 : p > .5 ? 1 : 0); };
+  addEventListener("pointerup", suelta); addEventListener("pointercancel", suelta);
+  rollo.addEventListener("click", e => { if (arrastro && e.detail) return; ir(meta ? 0 : 1); });
+  rollo.addEventListener("keydown", e => { if (e.key === "ArrowRight") ir(1); else if (e.key === "ArrowLeft") ir(0); else return; e.preventDefault(); });
+
+  // ——— los útiles
+  function boton(clave) { const b = document.createElement("button"), i = document.createElement("img"); b.type = "button"; b.className = "util"; b.dataset.k = clave; i.src = `a/u-${clave}.webp`; i.alt = ""; i.draggable = false; b.append(i); b.addEventListener("click", e => { if (arrastro && e.detail) return; dispatchEvent(new CustomEvent("cartuchera:saco", { detail: { clave } })); }); return b; }
+  function talla(b) { const [r, cm] = ENTRA[b.dataset.k], h = b.parentElement.clientHeight, ancho = b.parentElement.clientWidth - 4, chico = cm < 8; let l = chico ? ancho : h * .94 * Math.min(1, cm / 18); if (!chico) l = Math.min(l, ancho * r); const i = b.firstChild; i.style.width = `${l}px`; i.style.height = `${Math.max(l / r, 11)}px`; b.classList.toggle("chico", chico); }
+  function poner(l, desde) {
+    lista = l; const sueltos = [], alLado = new Map();
+    for (const { clave, cant } of l) { if (!clave) continue; for (let i = 0; i < cant; i++) { if (ENTRA[clave] && sueltos.length < POR * 2 && i < 6) sueltos.push(clave); else { alLado.set(clave, (alLado.get(clave) || 0) + 1); } } }
+    const filas = sueltos.length > POR ? 2 : 1; tela.replaceChildren(); J.dataset.filas = filas;
+    const huecos = []; for (let f = 0; f < filas; f++) { const fila = document.createElement("div"); fila.className = "fila"; for (let i = 0; i < POR; i++) { const h = document.createElement("div"); h.className = "bolsillo"; fila.append(h); huecos.push(h); } tela.append(fila); }
+    const nuevos = [], ahora = new Map(); sueltos.forEach((c, i) => { const n = (ahora.get(c) || 0) + 1; ahora.set(c, n); const b = boton(c); b.setAttribute("aria-label", `Sacar ${nombre(c)}`); huecos[i].append(b); talla(b); if (n > (puestos.get(c) || 0)) nuevos.push(b); });
+    pila.replaceChildren(...[...alLado].map(([c, n]) => { const b = boton(c); b.classList.add("monton"); b.setAttribute("aria-label", `Sacar uno: ${nombre(c)}, hay ${n}`); if (n > 1) { const s = document.createElement("i"); s.textContent = n; b.append(s); } if (n > (puestos.get("+" + c) || 0)) nuevos.push(b); return b; }));
+    for (const [c, n] of alLado) ahora.set("+" + c, n); puestos = ahora;
+    if (nuevos.length && meta !== 1) ir(1); pintar();
+    if (quieto.matches || !desde) return;
+    const o = desde.getBoundingClientRect(), ox = o.left + o.width / 2, oy = o.top + o.height / 2, espera = p < 1 ? 380 : 0;
+    nuevos.forEach((b, i) => { const r = b.getBoundingClientRect(), corre = b.closest(".tela") ? (1 - p) * J.clientWidth * 0 : 0; b.animate([{ transform: `translate(${ox - r.left - r.width / 2 + corre}px,${oy - r.top - r.height / 2}px) scale(1.4) rotate(${(i % 2 ? 1 : -1) * 25}deg)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "none", opacity: 1 }], { duration: 520, delay: espera + i * 75, easing: "cubic-bezier(.25,.8,.3,1.1)", fill: "backwards" }); });
+  }
+  new ResizeObserver(() => { tela.querySelectorAll(".util").forEach(talla); pintar(); }).observe(J);
+  window.cartuchera = { poner, abrir: si => ir(si ? 1 : 0), estado: () => ({ p, abierta: meta === 1, bolsillos: tela.querySelectorAll(".util").length, alLado: [...pila.children].reduce((s, b) => s + +(b.querySelector("i")?.textContent || 1), 0), filas: +J.dataset.filas || 1 }) };
+  marca(); poner([]);
+})();
+</script>
+<script>"use strict";
+// La lista, el pedido, la consulta de oficina y el resto. La lista se guarda en el celular.
+(() => {
+  const q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)], CLAVE = "kiddie-1", campo = q("#lista");
+  const crea = (t, o = {}, ...h) => { const e = Object.assign(document.createElement(t), o); e.append(...h); return e; };
+  const LISTAS = { cole: "2 lápices negros\n1 goma de borrar\n1 sacapuntas\n1 regla\n1 tijera\n1 adhesivo en barra\n1 caja de lápices de colores\n2 cuadernos tapa dura", tecnica: "1 tablero de dibujo\n1 escuadra\n1 transportador\n1 compás\n1 regla\n2 lápices negros\n2 biromes azules\n1 goma\n1 sacapuntas\n1 carpeta N.º 3\n1 repuesto de hojas", arte: "3 pinceles\n1 lápiz negro\n1 goma\n1 adhesivo vinílico\n1 tijera\n1 caja de témperas\n1 caja de marcadores\n1 block de papel glasé" };
+  const ECO = ["lapiz", "colores", "cuaderno", "espiral", "repuesto", "regla", "carpeta", "glace"];
+  const P = window.pedido = { lista: [], pegar(t, desde) { campo.value = t; leer(desde); }, cambiar(clave, cant) { const u = P.lista.find(x => x.clave === clave); if (!u) { if (cant > 0) P.lista.push({ clave, cant }); } else if (cant < 1) P.lista.splice(P.lista.indexOf(u), 1); else u.cant = Math.min(40, cant); escribir(); todo(); } };
+  const OF = ["Resmas A4", "Carpetas", "Cajas de biromes", "Resaltadores", "Cintas adhesivas"];
+  let g = {}; try { g = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { /* memoria rota: se empieza de cero */ }
+  const texto = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
+  const E = { eco: new Set(Array.isArray(g.eco) ? g.eco.filter(k => ECO.includes(k)) : []), of: OF.map((_, i) => Math.max(0, Math.min(500, Math.round(+g.of?.[i]) || 0))), entrega: g.entrega === "envio" ? "envio" : "paso" };
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ texto: campo.value.slice(0, 6000), eco: [...E.eco], of: E.of, entrega: E.entrega, nombre: q("#nombre").value, empresa: q("#empresa").value, otro: q("#otro").value })); } catch { /* sin memoria: sigue andando */ } };
+  const escrito = u => u.clave ? `${u.cant} ${Lista.nombre(u.clave, u.cant)}` : u.texto;
+  const escribir = () => { campo.value = P.lista.map(escrito).join("\n"); };
+  const mensaje = () => { if (!P.lista.length) return ""; const n = q("#nombre").value.trim(); return [n ? `Hola, soy ${n}. Quiero pedir esta lista:` : "Hola, quiero pedir esta lista:", ...P.lista.map(u => u.clave ? `- ${escrito(u)}${E.eco.has(u.clave) ? " (opción eco)" : ""}` : `- ${u.texto} (así está en la lista)`), `${E.entrega === "envio" ? "Prefiero que me lo manden." : "Lo paso a buscar."} ¿Me pasan el total?`].join("\n"); };
+  const consulta = () => { const l = OF.flatMap((n, i) => E.of[i] ? [`- ${n}: ${E.of[i]}`] : []), o = q("#otro").value.trim(), e = q("#empresa").value.trim(); if (o) l.push(`- ${o}`); return l.length ? [`Hola, ${e ? `escribo de ${e}. ` : ""}Quiero cotizar para la oficina:`, ...l, "¿Me pasan precio y cómo es la entrega?"].join("\n") : ""; };
+  function salida(sec, m) { const s = q(sec), a = s.querySelector(".wa"), c = s.querySelector(".copiar"), globo = s.querySelector(".globo"), t = m(); globo.textContent = t || (sec === "#pedido" ? "Cuando haya una lista, acá aparece el mensaje." : "Poné una cantidad y acá aparece la consulta."); globo.classList.toggle("sin", !t); c.disabled = !t; s.querySelector(".dice").textContent = ""; if (t) { a.href = `https://wa.me/?text=${encodeURIComponent(t)}`; a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); } }
+  const mensajes = () => { salida("#pedido", mensaje); salida("#oficina", consulta); };
+  function renglon(u, i) {
+    const boton = (t, f, et, id) => { const b = crea("button", { type: "button", textContent: t }); b.addEventListener("click", f); if (et) b.setAttribute("aria-label", et); if (id) b.dataset.f = id; return b; };
+    if (!u.clave) return crea("li", { className: "raro" }, crea("p", {}, u.texto, crea("small", { textContent: "Va escrito así." })), boton("Sacar", () => { P.lista.splice(i, 1); escribir(); todo(); q("#t-pedido").focus({ preventScroll: true }); }, `Sacar ${u.texto}`));
+    const n = Lista.nombre(u.clave, u.cant), mas = d => { P.cambiar(u.clave, u.cant + d); if (!P.lista.some(x => x.clave === u.clave)) q("#t-pedido").focus({ preventScroll: true }); };
+    const li = crea("li", {}, crea("img", { src: `a/u-${u.clave}.webp`, alt: "" }), crea("p", { textContent: n[0].toUpperCase() + n.slice(1) }), crea("div", { className: "cant" }, boton("−", () => mas(-1), u.cant === 1 ? `Sacar ${n}` : `Uno menos: ${n}`, `${u.clave} -`), crea("output", { textContent: u.cant }), boton("+", () => mas(1), `Uno más: ${n}`, `${u.clave} +`)));
+    if (ECO.includes(u.clave)) { const b = boton("eco", () => { E.eco.has(u.clave) ? E.eco.delete(u.clave) : E.eco.add(u.clave); todo(); }, `Opción ecológica: ${n}`, `${u.clave} e`); b.className = "eco"; b.setAttribute("aria-pressed", E.eco.has(u.clave)); li.append(b); }
+    return li;
+  }
+  function todo(desde) {
+    const f = document.activeElement?.dataset?.f, enJuego = document.activeElement?.closest("#juego") ? document.activeElement.dataset.k : null;
+    cartuchera.poner(P.lista, desde);
+    if (enJuego) (q(`#juego [data-k="${enJuego}"]`) || q("#juego .util") || q("#rollo")).focus({ preventScroll: true });
+    q("#renglones").replaceChildren(...P.lista.map(renglon)); q("#vacio").hidden = P.lista.length > 0; q("#nota-eco").hidden = !P.lista.some(u => ECO.includes(u.clave));
+    if (f) q(`#renglones [data-f="${f}"]`)?.focus({ preventScroll: true });
+    const n = P.lista.reduce((s, u) => s + (u.clave ? u.cant : 1), 0), no = P.lista.filter(u => !u.clave).length;
+    qa(".van").forEach(e => e.textContent = n ? `(${n})` : "");
+    q(".cuenta").textContent = !n ? "O pegá la lista y se abre sola." : `${n === 1 ? "1 cosa" : `${n} cosas`}. ${no ? `${no} a consultar.` : "Tocá una para sacarla."}`;
+    qa(".ejemplos button").forEach(b => b.setAttribute("aria-pressed", campo.value === LISTAS[b.dataset.l]));
+    mensajes(); guardar();
+  }
+  const leer = desde => { P.lista = Lista.leer(campo.value); todo(desde || campo); };
+  let reloj; campo.addEventListener("input", () => { clearTimeout(reloj); reloj = setTimeout(leer, 350); });
+  addEventListener("cartuchera:saco", e => { const u = P.lista.find(x => x.clave === e.detail.clave); if (!u) return; const n = Lista.nombre(u.clave); P.cambiar(u.clave, u.cant - 1); q(".cuenta").textContent = `Sacaste: ${n}.`; });
+  qa(".ejemplos button").forEach(b => b.addEventListener("click", () => P.pegar(LISTAS[b.dataset.l], b)));
+  qa(".puertas button").forEach(b => b.addEventListener("click", () => { scrollTo(0, 0); q("#rollo").focus({ preventScroll: true }); P.pegar(LISTAS[b.dataset.l], campo); }));
+
+  q("#bultos").replaceChildren(...OF.map((n, i) => { const c = crea("input", { type: "number", inputMode: "numeric", min: 0, max: 500, value: E.of[i] }); c.setAttribute("aria-label", `Cantidad: ${n}`); const pone = v => { E.of[i] = Math.max(0, Math.min(500, Math.round(+v) || 0)); mensajes(); guardar(); }; c.addEventListener("input", () => pone(c.value)); c.addEventListener("change", () => c.value = E.of[i]);
+    const b = (t, d, et) => { const x = crea("button", { type: "button", textContent: t }); x.setAttribute("aria-label", `${et}: ${n}`); x.addEventListener("click", () => { pone(E.of[i] + d); c.value = E.of[i]; }); return x; };
+    return crea("li", {}, crea("p", { textContent: n }), crea("div", { className: "cant" }, b("−", -1, "Uno menos"), c, b("+", 1, "Uno más"))); }));
+  for (const id of ["nombre", "empresa", "otro"]) { q(`#${id}`).value = texto(g[id], 120); q(`#${id}`).addEventListener("input", () => { mensajes(); guardar(); }); }
+  qa("[name=entrega]").forEach(r => { r.checked = r.value === E.entrega; r.addEventListener("change", () => { E.entrega = r.value; mensajes(); guardar(); }); });
+  for (const [sec, m] of [["#pedido", mensaje], ["#oficina", consulta]]) q(`${sec} .copiar`).addEventListener("click", async () => { const dice = q(`${sec} .dice`); try { await navigator.clipboard.writeText(m()); dice.textContent = "Copiado."; } catch { getSelection().selectAllChildren(q(`${sec} .globo`)); dice.textContent = "Quedó marcado: copialo a mano."; } });
+
+  const visto = {}, mano = q("#mano"), ojo = new IntersectionObserver(l => { for (const e of l) visto[e.target.id] = e.isIntersecting; mano.classList.toggle("esta", !visto.mesa && !visto.pedido); }, { rootMargin: "-80px 0px -30% 0px" });
+  ojo.observe(q("#mesa")); ojo.observe(q("#pedido"));
+  if (texto(g.texto, 6000).trim()) { campo.value = texto(g.texto, 6000); P.lista = Lista.leer(campo.value); } todo();
+})();
+</script>
+</body>
+</html>
