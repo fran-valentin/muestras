@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Othila · La veta sigue · Muestra de Abrimos</title>
+<meta name="description" content="Estirá la cinta, elegí la madera y mandá el pedido con medidas. Muestra de página hecha por Abrimos.">
+<meta property="og:title" content="Othila · La veta sigue (muestra)">
+<meta property="og:description" content="Muebles a medida: probá tu pared y mandá el pedido completo. Muestra de Abrimos, no es la página oficial.">
+<meta property="og:image" content="https://fran-valentin.github.io/muestras/g5t8/a/og.jpg">
+<meta name="theme-color" content="#3a4754">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-60%20-79%20545%20545'%3E%3Crect%20x='-60'%20y='-79'%20width='545'%20height='545'%20fill='%233a4754'/%3E%3Cg%20fill='%23ddd5c3'%3E%3Cpath%20d='M213%200%20292%2039%2087%20142%20169%20184%2090%20223%200%20180V103ZM337%2060%20425%20103V184L0%20387V305L338%20142%20255%20101ZM337%20264%20425%20308V387L254%20303Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="a/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="a/petiribi.webp" as="image">
+<style>
+@font-face{font-family:Grotesk;src:url(a/grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--pizarra:#3a4754;--hondo:#29323c;--crema:#ddd5c3;--tinta:#1f262d;--filo:#ddd5c340;--aviso:34px}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--aviso) + 8px);-webkit-text-size-adjust:100%}
+body{background:var(--pizarra);color:var(--crema);font:400 17px/1.45 Grotesk,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid #f2c862;outline-offset:2px}
+#aviso{position:fixed;inset:0 0 auto;z-index:20;height:var(--aviso);display:flex;align-items:center;justify-content:center;background:var(--crema);color:var(--tinta);font-size:16px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+h1,h2,h3{font-weight:500;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(36px,6vw,64px)}h3{font-size:21px}
+
+#juego{height:100svh;min-height:600px;padding-top:var(--aviso);display:flex;flex-direction:column}
+#juego header{display:flex;align-items:center;gap:8px;padding:6px 16px;position:relative}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px;font-weight:700;letter-spacing:.02em;line-height:1;margin-right:auto;min-height:44px}
+.marca small{display:block;white-space:nowrap;font-size:16px;font-weight:300;letter-spacing:0;opacity:.85;margin-top:2px}
+.runa{width:36px;height:33px;flex:none}
+#menu,#sonido{min-height:44px;min-width:44px;padding:0 8px;font-size:16px;white-space:nowrap}
+#menu{border:1px solid var(--filo)}
+#nav{position:absolute;top:100%;right:16px;left:16px;z-index:10;background:var(--hondo);display:none;flex-direction:column;border:1px solid var(--filo)}
+#nav.abierto{display:flex}
+#nav a{padding:13px 16px;text-decoration:none;min-height:48px}
+#nav a+a{border-top:1px solid var(--filo)}
+.titulo{padding:4px 16px 8px}
+.titulo h1{font-size:34px}
+.titulo p{font-size:16px;opacity:.9;line-height:1.3;margin-top:2px}
+.obra{flex:1;display:flex;flex-direction:column;min-height:0;background:#c6c0b2}
+#escena{flex:1;position:relative;min-height:200px}
+#escena canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pista{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:16px;font-weight:500;color:#fff;text-shadow:0 1px 3px #000b;pointer-events:none}
+#toques button{position:absolute;touch-action:manipulation}
+#toques button:active{background:#fff3}
+#toques button:focus-visible{outline-offset:-3px}
+#metro{position:relative;height:66px;background:var(--hondo);touch-action:none;cursor:ew-resize;user-select:none}
+#cinta{width:100%;height:100%;display:block}
+#gancho{position:absolute;top:22px;width:52px;height:44px;cursor:grab;touch-action:none}
+#gancho:active{cursor:grabbing}
+.mandos{padding:8px 16px calc(10px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.maderas{display:grid;grid-template-columns:repeat(3,1fr)}
+.maderas button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid var(--filo);font-size:16px;white-space:nowrap}
+.maderas button+button{border-left:0}
+.maderas i{width:18px;height:18px;flex:none;background:url(a/petiribi.webp) 30% 20%/400px}
+[data-madera=laurel] i{background-image:url(a/laurel.webp)}
+[data-madera=laca] i{background:#e4e0d6}
+.maderas button[aria-pressed=true],.vista button[aria-pressed=true],.cual button[aria-pressed=true]{background:var(--crema);color:var(--tinta);font-weight:700}
+#resumen{font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}
+.vista{position:absolute;top:8px;right:8px;display:flex;background:var(--hondo)}
+.vista button{min-height:44px;min-width:60px;padding:0 13px;font-size:16px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;background:var(--crema);color:var(--tinta);border:1px solid var(--crema);font-weight:700;text-decoration:none;transition:transform .12s}
+.boton:active{transform:scale(.97)}
+.boton.hueco{background:none;color:inherit;font-weight:500}
+
+section:not(#juego){padding:72px 20px;max-width:1280px;margin:0 auto}
+.cab{margin-bottom:36px;max-width:620px}
+.cab p{margin-top:12px;font-size:19px}
+fieldset{border:0;border-top:1px solid var(--filo);padding:22px 0 30px;min-width:0}
+legend{float:left;width:100%;font-size:22px;font-weight:500;margin-bottom:14px;letter-spacing:-.01em}
+legend+*{clear:both}
+label{display:block;font-size:16px}
+input:not([type=radio],[type=file]),textarea{display:block;width:100%;margin-top:4px;background:var(--hondo);border:0;border-bottom:2px solid var(--crema);padding:11px 12px;font-size:18px;border-radius:0;resize:vertical}
+::placeholder{color:#ddd5c3a6}
+.que{display:flex;flex-wrap:wrap;gap:8px}
+.que label{position:relative}
+.que input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.que span{display:flex;align-items:center;min-height:48px;padding:0 16px;border:1px solid var(--filo);pointer-events:none}
+.que input:checked+span{background:var(--crema);color:var(--tinta);font-weight:700}
+.que input:focus-visible+span{outline:3px solid #f2c862}
+.medidas label{float:left;width:calc(50% - 6px)}
+.medidas label:first-of-type{margin-right:12px}
+.medidas .nota{clear:both;padding-top:12px}
+.nota{font-size:16px;opacity:.85;margin-top:10px}
+.foto label{position:relative;cursor:pointer}
+.foto input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.foto label:focus-within{outline:3px solid #f2c862}
+figure{margin-top:14px}
+figure img{display:block;max-width:100%;max-height:320px}
+figure button{min-height:48px;text-decoration:underline;font-size:16px}
+.cual{display:flex;margin-bottom:10px}
+.cual button{flex:1;min-height:48px;border:1px solid var(--filo);font-size:16px}
+#muro{display:block;width:100%;background:#2f3a45;touch-action:manipulation;cursor:crosshair;border:1px solid var(--filo)}
+#marcas{list-style:none;margin-top:6px}
+#marcas li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--filo);font-size:16px}
+#marcas button{min-height:48px;min-width:56px;text-decoration:underline;font-size:16px}
+.datos label{margin-bottom:16px}
+.error{color:#ffd28a;margin:-8px 0 16px;font-weight:700}
+.sale{background:var(--crema);color:var(--tinta);padding:22px 18px}
+#mensaje{white-space:pre-line;margin:14px 0 20px;padding-left:14px;border-left:3px solid var(--pizarra);overflow-wrap:anywhere;font-size:17px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px}
+.sale .boton{background:var(--tinta);border-color:var(--tinta);color:var(--crema);flex:1 1 200px}
+.sale .boton.hueco{background:none;color:var(--tinta)}
+.sale :focus-visible{outline-color:var(--tinta)}
+
+.tablas,.otros,#trabajo ol{list-style:none}
+.tablas li{display:grid;gap:6px;padding:150px 0 30px;background:url(a/petiribi.webp) 0 0/900px 471px no-repeat;background-size:900px 150px;position:relative}
+.tablas li h3{margin-top:14px;font-size:30px}
+.tablas li p{max-width:46ch}
+.tablas .t-laurel{background-image:url(a/laurel.webp)}
+.tablas .t-laca{background-image:linear-gradient(100deg,#eeeae1,#d5d0c4)}
+.tablas li{background-size:max(900px,100%) 150px}
+.otros{margin-top:14px}
+.otros li{border-top:1px solid var(--filo);padding:18px 0;display:grid;gap:4px}
+#trabajo ol{counter-reset:p}
+#trabajo li{counter-increment:p;border-top:1px solid var(--filo);padding:20px 0 24px 64px;position:relative}
+#trabajo li::before{content:"0" counter(p);position:absolute;left:0;top:18px;font-size:30px;font-weight:300}
+.hacemos{margin-top:18px;font-size:clamp(26px,4vw,40px);line-height:1.15;letter-spacing:-.02em;max-width:18em;text-wrap:balance}
+.quemada{height:190px;margin-bottom:34px;background:url(a/petiribi.webp) 40% 30%/1100px;display:flex;align-items:center;padding-left:32px}
+.fuego{width:104px;color:#3b1c08;opacity:.86;mix-blend-mode:multiply;filter:drop-shadow(0 0 3px #3b1c08aa)}
+#contacto>p{margin:10px 0 24px;font-size:20px}
+footer{padding:28px 20px 100px;border-top:1px solid var(--filo);font-size:16px;text-align:left;max-width:1280px;margin:0 auto}
+#amano{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;gap:12px;background:var(--hondo);padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:16px;line-height:1.2;box-shadow:0 -6px 20px #0004}
+#amano span{flex:1}
+
+@media (max-width:374px){#aviso{letter-spacing:-.035em}.marca small{display:none}}
+@media (max-height:700px) and (max-width:899px){.titulo h1{font-size:28px}.titulo p{display:none}#juego header{padding-block:2px}.mandos{padding-top:6px;gap:6px}.mandos .boton{min-height:46px}}
+@media (min-width:640px){.titulo h1{font-size:48px}}
+@media (min-width:900px){
+  #juego{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:640px}
+  #juego header{grid-column:1/-1;padding:10px 32px;gap:28px}
+  #menu{display:none}
+  #nav{position:static;display:flex;flex-direction:row;background:none;border:0;gap:26px}
+  #nav a{padding:10px 0;min-height:44px;font-size:17px}#nav a+a{border:0}#nav a:hover{text-decoration:underline;text-underline-offset:6px}
+  .titulo{grid-column:1;grid-row:2;align-self:center;padding:0 28px 0 32px}
+  .titulo h1{font-size:76px;line-height:.95;letter-spacing:-.045em}
+  .titulo p{font-size:19px;margin-top:18px;line-height:1.4;display:block}
+  .mandos{grid-column:1;grid-row:3;padding:0 28px 28px 32px;gap:14px}
+  .obra{grid-column:2;grid-row:2/4}
+  .vista{top:14px;right:14px}
+  .maderas{grid-template-columns:repeat(3,auto)}.maderas button{gap:6px;padding:0 6px}.maderas i{width:14px;height:14px}
+  section:not(#juego){padding:110px 48px}
+  #pedido{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start}
+  .que,.medidas{grid-column:1}.foto{grid-column:1}.puntos{grid-column:1}.datos{grid-column:1}
+  .sale{grid-column:2;grid-row:1/6;position:sticky;top:60px;padding:32px}
+  .tablas{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+  .tablas li{padding-top:300px;background-size:900px 280px;align-content:start}
+  .tablas li:nth-child(2){margin-top:60px}.tablas li:nth-child(3){margin-top:120px}
+  .tablas .t-laca{background-size:100% 280px}
+  .tablas .t-petiribi,.tablas .t-laurel{background-size:auto 280px}
+  .otros{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  #trabajo ol{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  #trabajo li{padding:74px 0 0}
+  .quemada{height:300px;justify-content:flex-end;padding-right:80px}.fuego{width:170px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* celular acostado: mandos a la izquierda, obra y cinta enteras a la derecha */
+@media (orientation:landscape) and (max-height:500px) and (max-width:999px){
+  #juego{display:grid;grid-template-columns:324px minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:0;height:100svh}
+  #juego header{grid-column:1;grid-row:1;padding:4px 12px;gap:4px;min-width:0}
+  #juego header .marca small{display:none}
+  .titulo{grid-column:1;grid-row:2;align-self:center;padding:0 12px}
+  .titulo h1{font-size:30px;letter-spacing:-.03em;line-height:1}
+  .titulo p{display:none}
+  .obra{grid-column:2;grid-row:1/-1;min-height:0}
+  #escena{min-height:0}
+  .mandos{grid-column:1;grid-row:3;padding:4px 12px 10px;gap:6px;min-width:0}
+  .maderas button{padding-inline:3px;gap:5px;min-width:0;white-space:nowrap}
+  .maderas button i{width:13px;height:13px;flex:none}
+  #menu{display:block}
+  #nav{position:absolute;top:100%;left:12px;right:12px;display:none;flex-direction:column;gap:0;background:var(--hondo);border:1px solid var(--filo)}
+  #nav.abierto{display:flex}
+  #nav a{padding:9px 14px;min-height:44px}
+  #nav a+a{border-top:1px solid var(--filo)}
+}
+</style>
+</head>
+<body>
+<p id="aviso">Muestra de Abrimos. No es la página oficial.</p>
+<main>
+<section id="juego" aria-labelledby="t-juego">
+  <header>
+    <a class="marca" href="#juego"><svg class="runa" viewBox="0 0 425 387" aria-hidden="true" fill="currentColor"><path d="M213 0 292 39 87 142 169 184 90 223 0 180V103ZM337 60 425 103V184L0 387V305L338 142 255 101ZM337 264 425 308V387L254 303Z"/></svg><span>Othila<small>Diseño y carpintería</small></span></a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" aria-label="Secciones"><a href="#espacio">Tu espacio</a><a href="#maderas">Maderas</a><a href="#trabajo">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav>
+    <button id="sonido" type="button" aria-pressed="true">Sonido: sí</button>
+  </header>
+  <div class="titulo"><h1 id="t-juego">La veta sigue.</h1><p>Tirá la cinta hasta tu pared. Tocá un módulo para cambiarlo.</p></div>
+  <div class="obra">
+    <div id="escena"><canvas id="pared" role="img" aria-label="Cocina a medida vista de frente"></canvas><div id="toques"></div><p id="pista">Tocá un mueble y cambialo.</p><div class="vista" role="group" aria-label="Vista"><button type="button" data-vista="plano" aria-pressed="false">Plano</button><button type="button" data-vista="real" aria-pressed="true">Real</button></div></div>
+    <div id="metro"><canvas id="cinta" aria-hidden="true"></canvas><button id="gancho" type="button" role="slider" aria-label="Ancho de la pared: gancho de la cinta" aria-valuemin="160" aria-valuemax="420"></button></div>
+  </div>
+  <div class="mandos">
+    <div class="maderas" role="group" aria-label="Madera">
+      <button type="button" data-madera="petiribi" aria-pressed="true"><i></i>Petiribí</button>
+      <button type="button" data-madera="laurel" aria-pressed="false"><i></i>Laurel</button>
+      <button type="button" data-madera="laca" aria-pressed="false"><i></i>Laca clara</button>
+    </div>
+    <p id="resumen" aria-live="polite"></p>
+    <a class="boton" href="#espacio">Pedir presupuesto</a>
+  </div>
+</section>
+
+<section id="espacio" aria-labelledby="t-espacio">
+  <div class="cab"><h2 id="t-espacio">Tu espacio</h2><p>Lo que igual te iban a preguntar, todo junto. Sale un mensaje listo para WhatsApp.</p></div>
+  <form id="pedido" novalidate>
+    <fieldset class="que"><legend>Qué querés</legend>
+      <label><input type="radio" name="que" value="cocina" checked><span>Cocina</span></label><label><input type="radio" name="que" value="placard"><span>Placard</span></label><label><input type="radio" name="que" value="escritorio"><span>Escritorio</span></label><label><input type="radio" name="que" value="puerta"><span>Puerta</span></label><label><input type="radio" name="que" value="local"><span>Local</span></label>
+    </fieldset>
+    <fieldset class="medidas"><legend>Medidas de la pared, en cm</legend>
+      <label>Ancho<input id="ancho" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <label>Alto<input id="alto" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="260"></label>
+      <p class="nota" id="nota-diseno"></p>
+    </fieldset>
+    <fieldset class="foto"><legend>Foto del lugar</legend>
+      <label class="boton hueco">Elegir foto<input id="foto" type="file" accept="image/*"></label>
+      <figure id="vista-foto" hidden><img alt="La foto que elegiste" id="img-foto"><button type="button" id="sacar-foto">Sacar foto</button></figure>
+      <p class="nota">No se sube a ningún lado. Acordate de adjuntarla en el WhatsApp.</p>
+    </fieldset>
+    <fieldset class="puntos"><legend>Dónde están agua, gas y enchufes</legend>
+      <div class="cual" role="group" aria-label="Qué vas a marcar">
+        <button type="button" data-punto="agua" aria-pressed="true">Agua</button><button type="button" data-punto="gas" aria-pressed="false">Gas</button><button type="button" data-punto="enchufe" aria-pressed="false">Enchufe</button>
+      </div>
+      <svg id="muro" tabindex="0" role="application" aria-label="Tu pared. Tocá para marcar. Con teclado: flechas para moverte y Enter para marcar."></svg>
+      <ul id="marcas"></ul>
+      <p class="nota">Tocá la pared donde esté cada uno. Sirve aunque sea a ojo.</p>
+    </fieldset>
+    <fieldset class="datos"><legend>Sobre vos</legend>
+      <label>Qué guardás<textarea id="guardas" rows="3" maxlength="400" placeholder="Ollas grandes, electrodomésticos, mucha vajilla…"></textarea></label>
+      <label>Barrio o ciudad<input id="ciudad" maxlength="60" autocomplete="address-level2"></label>
+      <p class="error" id="e-ciudad" hidden>Falta el barrio o la ciudad.</p>
+      <label>Tu nombre<input id="nombre" maxlength="40" autocomplete="name"></label>
+      <p class="error" id="e-nombre" hidden>Falta tu nombre.</p>
+    </fieldset>
+    <div class="sale">
+      <h3>Así llega el pedido</h3>
+      <p id="mensaje"></p>
+      <div class="acciones"><button class="boton" type="submit">Enviar por WhatsApp</button><button class="boton hueco" type="button" id="copiar">Copiar</button><button class="boton hueco" type="button" id="bajar">Bajar el plano (PNG)</button></div>
+      <p class="nota" id="aviso-pedido" role="status">En la muestra, WhatsApp se abre sin número.</p>
+    </div>
+  </form>
+</section>
+
+<section id="maderas" aria-labelledby="t-maderas">
+  <div class="cab"><h2 id="t-maderas">Maderas y terminaciones</h2><p>Cómo cuidarlas para que envejezcan bien.</p></div>
+  <ul class="tablas">
+    <li class="t-petiribi"><h3>Petiribí</h3><p>Marrón dorado, veta marcada. No le apoyes calor directo: usá posafuentes.</p></li>
+    <li class="t-laurel"><h3>Laurel</h3><p>Más claro y parejo. Evitá el sol directo, que cambia el tono con el tiempo.</p></li>
+    <li class="t-laca"><h3>Laca clara</h3><p>Lisa, sin veta. Paño apenas húmedo y secar enseguida. Sin esponjas ásperas.</p></li>
+  </ul>
+  <ul class="otros">
+    <li><h3>Hierro negro</h3><p>Paño suave y seco. Si se moja, secalo para que no se marque.</p></li>
+    <li><h3>Vidrio</h3><p>Trapo de microfibra. Que el líquido no chorree sobre la madera.</p></li>
+    <li><h3>Mesada</h3><p>Tabla para cortar y posafuentes, sea cual sea la piedra.</p></li>
+  </ul>
+</section>
+
+<section id="trabajo" aria-labelledby="t-trabajo">
+  <div class="cab"><h2 id="t-trabajo">Cómo trabajamos</h2><p>«Pensamos tus muebles con vos, no para vos».</p></div>
+  <ol>
+    <li><h3>Idea</h3><p>Nos contás qué espacio es y qué necesitás guardar.</p></li>
+    <li><h3>Diseño con vos</h3><p>Plano y vista del mueble. Se cambia lo que haga falta.</p></li>
+    <li><h3>Taller</h3><p>Maderas, hierro negro y vidrio, cortados a tu medida.</p></li>
+    <li><h3>Colocación</h3><p>El mueble llega a su lugar y queda puesto.</p></li>
+  </ol>
+  <p class="hacemos">Cocinas, oficinas, casas, locales, escritorios y puertas.</p>
+</section>
+
+<section id="contacto" aria-labelledby="t-contacto">
+  <div class="quemada"><svg class="fuego" viewBox="0 0 425 387" aria-hidden="true" fill="currentColor"><path d="M213 0 292 39 87 142 169 184 90 223 0 180V103ZM337 60 425 103V184L0 387V305L338 142 255 101ZM337 264 425 308V387L254 303Z"/></svg></div>
+  <h2 id="t-contacto">¿Lo pensamos?</h2>
+  <p>Mendoza.</p>
+  <div class="acciones"><a class="boton" href="#espacio">Armar mi pedido</a><a class="boton hueco" href="https://www.instagram.com/othila.diseno/" rel="noopener" target="_blank">@othila.diseno en Instagram</a></div>
+</section>
+</main>
+<footer><p>Muestra hecha por Abrimos. No es la página oficial. Muebles, texturas y medidas de ejemplo.</p></footer>
+<div id="amano" hidden><span></span><a class="boton" href="#espacio">Pedir</a></div>
+<script>
+"use strict";
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const QUIETO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MIN = 160, MAX = 420, TABLA = { w: 440, h: 230 };
+const NOMBRE = { petiribi: "petiribí", laurel: "laurel", laca: "laca clara" };
+const TIPO = { puerta: "puerta", cajones: "cajones", abierto: "abierto con estante", vidrio: "vidrio con hierro negro" };
+const PROYECTO = "Proyecto 070 (número de ejemplo)";
+const DEF = { caj: "cajones", f0: "puerta", f1: "puerta", f2: "puerta", caj2: "cajones", torre: "puerta", acaj: "abierto", af0: "puerta", af1: "vidrio", af2: "puerta", acaj2: "vidrio" };
+const RUNA = new Path2D("M213 0 292 39 87 142 169 184 90 223 0 180V103ZM337 60 425 103V184L0 387V305L338 142 255 101ZM337 264 425 308V387L254 303Z");
+const limita = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* ---------- estado ---------- */
+const e = { W: 284, madera: "petiribi", plano: false, cfg: {}, que: "cocina", ancho: "", alto: "", guardas: "", ciudad: "", nombre: "", punto: "agua", marcas: [], sonido: true };
+try { Object.assign(e, JSON.parse(localStorage.getItem("othila-muestra") || "{}")); } catch { }
+e.W = limita(Math.round(+e.W) || 284, MIN, MAX);
+const guarda = () => { try { localStorage.setItem("othila-muestra", JSON.stringify(e)); } catch { } };
+
+/* ---------- el carpintero: qué entra en W cm ---------- */
+function armado(W) {
+  const torre = W >= 220 ? 60 : 0, L = W - torre - 3.6;
+  const caj = L >= 200 ? 60 : L >= 170 ? 45 : 40, horno = torre ? 0 : 60, caj2 = L >= 300 ? 60 : 0;
+  const R = L - caj - horno - caj2, n = Math.max(1, Math.ceil(R / 80)), base = Math.floor(R / n / 5) * 5;
+  let extra = Math.floor((R - base * n) / 5);
+  const flex = Array.from({ length: n }, () => base + (extra-- > 0 ? 5 : 0));
+  const sobra = R - flex.reduce((a, b) => a + b, 0), tapa = 1.8 + sobra / 2;
+  const fila = [["caj", caj], ["f0", flex[0]]];
+  if (horno) fila.push(["horno", 60]);
+  flex.slice(1).forEach((w, i) => fila.push(["f" + (i + 1), w]));
+  if (caj2) fila.push(["caj2", caj2]);
+  const anafe = horno ? "horno" : n > 1 ? "f1" : "caj";
+  const m = []; let x = tapa;
+  for (const [k, w] of fila) {
+    m.push({ k, clase: k === "horno" ? "horno" : "base", x, w, y0: 10, y1: 87 });
+    m.push({ k: "a" + k, clase: k === anafe ? "campana" : "alta", x, w, y0: k === anafe ? 172 : 148, y1: 220 });
+    x += w;
+  }
+  if (torre) m.push({ k: "torre", clase: "torre", x, w: 60, y0: 10, y1: 220 });
+  return { W, tapa, torre: !!torre, finBase: x, mods: m, anafe, pileta: "f0" };
+}
+const tipoDe = m => m.clase === "horno" ? "horno" : m.clase === "campana" ? "puerta" : e.cfg[m.k] || DEF[m.k] || "puerta";
+function cuenta(a = armado(e.W)) {
+  let cajones = 0;
+  for (const m of a.mods) if (tipoDe(m) === "cajones") cajones += m.clase === "torre" ? 2 : 3;
+  return { cajones, torre: a.torre };
+}
+const resumen = () => { const c = cuenta(); return `${e.W} cm, ${NOMBRE[e.madera]}, ${c.cajones === 1 ? "1 cajón" : c.cajones + " cajones"}, ${c.torre ? "1 torre" : "sin torre"}`; };
+
+/* ---------- texturas ---------- */
+const tex = {};
+const imagen = n => new Promise(ok => { const i = new Image(); i.onload = () => { tex[n] = i; ok(i); pide(); }; i.onerror = () => ok(null); i.src = `a/${n}.webp`; });
+const grano = (() => { const c = document.createElement("canvas"); c.width = c.height = 160; const g = c.getContext("2d"); if (!g) return c; const d = g.createImageData(160, 160); let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = s % 2 ? 255 : 0; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = s % 11; } g.putImageData(d, 0, 0); return c; })();
+
+/* ---------- dibujo real ---------- */
+// v: vista {g, x0, piso, s}; todo lo demás en cm (x desde la pared izquierda, y desde el piso)
+const X = (v, x) => v.x0 + x * v.s, Y = (v, y) => v.piso - y * v.s;
+function caja(v, x, y0, w, h, color) { v.g.fillStyle = color; v.g.fillRect(X(v, x), Y(v, y0 + h), w * v.s, h * v.s); }
+function veta(v, x, y0, w, h, madera) {
+  const g = v.g, dx = X(v, x), dy = Y(v, y0 + h), dw = w * v.s, dh = h * v.s;
+  if (dw <= 0 || dh <= 0) return;
+  const t = tex[madera];
+  if (t) { const k = t.width / TABLA.w, sx = limita(x, 0, TABLA.w - w) * k, sy = limita(TABLA.h - y0 - h, 0, TABLA.h - h) * k; g.drawImage(t, sx, sy, Math.max(1, w * k), Math.max(1, h * k), dx, dy, dw, dh); }
+  else { g.fillStyle = madera === "laca" ? "#e2ded3" : madera === "laurel" ? "#b89367" : "#96673b"; g.fillRect(dx, dy, dw, dh); }
+}
+function luz(v, x, y0, w, h) { // luz que entra de la izquierda, la misma para toda la cocina
+  const g = v.g, l = g.createLinearGradient(X(v, 0), 0, X(v, v.ancho), Y(v, 0) * .2);
+  l.addColorStop(0, "rgba(255,238,205,.16)"); l.addColorStop(.45, "rgba(255,238,205,0)"); l.addColorStop(1, "rgba(16,14,22,.2)");
+  caja(v, x, y0, w, h, l);
+}
+function frente(v, x, y0, w, h, madera) { // un frente con sus 3 mm de sombra alrededor
+  const g = v.g, j = Math.max(.16, .75 / v.s);
+  x += j; y0 += j; w -= 2 * j; h -= 2 * j;
+  if (w <= 0 || h <= 0) return;
+  veta(v, x, y0, w, h, madera); luz(v, x, y0, w, h);
+  g.fillStyle = "rgba(255,240,214,.34)"; g.fillRect(X(v, x), Y(v, y0 + h), w * v.s, 1);
+  g.fillStyle = "rgba(0,0,0,.3)"; g.fillRect(X(v, x), Y(v, y0) - 1, w * v.s, 1);
+}
+function tirador(v, cx, cy, largo, vertical) {
+  const g = v.g, gr = Math.max(2, 1.3 * v.s), l = largo * v.s;
+  const x = X(v, cx) - (vertical ? gr / 2 : l / 2), y = Y(v, cy) - (vertical ? l / 2 : gr / 2), w = vertical ? gr : l, h = vertical ? l : gr;
+  g.save(); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 3; g.shadowOffsetX = 2; g.shadowOffsetY = 2; g.fillStyle = "#17181a"; g.fillRect(x, y, w, h); g.restore();
+  g.fillStyle = "rgba(255,255,255,.22)"; g.fillRect(x, y, vertical ? 1 : w, vertical ? h : 1);
+}
+function hueco(v, x, y0, w, h, madera) { // interior del mueble, con estante
+  veta(v, x, y0, w, h, madera);
+  caja(v, x, y0, w, h, "rgba(22,13,8,.52)");
+  const g = v.g, s = g.createLinearGradient(0, Y(v, y0 + h), 0, Y(v, y0 + h - 16));
+  s.addColorStop(0, "rgba(0,0,0,.55)"); s.addColorStop(1, "rgba(0,0,0,0)"); caja(v, x, y0 + h - 16, w, 16, s);
+  const l = g.createLinearGradient(X(v, x), 0, X(v, x + 12), 0); l.addColorStop(0, "rgba(0,0,0,.45)"); l.addColorStop(1, "rgba(0,0,0,0)"); caja(v, x, y0, Math.min(12, w), h, l);
+}
+function loza(v, cx, y, w, h, color) {
+  const g = v.g, x = X(v, cx - w / 2), W = w * v.s, H = h * v.s, b = Y(v, y), l = g.createLinearGradient(x, 0, x + W, 0);
+  l.addColorStop(0, color[0]); l.addColorStop(.3, color[1]); l.addColorStop(1, color[2]);
+  g.fillStyle = l; g.beginPath(); g.moveTo(x + W * .08, b); g.bezierCurveTo(x - W * .05, b - H * .5, x + W * .05, b - H * .85, x + W * .3, b - H); g.lineTo(x + W * .7, b - H); g.bezierCurveTo(x + W * .95, b - H * .85, x + W * 1.05, b - H * .5, x + W * .92, b); g.fill();
+}
+const BARRO = ["#8d877c", "#d8d0bf", "#6d675c"], NEGRO = ["#222", "#55585a", "#111"];
+function cosas(v, m, est) {
+  if (m.w < 30) return;
+  loza(v, m.x + m.w * .34, est, 13, 17, BARRO); loza(v, m.x + m.w * .34 + 13, est, 9, 10, NEGRO);
+  for (let i = 0; i < 4; i++) caja(v, m.x + m.w * .5 - 11, m.y0 + 2 + i * 2.6, 22, 1.7, i % 2 ? "#cfc8b8" : "#e7e1d3");
+}
+function modulo(v, m, tipo, madera) {
+  const { x, w, y0, y1 } = m, h = y1 - y0, alta = m.clase === "alta" || m.clase === "campana", g = v.g;
+  if (w < 2) return;
+  if (m.clase === "horno") { frente(v, x, 66, w, 21, madera); tirador(v, x + w / 2, 82, 16); electro(v, x + 1, 24, w - 2, 41); frente(v, x, 10, w, 14, madera); return; }
+  if (m.clase === "torre") {
+    if (tipo === "cajones") { for (const [a, b] of [[10, 45], [45, 80]]) { frente(v, x, a, w, b - a, madera); tirador(v, x + w / 2, b - 6, 18); } }
+    else { frente(v, x, 10, w, 70, madera); tirador(v, x + w - 6, 68, 15, true); }
+    frente(v, x, 80, w, 6, madera); electro(v, x + 1, 86, w - 2, 57); frente(v, x, 143, w, 5, madera);
+    electro(v, x + 1, 148, w - 2, 36, true); frente(v, x, 184, w, 36, madera); return;
+  }
+  if (tipo === "cajones") {
+    for (const [a, b] of [[10, 43], [43, 69], [69, 87]]) { frente(v, x, a, w, b - a, madera); tirador(v, x + w / 2, b - 5.5, Math.min(22, w * .42)); }
+    return;
+  }
+  if (tipo === "puerta") {
+    const n = w > 60 ? 2 : 1;
+    for (let i = 0; i < n; i++) {
+      frente(v, x + i * w / n, y0, w / n, h, madera);
+      const borde = n === 2 ? x + w / 2 + (i ? 4.5 : -4.5) : x + w - 5;
+      if (alta) { caja(v, x + i * w / n + .4, y0, w / n - .8, 1.6, "rgba(20,10,4,.72)"); }
+      else tirador(v, borde, y1 - 13, 14, true);
+    }
+    return;
+  }
+  // abierto o vidrio
+  hueco(v, x, y0, w, h, madera);
+  const est = y0 + h * .5;
+  caja(v, x, est - 3, w, 6, "rgba(0,0,0,.22)");
+  veta(v, x + 1.8, est - 1, w - 3.6, 2.2, madera); caja(v, x + 1.8, est + .8, w - 3.6, .5, "rgba(255,240,214,.4)");
+  cosas(v, { x, w, y0, y1 }, est + 1.2);
+  const t = 1.8; // canto del mueble
+  for (const [a, b, c, d] of [[x, y0, t, h], [x + w - t, y0, t, h], [x, y1 - t, w, t], [x, y0, w, t]]) veta(v, a, b, c, d, madera);
+  caja(v, x, y0, w, .5, "rgba(0,0,0,.45)"); caja(v, x, y1 - .5, w, .5, "rgba(255,240,214,.45)");
+  if (tipo === "vidrio") {
+    const X0 = X(v, x), Y0 = Y(v, y1), W = w * v.s, H = h * v.s, gr = g.createLinearGradient(X0, Y0, X0 + W, Y0 + H);
+    gr.addColorStop(0, "rgba(205,228,235,.30)"); gr.addColorStop(.3, "rgba(205,228,235,.07)"); gr.addColorStop(.42, "rgba(255,255,255,.26)"); gr.addColorStop(.52, "rgba(205,228,235,.05)"); gr.addColorStop(1, "rgba(205,228,235,.16)");
+    g.fillStyle = gr; g.fillRect(X0, Y0, W, H);
+    const m2 = Math.max(2, 2 * v.s), n = w > 60 ? 2 : 1;
+    g.strokeStyle = "#16181a"; g.lineWidth = m2;
+    for (let i = 0; i < n; i++) g.strokeRect(X0 + i * W / n + m2 / 2 + .5, Y0 + m2 / 2, W / n - m2 - 1, H - m2);
+    g.strokeStyle = "rgba(255,255,255,.18)"; g.lineWidth = 1;
+    for (let i = 0; i < n; i++) g.strokeRect(X0 + i * W / n + 1, Y0 + 1, W / n - 2, H - 2);
+    tirador(v, n === 2 ? x + w / 2 - 4 : x + w - 4.5, alta ? y0 + 14 : y1 - 14, 11, true);
+  }
+}
+function electro(v, x, y, w, h, chico) {
+  const g = v.g, X0 = X(v, x), Y0 = Y(v, y + h), W = w * v.s, H = h * v.s, gr = g.createLinearGradient(X0, Y0, X0 + W, Y0 + H);
+  gr.addColorStop(0, "#34383d"); gr.addColorStop(.35, "#15171a"); gr.addColorStop(1, "#0b0c0e");
+  g.fillStyle = gr; g.fillRect(X0, Y0, W, H);
+  g.strokeStyle = "#6b6f73"; g.lineWidth = 1; g.strokeRect(X0 + .5, Y0 + .5, W - 1, H - 1);
+  const vx = chico ? w * .7 : w * .8, l = g.createLinearGradient(X0, Y0, X0 + W * .8, Y0 + H);
+  l.addColorStop(.2, "rgba(255,255,255,0)"); l.addColorStop(.38, "rgba(255,255,255,.13)"); l.addColorStop(.55, "rgba(255,255,255,0)");
+  g.fillStyle = l; g.fillRect(X(v, x + 3), Y(v, y + h - (chico ? 6 : 14)), (vx) * v.s, (h - (chico ? 10 : 19)) * v.s);
+  g.strokeStyle = "rgba(255,255,255,.16)"; g.strokeRect(X(v, x + 3), Y(v, y + h - (chico ? 6 : 14)), vx * v.s, (h - (chico ? 10 : 19)) * v.s);
+  if (!chico) { caja(v, x + 7, y + h - 9.5, w - 14, 2, "#a7aaad"); caja(v, x + 7, y + h - 10.2, w - 14, .7, "#000"); }
+  else caja(v, x + w - 9, y + 5, 2, h - 10, "#8e9295");
+}
+function pared(v, cw, ch) {
+  const g = v.g, fin = X(v, v.ancho);
+  g.fillStyle = "#cbc5b7"; g.fillRect(0, 0, cw, ch);
+  const l = g.createLinearGradient(0, 0, Math.max(fin, 200), v.piso);
+  l.addColorStop(0, "rgba(255,247,226,.55)"); l.addColorStop(.6, "rgba(255,247,226,0)"); l.addColorStop(1, "rgba(60,52,44,.16)");
+  g.fillStyle = l; g.fillRect(0, 0, cw, v.piso);
+  // la pared que sigue (rincón) y la de la izquierda
+  const r = g.createLinearGradient(fin, 0, fin + 60, 0); r.addColorStop(0, "rgba(40,36,34,.42)"); r.addColorStop(1, "rgba(40,36,34,.2)");
+  g.fillStyle = r; g.fillRect(fin, 0, cw - fin, v.piso);
+  g.fillStyle = "rgba(40,36,34,.24)"; g.fillRect(0, 0, v.x0, v.piso);
+  const p = g.createPattern(grano, "repeat"); if (p) { g.fillStyle = p; g.fillRect(0, 0, cw, v.piso); }
+  // piso
+  const f = g.createLinearGradient(0, v.piso, 0, ch); f.addColorStop(0, "#4d4942"); f.addColorStop(.25, "#6b665d"); f.addColorStop(1, "#8a847a");
+  g.fillStyle = f; g.fillRect(0, v.piso, cw, ch - v.piso); if (p) { g.fillStyle = p; g.fillRect(0, v.piso, cw, ch - v.piso); }
+}
+function cocina(v, mods, a, madera) {
+  const g = v.g;
+  // sombras sobre la pared
+  g.save(); g.shadowColor = "rgba(30,22,14,.42)"; g.shadowBlur = 11 * v.s; g.shadowOffsetX = 6 * v.s; g.shadowOffsetY = 6 * v.s; g.fillStyle = "#3a2a1c";
+  for (const m of mods) if (m.clase !== "base" && m.clase !== "horno") g.fillRect(X(v, m.x), Y(v, m.y1), m.w * v.s, (m.y1 - m.y0) * v.s);
+  g.fillRect(X(v, 0), Y(v, 87), a.finBase * v.s, 77 * v.s); g.restore();
+  // sombra en el piso
+  const s = g.createLinearGradient(0, v.piso, 0, v.piso + 12 * v.s); s.addColorStop(0, "rgba(10,8,6,.6)"); s.addColorStop(1, "rgba(10,8,6,0)");
+  g.fillStyle = s; g.fillRect(X(v, 0), v.piso, v.ancho * v.s + 6, 12 * v.s);
+  caja(v, 2, 0, v.ancho - 4, 10, "#1d1c1b"); caja(v, 2, 0, v.ancho - 4, .8, "#4a4845");
+  // cajas (lo que se ve en las juntas)
+  for (const m of mods) caja(v, m.x, m.y0, m.w, m.y1 - m.y0, "#22140a");
+  // tapas laterales
+  const tapa = (x, w, y0, h) => { veta(v, x, y0, w, h, madera); luz(v, x, y0, w, h); caja(v, x + w - .5, y0, .5, h, "rgba(0,0,0,.35)"); };
+  tapa(0, a.tapa, 10, 77); tapa(v.ancho - a.tapa, a.tapa, 10, a.torre ? 210 : 77);
+  for (const m of mods) modulo(v, m, tipoDe(m), madera);
+  const altas = mods.filter(m => m.clase === "alta" || m.clase === "campana");
+  if (altas.length) tapa(0, a.tapa, altas[0].y0, 220 - altas[0].y0);
+  // luz bajo alacena
+  g.save(); g.globalCompositeOperation = "soft-light";
+  for (const m of altas) { const h = m.y0 - 91, l = g.createLinearGradient(0, Y(v, m.y0), 0, Y(v, m.y0 - h)); l.addColorStop(0, "rgba(255,222,150,1)"); l.addColorStop(1, "rgba(255,222,150,0)"); caja(v, m.x, m.y0 - h, m.w, h, l); }
+  g.globalCompositeOperation = "source-over";
+  for (const m of altas) { const l = g.createLinearGradient(0, Y(v, m.y0), 0, Y(v, m.y0 - 26)); l.addColorStop(0, "rgba(255,214,135,.5)"); l.addColorStop(1, "rgba(255,214,135,0)"); caja(v, m.x, m.y0 - 26, m.w, 26, l); caja(v, m.x + 3, m.y0 - .9, m.w - 6, .9, "#ffecc2"); }
+  g.restore();
+  const c = mods.find(m => m.clase === "campana");
+  if (c && c.w > 20) { caja(v, c.x + 1, 165, c.w - 2, 7, "#222527"); caja(v, c.x + 1, 170.6, c.w - 2, .7, "#8b8f92"); caja(v, c.x + 4, 165, c.w - 8, .8, "#ffecc2"); }
+  // mesada de piedra
+  const fin = a.finBase, mx = X(v, 0), mw = fin * v.s + 1.5 * v.s, my = Y(v, 91.5), mh = Math.max(4, 4.5 * v.s);
+  if (tex.piedra) { const k = tex.piedra.width / 440; g.drawImage(tex.piedra, 0, 0, Math.max(1, Math.min(512, fin * k)), 64, mx, my, mw, mh); } else { g.fillStyle = "#3b3b3e"; g.fillRect(mx, my, mw, mh); }
+  g.fillStyle = "rgba(255,255,255,.34)"; g.fillRect(mx, my, mw, 1); g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(mx, my + mh, mw, Math.max(2, 1.6 * v.s));
+  const pl = mods.find(m => m.k === a.pileta), an = mods.find(m => m.k === a.anafe);
+  if (pl && pl.w > 20) { // canilla de hierro negro
+    const cx = pl.x + pl.w / 2; g.save(); g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 4; g.shadowOffsetX = 4; g.shadowOffsetY = 2;
+    g.strokeStyle = "#161719"; g.lineCap = "round"; g.lineWidth = Math.max(2.2, 2.2 * v.s); g.beginPath(); g.moveTo(X(v, cx + 6), Y(v, 91.5)); g.lineTo(X(v, cx + 6), Y(v, 118)); g.arc(X(v, cx - 1), Y(v, 118), 7 * v.s, 0, Math.PI, true); g.lineTo(X(v, cx - 8), Y(v, 112)); g.stroke(); g.restore();
+    caja(v, cx + 3.5, 91.5, 5, 2.5, "#161719"); caja(v, cx + 7, 97, 5, 1.6, "#161719");
+  }
+  if (an && an.w > 20) { const w = Math.min(56, an.w - 6), x = an.x + (an.w - w) / 2; caja(v, x, 91.5, w, 1.5, "#0d0e10"); for (const p of [.12, .42, .72]) { caja(v, x + w * p, 93, w * .16, 1.6, "#1b1d20"); caja(v, x + w * p + 1, 94.6, w * .16 - 2, .9, "#3a3d41"); } loza(v, x + w * .2, 95.4, 18, 12, ["#2b2e31", "#80868b", "#1a1c1e"]); }
+  // la marca, grabada a fuego
+  const d = mods.find(m => m.clase === "torre" && m.w > 40) || mods.find(m => m.k === "f0");
+  if (d) marca(v, d.clase === "torre" ? d.x + d.w / 2 : d.x + d.w / 2 - (d.w > 60 ? d.w / 4 : 0), d.clase === "torre" ? 202 : 50, 24, d.clase === "torre" || tipoDe(d) === "puerta");
+}
+function marca(v, cx, cy, ancho, si) {
+  if (!si) return;
+  const g = v.g, k = ancho * v.s / 425;
+  g.save(); g.translate(X(v, cx) - 212.5 * k, Y(v, cy) - 193.5 * k); g.scale(k, k); g.globalCompositeOperation = "multiply";
+  g.shadowColor = "rgba(60,26,6,.85)"; g.shadowBlur = Math.max(2, 2 * v.s); g.fillStyle = "rgba(70,34,10,.8)"; g.fill(RUNA); g.restore();
+}
+
+/* ---------- dibujo de plano ---------- */
+function plano(v, mods, a, cw, ch, letra = 16, fondo = true) {
+  const g = v.g, T = "#ddd5c3", px = Math.max(1, letra / 14);
+  g.save();
+  if (fondo) {
+    g.fillStyle = "#2f3b47"; g.fillRect(0, 0, cw, ch);
+    g.strokeStyle = "rgba(221,213,195,.08)"; g.lineWidth = 1; g.beginPath();
+    for (let x = v.x0 % (20 * v.s); x < cw; x += 20 * v.s) { g.moveTo(x, 0); g.lineTo(x, ch); }
+    for (let y = v.piso % (20 * v.s); y > 0; y -= 20 * v.s) { g.moveTo(0, y); g.lineTo(cw, y); } g.stroke();
+  }
+  const R = (x, y0, w, h) => g.strokeRect(X(v, x), Y(v, y0 + h), w * v.s, h * v.s);
+  const Li = (a1, b1, a2, b2) => { g.beginPath(); g.moveTo(X(v, a1), Y(v, b1)); g.lineTo(X(v, a2), Y(v, b2)); g.stroke(); };
+  const abre = (x, y0, w, h, der) => { g.setLineDash([4 * px, 4 * px]); g.lineWidth = px * .8; const o = der ? x + w : x, q = der ? x : x + w; Li(q, y0 + h, o, y0 + h / 2); Li(o, y0 + h / 2, q, y0); g.setLineDash([]); g.lineWidth = 1.3 * px; };
+  g.strokeStyle = T; g.lineWidth = 1.3 * px;
+  Li(-4, 0, v.ancho + 4, 0); R(0, 10, a.tapa, 77); R(v.ancho - a.tapa, 10, a.tapa, a.torre ? 210 : 77); Li(3, 0, 3, 10); Li(v.ancho - 3, 0, v.ancho - 3, 10);
+  R(0, 87, a.finBase, 4);
+  for (const m of mods) {
+    const t = tipoDe(m), { x, w, y0, y1 } = m, h = y1 - y0;
+    if (w < 2) continue;
+    R(x, y0, w, h);
+    if (m.clase === "horno") { R(x + 4, 24, w - 8, 41); Li(x + 8, 58, x + w - 8, 58); Li(x, 66, x + w, 66); }
+    else if (m.clase === "torre") { R(x + 4, 86, w - 8, 57); Li(x + 9, 134, x + w - 9, 134); R(x + 4, 148, w - 8, 36); Li(x, 80, x + w, 80); Li(x, 184, x + w, 184); if (t === "cajones") { Li(x, 45, x + w, 45); Li(x + w / 2 - 8, 74, x + w / 2 + 8, 74); Li(x + w / 2 - 8, 39, x + w / 2 + 8, 39); } else abre(x, 10, w, 70, false); abre(x, 184, w, 36, false); }
+    else if (t === "cajones") { for (const [p, q] of [[10, 43], [43, 69], [69, 87]]) { R(x, p, w, q - p); Li(x + w / 2 - 7, q - 6, x + w / 2 + 7, q - 6); } }
+    else if (t === "puerta") { const n = w > 60 ? 2 : 1; for (let i = 0; i < n; i++) { R(x + i * w / n, y0, w / n, h); abre(x + i * w / n, y0, w / n, h, n === 2 ? i === 0 : true); } }
+    else { R(x + 2, y0 + 2, w - 4, h - 4); Li(x + 2, y0 + h / 2, x + w - 2, y0 + h / 2); if (t === "vidrio") { Li(x + w * .25, y0 + h * .62, x + w * .5, y0 + h * .86); Li(x + w * .38, y0 + h * .62, x + w * .55, y0 + h * .79); } }
+  }
+  const c = mods.find(m => m.clase === "campana"); if (c && c.w > 20) R(c.x, 165, c.w, 7);
+  // cotas
+  g.fillStyle = T; g.font = `500 ${letra}px Grotesk, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = px;
+  const fondoTxt = fondo ? "#2f3b47" : "#fff0";
+  const num = (t, x, y) => { const m = g.measureText(t).width + 5; g.fillStyle = fondoTxt; g.fillRect(x - m / 2, y - letra * .6, m, letra * 1.2); g.fillStyle = T; g.fillText(t, x, y); };
+  const cota = (x1, x2, y, t) => { g.beginPath(); g.moveTo(X(v, x1), y); g.lineTo(X(v, x2), y); for (const x of [x1, x2]) { g.moveTo(X(v, x), y - 5 * px); g.lineTo(X(v, x), y + 5 * px); } g.stroke(); num(t, (X(v, x1) + X(v, x2)) / 2, y); };
+  for (const m of mods) if (m.clase === "base" || m.clase === "horno" || m.clase === "torre") if (m.w > 25) cota(m.x, m.x + m.w, v.piso + letra * .85, String(Math.round(m.w)));
+  cota(0, v.ancho, v.piso + letra * 2.2, `${Math.round(v.ancho)} cm`);
+  const xr = X(v, v.ancho) + letra * .72;
+  for (const [p, q] of [[0, 91], [91, 148], [148, 220]]) { g.beginPath(); g.moveTo(xr, Y(v, p)); g.lineTo(xr, Y(v, q)); for (const y of [p, q]) { g.moveTo(xr - 5 * px, Y(v, y)); g.lineTo(xr + 5 * px, Y(v, y)); } g.stroke(); g.save(); g.translate(xr, (Y(v, p) + Y(v, q)) / 2); g.rotate(-Math.PI / 2); num(String(q - p), 0, 0); g.restore(); }
+  g.restore();
+}
+
+/* ---------- la escena y la cinta ---------- */
+const lienzo = $("#pared"), gx = lienzo.getContext && lienzo.getContext("2d"), metro = $("#cinta"), gm = metro.getContext && metro.getContext("2d");
+let cw = 0, ch = 0, mh = 66, x0 = 14, PISO = 46;
+let Wd = e.W, vel = 0, pPlano = e.plano ? 1 : 0, cambio = null, pendiente = 0, antes = 0;
+const vivos = new Map(); // posición que se ve de cada módulo
+function largo(W) { // posición en píxeles del gancho: la cinta y la pared usan la misma escala
+  const T = cw - x0 - 30;
+  return Math.min(T * (.62 + .38 * (W - MIN) / (MAX - MIN)), W * (ch - PISO - (cw < 700 ? 58 : 18)) / 220); // arriba queda libre el botón Plano / Real
+}
+function inversa(px) { let a = MIN, b = MAX; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; largo(m) < px ? a = m : b = m; } return Math.round((a + b) / 2); }
+function mide() {
+  const r = $("#escena").getBoundingClientRect(), dpr = Math.min(2.5, devicePixelRatio || 1);
+  cw = Math.round(r.width); ch = Math.round(r.height); x0 = cw > 700 ? 36 : 14; PISO = 46;
+  PISO = 46; lienzo.width = cw * dpr; lienzo.height = ch * dpr; gx && gx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  metro.width = cw * dpr; metro.height = mh * dpr; gm && gm.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (gx) gx.imageSmoothingQuality = "high";
+  pide();
+}
+const pide = () => { if (!pendiente) pendiente = requestAnimationFrame(cuadro); };
+function cuadro(t) {
+  pendiente = 0;
+  if (cw < 100 || ch < 100) return; // todavía no se midió
+  const dt = Math.min(3, antes ? (t - antes) / 16.7 : 1); antes = t;
+  let sigue = false;
+  if (QUIETO) { Wd = e.W; vel = 0; }
+  else { for (let i = 0; i < Math.round(dt || 1); i++) { vel = (vel + (e.W - Wd) * .16) * .66; Wd += vel; } if (Math.abs(e.W - Wd) > .05 || Math.abs(vel) > .05) sigue = true; else Wd = e.W; }
+  const a = armado(e.W), k = QUIETO ? 1 : 1 - Math.pow(.74, dt || 1), dif = Wd - e.W;
+  const mods = a.mods.map(m => {
+    let q = vivos.get(m.k); if (!q) vivos.set(m.k, q = QUIETO || !vivos.size ? { x: m.x, w: m.w } : { x: m.x + m.w / 2, w: 0 });
+    q.x += (m.x - q.x) * k; q.w += (m.w - q.w) * k;
+    if (Math.abs(m.x - q.x) + Math.abs(m.w - q.w) > .08) sigue = true; else { q.x = m.x; q.w = m.w; }
+    q.vivo = true; return { ...m, x: q.x, w: q.w };
+  });
+  for (const [key, q] of vivos) { if (!q.vivo) vivos.delete(key); q.vivo = false; }
+  const s = largo(Wd) / Wd, v = { g: gx, x0, piso: ch - PISO, s, ancho: Wd };
+  const quieta = { ...a, finBase: a.finBase + dif };
+  if (gx) {
+    const meta = e.plano ? 1 : 0;
+    if (pPlano !== meta) { pPlano = QUIETO ? meta : limita(pPlano + Math.sign(meta - pPlano) * dt / 34, 0, 1); sigue = true; }
+    const q = pPlano * pPlano * (3 - 2 * pPlano);
+    gx.clearRect(0, 0, cw, ch);
+    if (q < 1) {
+      pared(v, cw, ch); cocina(v, mods, quieta, cambio ? cambio.de : e.madera);
+      if (cambio) { // la chapa nueva que se apoya
+        cambio.p = Math.min(1, cambio.p + dt / 46); const p = 1 - (1 - cambio.p) ** 3, borde = x0 + p * (Wd * s + 26), alza = (1 - p) * 9;
+        gx.save(); gx.beginPath(); gx.rect(0, 0, borde, ch); gx.clip(); gx.translate(0, -alza);
+        const frentes = mods; for (const m of frentes) caja(v, m.x, m.y0, m.w, m.y1 - m.y0, "#22140a");
+        veta(v, 0, 10, a.tapa, 77, e.madera); for (const m of frentes) modulo(v, m, tipoDe(m), e.madera);
+        gx.restore();
+        if (cambio.p < 1) { const l = gx.createLinearGradient(borde, 0, borde + 22, 0); l.addColorStop(0, "rgba(0,0,0,.42)"); l.addColorStop(1, "rgba(0,0,0,0)"); gx.fillStyle = l; gx.fillRect(borde, Y(v, 220) - alza, 22, 210 * s); gx.fillStyle = "rgba(255,240,214,.75)"; gx.fillRect(borde - 2, Y(v, 220) - alza, 2, 210 * s); sigue = true; }
+        else { cambio = null; suena("madera"); sigue = true; }
+      }
+    }
+    if (q > 0) { const corte = q * cw; gx.save(); gx.beginPath(); gx.rect(0, 0, corte, ch); gx.clip(); plano(v, mods, quieta, cw, ch); gx.restore(); if (q < 1) { gx.fillStyle = "#f2c862"; gx.fillRect(corte - 1, 0, 2, ch); } }
+  }
+  dibujaCinta(s);
+  ubicaToques(a, v);
+  if (sigue) pide(); else antes = 0;
+}
+function dibujaCinta(s) {
+  const hx = x0 + largo(Wd), gancho = $("#gancho");
+  gancho.style.transform = `translateX(${hx - 26}px)`;
+  if (!gm) return;
+  const g = gm, y = 32, h = 24;
+  g.clearRect(0, 0, cw, mh);
+  const l = g.createLinearGradient(0, y, 0, y + h); l.addColorStop(0, "#f0d586"); l.addColorStop(.5, "#e2bd58"); l.addColorStop(1, "#b9923a");
+  g.save(); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 6; g.shadowOffsetY = 3; g.fillStyle = l; g.fillRect(x0, y, hx - x0, h); g.restore();
+  g.fillStyle = "#2a2210"; g.font = "500 16px Grotesk, sans-serif"; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  for (let c = 0; c <= Wd; c += 5) { const x = x0 + c * s; g.fillRect(x, y, 1, c % 50 === 0 ? 8 : c % 10 === 0 ? 6 : 4); if (c && c % 50 === 0 && x < hx - 18) g.fillText(c, x, y + h - 2); }
+  // la caja de la cinta y el gancho
+  g.fillStyle = "#17191b"; g.fillRect(0, y - 6, x0 + 6, h + 12); g.fillStyle = "#3c4043"; g.fillRect(0, y - 6, x0 + 6, 2);
+  g.fillStyle = "#c9cdd0"; g.fillRect(hx - 2, y - 5, 7, h + 10); g.fillStyle = "#7d8286"; g.fillRect(hx + 3, y - 5, 2, h + 10);
+  g.fillStyle = "#3a3d40"; for (const yy of [y + 5, y + h - 7]) { g.beginPath(); g.arc(hx - 7, yy + 1, 2.2, 0, 7); g.fill(); }
+  // la medida
+  const t = `${e.W} cm`; g.font = "700 22px Grotesk, sans-serif"; const w = g.measureText(t).width, tx = limita(hx - w / 2, 8, cw - w - 8);
+  g.textAlign = "left"; g.fillStyle = "#f2e9d4"; g.fillText(t, tx, 23);
+  g.font = "400 16px Grotesk, sans-serif"; g.fillStyle = "#ddd5c3";
+  const pista = e.W >= MAX - 6 ? "← acortá" : "tirá →";
+  if (tx > 90) g.fillText(pista, 12, 22); else if (tx + w + 96 < cw) g.fillText(pista, tx + w + 18, 22);
+}
+const toques = $("#toques"), botones = new Map(), NOMBRES = { base: "Bajo mesada", alta: "Alacena", torre: "Torre", campana: "Alacena de la campana", horno: "Horno" };
+function ubicaToques(a, v) {
+  const usados = new Set(); let nb = 0, na = 0;
+  for (const m of a.mods) {
+    if (m.clase === "horno" || m.clase === "campana") continue;
+    let b = botones.get(m.k);
+    if (!b) { b = document.createElement("button"); b.type = "button"; b.dataset.k = m.k; botones.set(m.k, b); toques.append(b); b.onclick = () => cambia(b.dataset.k); }
+    const n = m.clase === "alta" ? ++na : m.clase === "base" ? ++nb : "";
+    b.setAttribute("aria-label", `${NOMBRES[m.clase]}${n ? " " + n : ""}: ${TIPO[tipoDe(m)]}. Tocá para cambiar.`);
+    b.style.cssText = `left:${X(v, m.x)}px;top:${Y(v, m.y1)}px;width:${m.w * v.s}px;height:${(m.y1 - m.y0) * v.s}px`;
+    usados.add(m.k);
+  }
+  for (const [k, b] of botones) if (!usados.has(k)) { b.remove(); botones.delete(k); }
+}
+const CICLO = { base: ["puerta", "cajones", "abierto", "vidrio"], alta: ["puerta", "abierto", "vidrio"], torre: ["puerta", "cajones"] };
+function cambia(k) {
+  const m = armado(e.W).mods.find(m => m.k === k); if (!m) return;
+  const c = CICLO[m.clase]; e.cfg[k] = c[(c.indexOf(tipoDe(m)) + 1) % c.length];
+  suena(e.cfg[k] === "cajones" ? "cajon" : "madera"); actualiza();
+}
+
+/* ---------- sonido ---------- */
+let audio = null; const sonidos = {};
+function despierta() {
+  if (audio || !window.AudioContext) return; audio = new AudioContext();
+  for (const n of ["cinta", "madera", "cajon"]) fetch(`a/${n}.mp3`).then(r => r.arrayBuffer()).then(b => audio.decodeAudioData(b)).then(b => sonidos[n] = b).catch(() => { });
+}
+function suena(n, vol = .7, tono = 1) {
+  dispatchEvent(new CustomEvent("othila:sonido", { detail: n }));
+  if (!e.sonido || !audio || !sonidos[n]) return;
+  const f = audio.createBufferSource(), g = audio.createGain(); f.buffer = sonidos[n]; f.playbackRate.value = tono; g.gain.value = vol; f.connect(g).connect(audio.destination); f.start();
+}
+addEventListener("pointerdown", despierta, { passive: true }); addEventListener("keydown", despierta);
+
+/* ---------- la medida ---------- */
+let ultimoTic = 0;
+function mideA(W, conSonido = true) {
+  W = limita(Math.round(W), MIN, MAX);
+  if (W === e.W) return;
+  if (conSonido && performance.now() - ultimoTic > 190) { ultimoTic = performance.now(); suena("cinta", .5, W > e.W ? 1 : 1.18); }
+  e.W = W; if (e.que === "cocina") e.ancho = String(W); actualiza();
+}
+const zonaCinta = $("#metro"), gancho = $("#gancho");
+let tira = null;
+zonaCinta.addEventListener("pointerdown", ev => {
+  const x = ev.clientX - metro.getBoundingClientRect().left, hx = x0 + largo(e.W);
+  tira = { d: Math.abs(x - hx) < 34 ? x - hx : 0, W: e.W };
+  zonaCinta.setPointerCapture(ev.pointerId); ev.preventDefault();
+  mideA(inversa(x - tira.d - x0));
+});
+zonaCinta.addEventListener("pointermove", ev => { if (tira) mideA(inversa(ev.clientX - metro.getBoundingClientRect().left - tira.d - x0)); });
+const suelta = () => { if (!tira) return; if (tira.W !== e.W) { suena("madera", .5, 1.3); if (!QUIETO) vel += Math.sign(e.W - tira.W) * 5; } tira = null; pide(); };
+zonaCinta.addEventListener("pointerup", suelta); zonaCinta.addEventListener("pointercancel", suelta);
+gancho.addEventListener("keydown", ev => {
+  const paso = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[ev.key];
+  if (paso) mideA(e.W + paso * (ev.shiftKey ? 10 : 1)); else if (ev.key === "Home") mideA(MIN); else if (ev.key === "End") mideA(MAX); else return;
+  ev.preventDefault();
+});
+
+/* ---------- madera, vista, menú ---------- */
+$$("[data-madera]").forEach(b => b.onclick = async () => {
+  const m = b.dataset.madera; if (m === e.madera) return;
+  despierta(); if (m !== "laca" && !tex[m]) await imagen(m);
+  const de = e.madera; e.madera = m; cambio = QUIETO || e.plano ? null : { de, p: 0 }; if (!cambio) suena("madera");
+  actualiza();
+});
+$$("[data-vista]").forEach(b => b.onclick = () => { e.plano = b.dataset.vista === "plano"; suena("cinta", .35, 1.4); actualiza(); });
+const menu = $("#menu"), nav = $("#nav");
+const cierra = () => { nav.classList.remove("abierto"); menu.setAttribute("aria-expanded", "false"); };
+menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("abierto"));
+nav.onclick = cierra; addEventListener("keydown", ev => ev.key === "Escape" && cierra());
+addEventListener("click", ev => !ev.target.closest("#nav,#menu") && cierra());
+$("#sonido").onclick = () => { e.sonido = !e.sonido; despierta(); pintaSonido(); guarda(); e.sonido && suena("madera"); };
+const pintaSonido = () => { $("#sonido").textContent = `Sonido: ${e.sonido ? "sí" : "no"}`; $("#sonido").setAttribute("aria-pressed", e.sonido); };
+
+/* ---------- el pedido ---------- */
+const muro = $("#muro"), num = s => parseInt(String(s).replace(/\D/g, ""), 10) || 0;
+const anchoPedido = () => e.que === "cocina" ? e.W : limita(num(e.ancho) || 300, 40, 1500);
+const altoPedido = () => limita(num(e.alto) || 260, 180, 600);
+const LETRA = { agua: ["A", "#6fb7e8"], gas: ["G", "#f2c862"], enchufe: ["E", "#e9e2d2"] };
+const marcasDentro = () => e.marcas.filter(m => m.x <= anchoPedido() && m.y <= altoPedido());
+const donde = m => `a ${m.x} cm de la izquierda y ${m.y} del piso`;
+let cursor = null;
+function pintaMuro() {
+  const W = anchoPedido(), H = altoPedido(), ancho = muro.clientWidth || 340, u = (W + 24) / ancho, R = (x, y, w, h) => `<rect x="${x}" y="${H - y - h}" width="${w}" height="${h}"/>`;
+  muro.setAttribute("viewBox", `-12 -12 ${W + 24} ${H + 24}`);
+  muro.style.aspectRatio = `${W + 24}/${H + 24}`;
+  let s = `<g fill="none" stroke="#ddd5c3" stroke-opacity=".55" stroke-width="${u}">${R(0, 0, W, H)}`;
+  if (e.que === "cocina") for (const m of armado(W).mods) s += R(m.x, m.y0, m.w, m.y1 - m.y0);
+  s += "</g>";
+  for (const m of marcasDentro()) s += `<g transform="translate(${m.x} ${H - m.y}) scale(${u})"><circle r="13" fill="${LETRA[m.t][1]}"/><text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="#1f262d">${LETRA[m.t][0]}</text></g>`;
+  if (cursor) s += `<g transform="translate(${cursor.x} ${H - cursor.y}) scale(${u})" stroke="#f2c862" stroke-width="2" fill="none"><circle r="15"/><path d="M-24 0H24M0-24V24"/></g>`;
+  muro.innerHTML = s;
+}
+function pintaMarcas() {
+  $("#marcas").innerHTML = "";
+  marcasDentro().forEach(m => {
+    const li = document.createElement("li"), t = document.createElement("span"), b = document.createElement("button");
+    t.textContent = `${m.t[0].toUpperCase() + m.t.slice(1)} ${donde(m)}`; b.type = "button"; b.textContent = "Quitar"; b.setAttribute("aria-label", `Quitar ${m.t} ${donde(m)}`);
+    b.onclick = () => { e.marcas.splice(e.marcas.indexOf(m), 1); actualiza(); muro.focus({ preventScroll: true }); };
+    li.append(t, b); $("#marcas").append(li);
+  });
+}
+function marcar(x, y) {
+  const W = anchoPedido(), H = altoPedido(), cm = 13 * (W + 24) / (muro.clientWidth || 340);
+  const i = e.marcas.findIndex(m => Math.hypot(m.x - x, m.y - y) < cm);
+  if (i >= 0) e.marcas.splice(i, 1);
+  else if (e.marcas.length < 20) e.marcas.push({ t: e.punto, x: limita(Math.round(x / 5) * 5, 0, W), y: limita(Math.round(y / 5) * 5, 0, H) });
+  suena("madera", .35, 1.8); actualiza();
+}
+muro.addEventListener("click", ev => {
+  const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(muro.getScreenCTM().inverse());
+  cursor = null; marcar(p.x, altoPedido() - p.y);
+});
+muro.addEventListener("keydown", ev => {
+  const d = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[ev.key];
+  if (!d && ev.key !== "Enter" && ev.key !== " ") return;
+  ev.preventDefault(); cursor ||= { x: Math.round(anchoPedido() / 10) * 5, y: 60 };
+  if (d) { const k = ev.shiftKey ? 5 : 1; cursor.x = limita(cursor.x + d[0] * k, 0, anchoPedido()); cursor.y = limita(cursor.y + d[1] * k, 0, altoPedido()); pintaMuro(); }
+  else marcar(cursor.x, cursor.y);
+});
+muro.addEventListener("blur", () => { cursor = null; pintaMuro(); });
+$$("[data-punto]").forEach(b => b.onclick = () => { e.punto = b.dataset.punto; $$("[data-punto]").forEach(o => o.setAttribute("aria-pressed", o === b)); guarda(); });
+
+function mensaje() {
+  const art = { cocina: "una cocina", placard: "un placard", escritorio: "un escritorio", puerta: "una puerta", local: "muebles para un local" }[e.que];
+  const l = [`Hola, quería pedirles un presupuesto de ${art}.`, PROYECTO, ""];
+  const W = e.que === "cocina" ? e.W : num(e.ancho), H = num(e.alto);
+  l.push(`Pared: ${W ? W + " cm de ancho" : "ancho a medir"}${H ? ` y ${H} de alto` : ""}.`);
+  l.push(`Madera: ${NOMBRE[e.madera]}.`);
+  if (e.que === "cocina") {
+    const a = armado(e.W), c = cuenta(a), t = a.mods.map(tipoDe), n = q => t.filter(x => x === q).length;
+    l.push(`Diseño: ${[c.cajones === 1 ? "1 cajón" : c.cajones + " cajones", c.torre ? "1 torre con horno" : "horno bajo mesada", n("vidrio") && `${n("vidrio")} con vidrio y hierro negro`, n("abierto") && `${n("abierto")} ${n("abierto") === 1 ? "abierto" : "abiertos"}`].filter(Boolean).join(", ")}.`);
+  }
+  for (const m of marcasDentro()) l.push(`${m.t[0].toUpperCase() + m.t.slice(1)}: ${donde(m)}.`);
+  if (e.guardas.trim()) l.push(`Guardo: ${e.guardas.trim().replace(/\s*\n\s*/g, ", ").replace(/\.$/, "")}.`);
+  if (e.ciudad.trim()) l.push(`Estoy en ${e.ciudad.trim().replace(/\.$/, "")}.`);
+  l.push("", "Les adjunto la foto del lugar.");
+  if (e.nombre.trim()) l.push(`Soy ${e.nombre.trim().replace(/\.$/, "")}.`);
+  return l.join("\n");
+}
+function actualiza() {
+  guarda();
+  const r = resumen();
+  $("#resumen").textContent = r[0].toUpperCase() + r.slice(1);
+  $("#amano span").textContent = r[0].toUpperCase() + r.slice(1);
+  gancho.setAttribute("aria-valuenow", e.W); gancho.setAttribute("aria-valuetext", `${e.W} centímetros`);
+  $$("[data-madera]").forEach(b => b.setAttribute("aria-pressed", b.dataset.madera === e.madera));
+  $$("[data-vista]").forEach(b => b.setAttribute("aria-pressed", (b.dataset.vista === "plano") === e.plano));
+  const an = $("#ancho"); if (document.activeElement !== an) an.value = e.que === "cocina" ? e.W : e.ancho;
+  $("#nota-diseno").textContent = e.que === "cocina" ? `Del diseño de arriba: ${r}. La cinta va de ${MIN} a ${MAX} cm.` : "Poné lo que midas. Con un número aproximado alcanza.";
+  $("#mensaje").textContent = mensaje();
+  $("#pista").hidden = e.plano || Object.keys(e.cfg).length > 0;
+  pintaMuro(); pintaMarcas(); pide();
+}
+$$("[name=que]").forEach(i => i.onchange = () => { e.que = i.value; e.ancho = i.value === "cocina" ? String(e.W) : ""; actualiza(); });
+for (const id of ["alto", "guardas", "ciudad", "nombre", "ancho"]) {
+  const c = $("#" + id);
+  c.addEventListener("input", () => {
+    e[id] = c.value; const er = $("#e-" + id); if (er && c.value.trim()) er.hidden = true;
+    if (id === "ancho" && e.que === "cocina") { const n = num(c.value); if (n >= MIN && n <= MAX) e.W = n; }
+    actualiza();
+  });
+}
+$("#ancho").addEventListener("change", () => { if (e.que === "cocina") { const n = num($("#ancho").value); if (n) e.W = limita(n, MIN, MAX); $("#ancho").value = e.W; actualiza(); } });
+let urlFoto = null;
+function pon(f) {
+  if (urlFoto) URL.revokeObjectURL(urlFoto); urlFoto = f ? URL.createObjectURL(f) : null;
+  $("#vista-foto").hidden = !f; if (f) $("#img-foto").src = urlFoto; else { $("#img-foto").removeAttribute("src"); $("#foto").value = ""; }
+}
+$("#foto").onchange = ev => pon(ev.target.files[0]);
+$("#sacar-foto").onclick = () => pon(null);
+function valida() {
+  let primero = null;
+  for (const id of ["ciudad", "nombre"]) { const falta = !e[id].trim(); $("#e-" + id).hidden = !falta; $("#" + id).setAttribute("aria-invalid", falta); if (falta) primero ||= $("#" + id); }
+  if (primero) primero.focus();
+  return !primero;
+}
+const aviso = t => $("#aviso-pedido").textContent = t;
+$("#pedido").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (!valida()) return aviso("Completá lo que falta y sale.");
+  aviso(urlFoto ? "Se abre WhatsApp. Adjuntá la foto ahí." : "Se abre WhatsApp. Acordate de la foto del lugar.");
+  open("https://wa.me/?text=" + encodeURIComponent(mensaje()), "_blank", "noopener");
+});
+$("#copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText(mensaje()); aviso("Copiado. Pegalo donde quieras."); }
+  catch { const r = document.createRange(); r.selectNodeContents($("#mensaje")); getSelection().removeAllRanges(); getSelection().addRange(r); aviso("Quedó marcado: copialo desde el menú."); }
+};
+/* ---------- el plano en PNG ---------- */
+function lamina() {
+  const c = document.createElement("canvas"), W = anchoPedido(), H = altoPedido(); c.width = 1800; c.height = 1400;
+  const g = c.getContext("2d"); g.fillStyle = "#2f3b47"; g.fillRect(0, 0, 1800, 1400);
+  g.save(); g.translate(90, 70); g.scale(.3, .3); g.fillStyle = "#ddd5c3"; g.fill(RUNA); g.restore();
+  g.fillStyle = "#ddd5c3"; g.textBaseline = "alphabetic"; g.font = "700 54px Grotesk, sans-serif"; g.fillText("Othila", 250, 122);
+  g.font = "400 30px Grotesk, sans-serif"; g.fillText("Diseño y carpintería · Mendoza", 250, 165);
+  g.textAlign = "right"; g.font = "500 36px Grotesk, sans-serif"; g.fillText(PROYECTO, 1710, 122);
+  g.font = "400 30px Grotesk, sans-serif"; g.fillText(e.que === "cocina" ? resumen() : `${e.que}, ${NOMBRE[e.madera]}`, 1710, 165); g.textAlign = "left";
+  const s = Math.min(1560 / W, 900 / H), v = { g, x0: (1800 - W * s) / 2, piso: 230 + 900, s, ancho: W };
+  if (e.que === "cocina") { const a = armado(W); plano(v, a.mods, a, 1800, 1400, 28, false); }
+  else {
+    g.strokeStyle = "#ddd5c3"; g.lineWidth = 3; g.strokeRect(v.x0, v.piso - H * s, W * s, H * s);
+    g.beginPath(); g.moveTo(v.x0, v.piso + 40); g.lineTo(v.x0 + W * s, v.piso + 40); g.stroke();
+    g.textAlign = "center"; g.font = "500 30px Grotesk, sans-serif"; g.fillStyle = "#ddd5c3"; g.fillText(`${num(e.ancho) ? W + " cm" : "ancho a medir"} · alto ${num(e.alto) ? H + " cm" : "a medir"}`, 900, v.piso + 80);
+  }
+  for (const m of marcasDentro()) { g.fillStyle = LETRA[m.t][1]; g.beginPath(); g.arc(X(v, m.x), Y(v, m.y), 22, 0, 7); g.fill(); g.fillStyle = "#1f262d"; g.font = "700 26px Grotesk, sans-serif"; g.textAlign = "center"; g.fillText(LETRA[m.t][0], X(v, m.x), Y(v, m.y) + 9); }
+  g.textAlign = "left"; g.fillStyle = "#ddd5c3"; g.font = "400 26px Grotesk, sans-serif";
+  marcasDentro().slice(0, 6).forEach((m, i) => g.fillText(`${LETRA[m.t][0]}  ${m.t} ${donde(m)}`, 90 + (i % 2) * 830, 1255 + Math.floor(i / 2) * 36));
+  g.globalAlpha = .8; g.fillText("Muestra de Abrimos. No es la página oficial. Medidas y muebles de ejemplo.", 90, 1365); g.globalAlpha = 1;
+  return c;
+}
+$("#bajar").onclick = () => lamina().toBlob(b => {
+  if (!b) return aviso("No se pudo armar la imagen en este celular.");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "othila-plano-ejemplo.png"; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); aviso("Plano bajado. Adjuntalo junto con la foto.");
+}, "image/png");
+
+/* ---------- el pedido siempre a mano ---------- */
+const vistas = new Set();
+const ojo = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? vistas.add(x.target.id) : vistas.delete(x.target.id)); $("#amano").hidden = vistas.size > 0; }, { threshold: 0, rootMargin: "-90px 0px -90px 0px" });
+["juego", "espacio", "contacto"].forEach(id => ojo.observe($("#" + id)));
+
+/* ---------- arranque ---------- */
+for (const id of ["alto", "guardas", "ciudad", "nombre"]) $("#" + id).value = e[id];
+$(`[name=que][value="${e.que}"]`)?.click();
+$$("[data-punto]").forEach(b => b.setAttribute("aria-pressed", b.dataset.punto === e.punto));
+pintaSonido(); actualiza();
+new ResizeObserver(mide).observe($("#escena"));
+new ResizeObserver(() => pintaMuro()).observe(muro);
+const listo = Promise.all([imagen("petiribi"), imagen("piedra"), e.madera === "laurel" ? imagen("laurel") : null, document.fonts.load("700 22px Grotesk"), document.fonts.load("500 16px Grotesk")]).then(pide);
+(window.requestIdleCallback || setTimeout)(() => tex.laurel || imagen("laurel"));
+window.othila = { listo, estado: () => ({ ...e, Wd, pPlano, cambiando: !!cambio }), armado, cuenta, mensaje, lamina, x: W => x0 + largo(W), medir: W => mideA(W) };
+})();
+</script>
+</body>
+</html>
