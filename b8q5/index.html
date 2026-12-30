@@ -21,7 +21,7 @@ button{cursor:pointer}a{color:inherit}
 [hidden]{display:none!important}
 .oculto{position:absolute;opacity:0;width:1px;height:1px}
 #archivo:focus-visible+#ejemplo{outline:none}
-.fila:has(#archivo:focus-visible) label[for=archivo]{outline:3px solid var(--mag);outline-offset:2px}
+.fila:has(#archivo:focus-visible) label[for=archivo],.fila:has(#otro:focus-visible) #cambiar{outline:3px solid var(--mag);outline-offset:2px}
 #aviso{position:sticky;top:0;z-index:40;height:var(--aviso);background:var(--tinta);color:#fff;text-align:center;font-size:13px;line-height:var(--aviso);white-space:nowrap;overflow:hidden}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border:2px solid var(--tinta);border-radius:6px;background:var(--hoja);font-weight:700;text-decoration:none;line-height:1.15;text-align:center;touch-action:manipulation;transition:transform .12s}
 .boton:active{transform:translateY(2px)}
@@ -48,7 +48,7 @@ h1{font-size:clamp(25px,8vw,34px);font-weight:800;line-height:1;letter-spacing:-
 #titulo p{display:none}
 
 #escena{grid-area:esc;position:relative;container-type:size;min-height:0}
-#caja{position:absolute;left:50%;top:50%;width:min(100cqw,100cqh);aspect-ratio:1;translate:-50% -50%;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+#caja{z-index:7;pointer-events:none;position:absolute;left:50%;--h:min(100cqw,(100cqh - 86px) / .87);width:var(--h);top:calc(28px + var(--h) * .433);aspect-ratio:1;translate:-50% -50%}
 #caja canvas{position:absolute;inset:0;width:100%;height:100%}
 #nueva{opacity:0}
 #plancha{position:absolute;opacity:0;pointer-events:none;border-radius:10px;background:linear-gradient(150deg,#8d979e,#dfe5e8 35%,#6c757c 75%,#444b50);border:3px solid #2b3034}
@@ -61,28 +61,55 @@ h1{font-size:clamp(25px,8vw,34px);font-weight:800;line-height:1;letter-spacing:-
 #doblez .hoja3 canvas{backface-visibility:hidden}
 #doblez .hoja3 canvas+canvas{transform:rotateY(180deg)}
 #doblez canvas.paquete{inset:auto;left:25%;width:50%;height:auto;top:43%}
-#escena:has(#borroso:not([hidden])) #pila{bottom:56px}
 #brujula{position:absolute;left:8px;top:6px;width:clamp(56px,19cqmin,132px);aspect-ratio:1;border-radius:50%;box-shadow:0 3px 10px #11141740}
 #brujula svg{display:block;width:100%}
 .aguja{transform:rotate(-90deg);transform-origin:0 0}
 #pila{position:absolute;right:6px;bottom:4px;width:clamp(92px,28cqw,160px);height:0;pointer-events:none}
 #pila canvas{position:absolute;left:0;bottom:0;width:100%;height:auto;filter:drop-shadow(0 2px 2px #0004)}
-#cuenta{position:absolute;right:8px;top:8px;font-weight:800;font-size:14px;background:var(--tinta);color:#fff;border-radius:4px;padding:2px 8px}
+#pila canvas.cara{left:12%;width:76%;border-radius:6px}
+#pila canvas.otra{border-radius:0}
+#cuenta{z-index:3;position:absolute;right:8px;top:8px;font-weight:800;font-size:14px;background:var(--tinta);color:#fff;border-radius:4px;padding:2px 8px}
 #cuenta:empty{display:none}
-#borroso{position:absolute;left:8px;right:8px;bottom:6px;background:var(--ama);border:2px solid var(--tinta);border-radius:6px;padding:4px 8px;font-size:14px;line-height:1.25;font-weight:700;z-index:6}
+#borroso{visibility:hidden;font-size:12.5px;line-height:1.25;font-weight:700;font-stretch:82%;text-align:center;border-bottom:3px solid var(--ama)}
+.paso.actual #borroso.si{visibility:visible}
 
 #mandos{grid-area:man;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--hoja);border-top:2px solid var(--tinta);position:relative;z-index:10}
 #mandos .fila>*{flex:1 1 0;min-width:0}
-#mandos #prenda{flex:0 1 112px;padding:4px 6px;font-weight:700}
+#mandos #prenda{font-weight:700;padding:2px 4px}
 #colores{display:flex;justify-content:flex-end;gap:0;overflow-x:auto;scrollbar-width:none}
 #colores label{flex:1 0 34px;max-width:44px;height:44px;display:grid;place-items:center;cursor:pointer;position:relative}
 #colores input{position:absolute;opacity:0;inset:0;width:100%;min-height:0;cursor:pointer}
 #colores span{width:28px;height:28px;border-radius:50%;background:var(--c);border:2px solid #7b858c;pointer-events:none}
 #colores input:checked+span{border-color:var(--tinta);box-shadow:0 0 0 2px #fff,0 0 0 5px var(--tinta);transform:scale(.86)}
 #colores input:focus-visible+span{outline:3px solid var(--mag);outline-offset:4px}
-#zonas .boton[aria-pressed=true]{background:var(--cian);box-shadow:inset 0 -4px var(--tinta)}
+/* pasos: en el celu se ve uno por vez (ocupan el mismo lugar, así nada salta) */
+#pasos{display:flex;gap:6px}
+#pasos button{flex:0 0 48px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:4px solid #c5ced3;background:none;font-weight:800;white-space:nowrap}
+#pasos button span{display:none}
+#pasos button b,.paso h3 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c5ced3;font-size:15px}
+#pasos button[aria-current=step]{flex:1 1 auto;border-bottom-color:var(--mag)}
+#pasos button[aria-current=step] span{display:inline}
+#pasos button[aria-current=step] b,.paso.actual h3 b{background:var(--mag);color:#fff}
+#pasos button:disabled{opacity:.45;cursor:default}
+.paso{grid-row:2;grid-column:1;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-content:start;visibility:hidden}
+.paso.actual{visibility:visible}
+.paso h3{display:none}
+.paso .sigue{min-height:48px;font-size:18px}
+#mandos .uno #prenda{flex:0 1 112px}
+#atajos .boton{padding-inline:2px}
+#mandos .mas .boton{font-size:15px;line-height:1.05;padding:2px 4px}
+.mas .boton:disabled{opacity:.45}
+#mandos .mas #texto{flex:1.2 1 0}
+/* sobre la mesa */
+#lados{position:absolute;left:50%;bottom:6px;translate:-50% 0;display:flex;background:var(--hoja);border:2px solid var(--tinta);border-radius:30px;padding:2px;z-index:6}
+#lados button{min-height:44px;min-width:78px;border:0;background:none;border-radius:24px;font-weight:800}
+#lados button[aria-pressed=true]{background:var(--tinta);color:#fff}
+#deshacer{position:absolute;left:8px;bottom:8px;min-height:44px;padding:0 8px;background:var(--hoja);border:2px solid var(--tinta);border-radius:6px;font-weight:700;z-index:6;font-size:14px}
+#pista{font-size:15px;position:absolute;left:4px;right:4px;top:4px;text-align:center;font-weight:800;line-height:1.2;pointer-events:none;z-index:3}
+#mano{position:absolute;left:0;top:0;width:clamp(36px,11%,60px);height:auto;pointer-events:none;z-index:8;filter:drop-shadow(0 3px 3px #0005)}
+#armar{display:flex;flex-direction:column;gap:7px}
 #armar textarea{flex:1 1 auto!important;height:48px;min-height:48px;resize:none;padding:3px 10px}
-#armar .boton{flex:0 0 96px!important}
+#armar .boton{flex:0 0 48px!important}
 
 section:not(#mesa){padding:40px 16px;max-width:1180px;margin:0 auto}
 h2{font-size:clamp(30px,8vw,52px);font-weight:800;font-stretch:82%;line-height:1;letter-spacing:-.02em;margin-bottom:8px}
@@ -108,6 +135,7 @@ h2{font-size:clamp(30px,8vw,52px);font-weight:800;font-stretch:82%;line-height:1
 #cuando input:focus-visible+span{outline:3px solid var(--mag);outline-offset:2px}
 .campo{display:grid;gap:4px;margin-bottom:12px;font-weight:700}
 #mensaje{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.4 bric,system-ui,sans-serif;background:#d9fdd3;border-radius:10px 10px 2px 10px;padding:14px;max-height:340px;overflow:auto;margin-bottom:10px}
+#foto{width:100%;margin-top:8px}
 .wsp{display:flex;width:100%;min-height:56px;font-size:20px;background:#0b6b4f;color:#fff;border-color:#0b6b4f}
 .chico{font-size:14px;color:var(--gris);margin-top:8px}
 
@@ -149,23 +177,22 @@ footer{background:var(--hoja);padding:28px 16px 100px;display:grid;gap:12px;font
 #barra{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;gap:8px;justify-content:flex-end;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--hoja);border-top:2px solid var(--tinta)}
 #barra .tinta{flex:1;max-width:320px}
 
-@media (max-width:359px){.marca b{font-size:18px}#menu summary{padding:0 4px}#mandos{gap:5px;padding-top:5px;padding-bottom:5px}h1{font-size:23px}}
-@media (min-width:700px) and (max-width:999px) and (min-height:700px){#mandos{padding-inline:max(16px,calc(50% - 310px))}#titulo{text-align:center}#titulo p{display:block;color:var(--gris)}#otras{grid-template-columns:repeat(3,1fr)}}
-/* celu parado: prenda arriba con los botones del logo y los colores en su propio renglón */
-@media (max-width:699px) and (orientation:portrait){
- #mandos{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr)}
- #mandos>.fila:nth-child(-n+2){display:contents}
- #mandos .boton{padding-inline:4px;font-size:16px}
- label[for=archivo]{grid-column:1;grid-row:1}#ejemplo{grid-column:2;grid-row:1}#mandos #prenda{grid-column:3;grid-row:1;width:100%;padding:2px}
- #colores{grid-column:1/-1;grid-row:2;justify-content:space-between}#colores label{flex:1 1 0;min-width:0}
- #zonas,#armar{grid-column:1/-1}
+@media (max-width:699px),(max-height:560px){
+ #brujula{width:44px!important;left:6px!important;top:6px!important;opacity:0;transition:opacity .25s;pointer-events:none}
+ #brujula.gira,#mesa.equipo #brujula{opacity:1}
 }
+@media (min-width:700px) and (max-width:999px) and (orientation:portrait){#pasos button{flex:1 1 0}#pasos button span{display:inline}#pasos button[aria-current=step]{flex:1.4 1 0}}
+@media (max-width:359px){#pasos{gap:3px}#pasos button{flex-basis:40px;font-size:14px;gap:5px}.marca b{font-size:18px}#menu summary{padding:0 4px}#mandos{gap:5px;padding-top:4px;padding-bottom:5px}h1{font-size:22px}.paso{gap:5px}#lados button{min-width:70px}#mandos .boton{font-size:15px}}
+@media (max-width:699px) and (max-height:700px) and (orientation:portrait){#titulo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#mesa{grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"cab" "esc" "man"}}
+@media (min-width:700px) and (max-width:999px) and (min-height:700px){#mandos{padding-inline:max(16px,calc(50% - 310px))}#titulo{text-align:center}#titulo p{display:block;color:var(--gris)}#otras{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:699px) and (orientation:portrait){#mandos .boton{padding-inline:4px;font-size:16px}#colores{justify-content:space-between}#colores label{flex:1 1 0;min-width:0}#pila{width:clamp(80px,23cqw,120px);bottom:56px}}
 /* celu acostado */
 @media (orientation:landscape) and (max-height:560px){
  #mesa{min-height:340px;grid-template-rows:auto auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) min(390px,48%);grid-template-areas:"cab cab" "esc tit" "esc man"}
  #titulo{background:var(--hoja);border-left:2px solid var(--tinta);padding:4px 10px 0}h1{font-size:24px}
  #mandos{border-top:0;border-left:2px solid var(--tinta);align-content:start;gap:6px;padding-top:6px;overflow:auto}
  header{min-height:0}
+ #mandos{padding-top:2px;gap:4px}.paso{gap:4px}.paso .sigue{min-height:44px}#pista{font-size:14px}
 }
 /* compu: título y mandos a la izquierda, mesa al medio, nombres del equipo a la derecha */
 @media (min-width:1000px) and (min-height:561px){
@@ -180,15 +207,25 @@ footer{background:var(--hoja);padding:28px 16px 100px;display:grid;gap:12px;font
  #titulo p{display:block;margin-top:12px;font-size:19px;color:var(--gris);max-width:30ch}
  #mandos{border-top:0;border-right:2px solid var(--tinta);padding:12px 24px;align-content:space-evenly;gap:14px;overflow:auto}
  #mandos .boton,#mandos select{min-height:60px;font-size:19px}
+ #pasos{display:none}
+ .paso{grid-row:auto;visibility:visible;gap:10px}
+ .paso h3{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;font-stretch:80%;line-height:1.1;color:var(--gris)}
+ .paso.actual h3{color:var(--tinta)}
+ .paso:not(.actual) .sigue,.paso[data-paso="3"]{display:none}
+ #mandos .mas .boton{font-size:16px}
  #armar{grid-area:lis;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:12px;padding:24px 18px;background:var(--hoja);border-left:2px solid var(--tinta)}
- #armar::before{content:"Los nombres del equipo";font-weight:800;font-size:26px;font-stretch:80%;line-height:1}
+ #armar::before{content:"3 · Tu equipo";font-weight:800;font-size:26px;font-stretch:80%;line-height:1}
  #armar::after{content:"Uno por renglón. Cada persona suma una prenda a la pila.";color:var(--gris)}
  #armar textarea{flex:1 1 auto!important;height:auto;min-height:150px;padding:14px;font-size:20px;line-height:1.6}
  #armar .boton{flex:0 0 56px!important;width:100%;font-size:20px}
- #brujula{left:20px;top:20px}
- #caja{left:44%}
- #pila{right:20px;bottom:20px;width:clamp(130px,26cqw,220px)}
+ #brujula{left:16px;top:16px;width:clamp(56px,12cqmin,96px)}
+ #caja{left:44%;--h:min(100cqw,(100cqh - 106px) / .87);top:calc(48px + var(--h) * .433)}
+ #pila{right:20px;bottom:20px;width:clamp(100px,19cqw,180px)}
+ #lados button{min-width:120px;min-height:52px;font-size:19px}
+ #pista{font-size:20px;top:12px;left:calc(clamp(56px,19cqmin,132px) + 28px)}
+ #deshacer{left:20px;bottom:20px;font-size:17px}
 }
+@media (min-width:1000px) and (min-height:561px) and (max-height:820px){#mandos .boton,#mandos select{min-height:46px;font-size:16px}#mandos{gap:8px;align-content:start}#titulo{padding-top:16px}#titulo p{display:none}h1{font-size:44px}.paso{gap:6px}}
 @media (min-width:900px){
  section:not(#mesa){padding-block:72px}
  #equipo .dos{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
@@ -230,17 +267,34 @@ section:not(#mesa) details:not([open])>:not(summary){display:none}
    <div id="doblez" aria-hidden="true"></div>
    <div id="plancha" aria-hidden="true"></div>
    <div id="vapor" aria-hidden="true"><i></i><i></i><i></i></div>
+   <svg id="mano" viewBox="0 0 48 58" aria-hidden="true" hidden><path d="M11 6c0-5 8-5 8 0v18h2v-4c0-4 7-4 7 0v5h2v-3c0-4 7-4 7 0v4h2v-2c0-4 6-3 6 1v13c0 10-6 18-16 18h-2c-7 0-10-3-14-9L3 38c-3-5 3-9 7-4l1 1Z" fill="#fff" stroke="#111417" stroke-width="2.6" stroke-linejoin="round"/></svg>
   </div>
   <div id="brujula"><svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="58" fill="#111417"/><g fill="none" stroke-width="6"><path d="M-55 0A55 55 0 0 1 0-55" stroke="#00a7e1"/><path d="M0-55A55 55 0 0 1 55 0" stroke="#e5007e"/><path d="M55 0A55 55 0 0 1 0 55" stroke="#ffd400"/><path d="M0 55A55 55 0 0 1-55 0" stroke="#5b646b"/></g><circle r="34" fill="none" stroke="#fff" stroke-opacity=".3"/><circle r="44" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-dasharray="1 4.76"/><path fill="#c9d1d6" d="M0-31 5-5 31 0 5 5 0 31-5 5-31 0-5-5Z"/><path fill="#6d777e" d="m-18-18 16 12-4 4zm36 0-12 16-4-4zm0 36-16-12 4-4zm-36 0 12-16 4 4z"/><g fill="#fff" font-family="bric,sans-serif" font-size="14" font-weight="800" text-anchor="middle"><text y="-37">N</text><text x="42" y="5">E</text><text y="47">S</text><text x="-42" y="5">O</text></g><g class="aguja"><path d="M0-33 6 0H-6Z" fill="#ff2d20"/><path d="M0 24 6 0H-6Z" fill="#fff"/></g><circle r="3.5" fill="#111417" stroke="#fff" stroke-width="1.5"/></svg></div>
   <div id="pila" aria-hidden="true"></div>
+  <p id="pista" hidden>Agarrá el logo y ponelo donde quieras</p>
   <p id="cuenta" role="status"></p>
-  <p id="borroso" role="alert" hidden>Va a salir borroso a este tamaño. Mandanos el original si lo tenés.</p>
+  <button id="deshacer" type="button" hidden>Deshacer</button>
+  <div id="lados" role="group" aria-label="Qué lado ver"><button type="button" data-l="frente" aria-pressed="true">Frente</button><button type="button" data-l="espalda" aria-pressed="false">Espalda</button></div>
  </div>
  <div id="mandos">
-  <div class="fila"><label class="boton fuerte" for="archivo">Subir tu logo</label><input id="archivo" type="file" accept="image/*" class="oculto"><button class="boton" id="ejemplo" type="button">Logo de ejemplo</button></div>
-  <div class="fila"><select id="prenda" aria-label="Prenda"></select><div id="colores" role="radiogroup" aria-label="Color de la prenda"></div></div>
-  <div class="fila" id="zonas" role="group" aria-label="Dónde va el logo"></div>
-  <form id="armar" class="fila"><textarea id="nombres" rows="2" aria-label="Nombres, uno por renglón" placeholder="Nombres, uno por renglón"></textarea><button class="boton tinta" type="submit">Armar</button></form>
+  <div id="pasos"><button type="button" data-p="1" aria-current="step"><b>1</b> <span>Tu logo</span></button><button type="button" data-p="2"><b>2</b> <span>Ponelo donde quieras</span></button><button type="button" data-p="3" disabled><b>3</b> <span>Tu equipo</span></button></div>
+  <div class="paso actual" data-paso="1">
+   <h3><b>1</b> Tu logo</h3>
+   <div class="fila uno"><label class="boton fuerte" for="archivo">Subir tu logo</label><input id="archivo" type="file" accept="image/*" class="oculto"><button class="boton" id="ejemplo" type="button">Logo de ejemplo</button><select id="prenda" aria-label="Prenda"></select></div>
+   <div id="colores" role="radiogroup" aria-label="Color de la prenda"></div>
+   <button type="button" class="boton tinta sigue" data-ir="2">Ponerlo donde quiera</button>
+  </div>
+  <div class="paso" data-paso="2">
+   <h3><b>2</b> Ponelo donde quieras</h3>
+   <p id="borroso" role="status">Este logo es chico: puede salir borroso. Mandanos el original.</p>
+   <div id="atajos" class="fila" role="group" aria-label="Llevarlo a"></div>
+   <div class="fila mas"><button class="boton" id="mas-logo" type="button">Sumar otro logo</button><button class="boton" id="mas-texto" type="button">Sumar un texto</button><label class="boton" id="cambiar" for="otro" hidden>Cambiar imagen</label><input id="otro" type="file" accept="image/*" class="oculto" tabindex="0"><input id="texto" type="text" maxlength="24" aria-label="Qué dice el texto" hidden></div>
+   <button type="button" class="boton tinta sigue" data-ir="3">Cargar mi equipo</button>
+  </div>
+  <div class="paso" data-paso="3">
+   <form id="armar"><textarea id="nombres" rows="2" aria-label="Nombres, uno por renglón" placeholder="Nombres, uno por renglón"></textarea><button class="boton tinta" type="submit">Armar</button></form>
+   <a class="boton sigue" href="#pedido">Ver mi pedido</a>
+  </div>
  </div>
 </section>
 
@@ -275,6 +329,7 @@ section:not(#mesa) details:not([open])>:not(summary){display:none}
   <div>
    <pre id="mensaje" tabindex="0" aria-label="Así llega tu mensaje"></pre>
    <a id="mandar" class="boton wsp" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+    <button class="boton" id="foto" type="button">Bajar la foto</button><p class="chico" id="foto-nota" role="status"></p>
    <p class="chico">El logo adjuntalo en el mismo chat: WhatsApp no deja mandarlo desde un enlace.</p>
    <div class="fila suelta"><button class="boton" id="copiar" type="button">Copiar mensaje</button><button class="boton" id="vaciar" type="button">Empezar de nuevo</button></div>
   </div>
@@ -289,7 +344,7 @@ section:not(#mesa) details:not([open])>:not(summary){display:none}
 
 <section id="como">
  <h2>Cómo se pide</h2>
- <ol class="pasos"><li><b>Armá la prenda.</b> Logo, color y dónde va.</li><li><b>Cargá el equipo.</b> Nombres y talles, de a uno o pegados.</li><li><b>Decí para cuándo.</b> Si es urgente, el mensaje arranca por ahí.</li><li><b>Mandá el WhatsApp.</b> Adjuntá el logo y esperá precio y fecha.</li></ol>
+ <ol class="pasos"><li><b>Armá la prenda.</b> Elegí el color y arrastrá el logo donde quieras.</li><li><b>Cargá el equipo.</b> Nombres y talles, de a uno o pegados.</li><li><b>Decí para cuándo.</b> Si es urgente, el mensaje arranca por ahí.</li><li><b>Mandá el WhatsApp.</b> Adjuntá el logo y esperá precio y fecha.</li></ol>
  <dl class="tecnicas"><div><dt>DTF</dt><dd>Estampa a todo color que se pasa con calor. Va bien con logos con muchos detalles.</dd></div><div><dt>Vinilo</dt><dd>Recorte de color pleno. Muy usado en nombres y números.</dd></div><div><dt>Sublimación</dt><dd>La tinta entra en la tela. Se usa en prendas claras de poliéster.</dd></div><div><dt>Logo para empresas</dt><dd>El mismo logo en la ropa de todo el equipo, con el nombre de cada persona.</dd></div></dl>
 </section>
 
@@ -327,6 +382,232 @@ section:not(#mesa) details:not([open])>:not(summary){display:none}
 <footer><p><b>Estampados en Zona Oeste</b><br>Brig. Gral. Juan Manuel de Rosas 9100, Isidro Casanova</p><p>Muestra hecha por Abrimos. No es la página oficial. Las prendas y el logo «La Tuerca» son ejemplos inventados.</p></footer>
 <div id="barra" hidden><a class="boton" href="#mesa">Mesa</a><a class="boton tinta" href="#pedido">Ver pedido (<b data-cuantas>0</b>)</a></div>
 <script>
+// poner.js: poné un logo o un texto donde quieras sobre una prenda. Sin dependencias y sin ids de ninguna página.
+// Estampa: { t:"logo"|"texto", img|s, x, y (centro, fracción de la foto), w (lado más largo, fracción del ancho), giro (radianes) }
+// Tela: { c: lienzo teñido, d: su ImageData, luz: Float32Array (gris 0..1) }. Ficha: { cm (ancho real de toda la foto), min, max (cm), ancla:[x,y], tipo }
+window.Poner = (() => {
+"use strict";
+const acota = (v, a, b) => Math.min(b, Math.max(a, v));
+const lienzo = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+const muestras = new Map(), ids = new WeakMap(); let serie = 0;
+
+// el diseño ya girado y a su tamaño, en píxeles (se guarda: al mover no se vuelve a calcular)
+function muestra(dis, e, W) {
+  const lado = Math.max(2, e.w * W), dw = dis.width >= dis.height ? lado : lado * dis.width / dis.height, dh = dw * dis.height / dis.width;
+  if (!ids.has(dis)) ids.set(dis, ++serie);
+  const k = ids.get(dis) + "|" + Math.round(dw * 2) + "|" + e.giro.toFixed(3); let m = muestras.get(k); if (m) return m;
+  const co = Math.abs(Math.cos(e.giro)), si = Math.abs(Math.sin(e.giro)), bw = Math.ceil(dw * co + dh * si) + 4, bh = Math.ceil(dw * si + dh * co) + 4;
+  const o = lienzo(bw, bh), y = o.getContext("2d", { willReadFrequently: true }); y.translate(bw / 2, bh / 2); y.rotate(e.giro); y.imageSmoothingQuality = "high"; y.drawImage(dis, -dw / 2, -dh / 2, dw, dh);
+  m = { p: y.getImageData(0, 0, bw, bh).data, bw, bh, c: o, dw, dh }; if (muestras.size > 24) muestras.delete(muestras.keys().next().value); muestras.set(k, m); return m;
+}
+// estampa sobre p (copia de la tela): se corre con los pliegues, toma sus sombras y se corta donde no hay tela
+function compone(p, t, m, e) {
+  const W = t.c.width, H = t.c.height, L = t.luz, s = m.p, bw = m.bw, bh = m.bh, ox = Math.round(e.x * W - bw / 2), oy = Math.round(e.y * H - bh / 2);
+  let media = 0, n = 0; for (let j = 0; j < bh; j += 6) for (let i = 0; i < bw; i += 6) { const q = (oy + j) * W + ox + i; if (t.d.data[q * 4 + 3] > 128) { media += L[q]; n++; } } media = n ? media / n : .9;
+  const j0 = Math.max(0, 3 - oy), j1 = Math.min(bh, H - 3 - oy), i0 = Math.max(0, 3 - ox), i1 = Math.min(bw, W - 3 - ox);
+  for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) {
+    const q = (oy + j) * W + ox + i, m4 = q * 4; if (!p[m4 + 3]) continue;
+    let u = (i + (L[q + 3] - L[q - 3]) * 22 + .5) | 0, v = (j + (L[q + 3 * W] - L[q - 3 * W]) * 22 + .5) | 0; u = u < 0 ? 0 : u >= bw ? bw - 1 : u; v = v < 0 ? 0 : v >= bh ? bh - 1 : v;
+    const k = (v * bw + u) * 4, a = s[k + 3] / 255 * .97; if (!a) continue;
+    let f = 1 + (L[q] - media) * 1.5; f = (f < .45 ? .45 : f > 1.08 ? 1.08 : f) * (.96 + ((i * 7 + j * 13) % 5) * .012);
+    p[m4] += (s[k] * f - p[m4]) * a; p[m4 + 1] += (s[k + 1] * f - p[m4 + 1]) * a; p[m4 + 2] += (s[k + 2] * f - p[m4 + 2]) * a;
+  }
+  return [ox, oy, bw, bh];
+}
+function datos(t, lista, dibujo) { const d = new Uint8ClampedArray(t.d.data); for (const e of lista) { const dis = dibujo(e); if (dis) compone(d, t, muestra(dis, e, t.c.width), e); } return new ImageData(d, t.c.width, t.c.height); }
+// prenda con todas sus estampas en cualquier lienzo
+function pinta(destino, t, lista, dibujo) {
+  const c = lienzo(t.c.width, t.c.height); c.getContext("2d").putImageData(datos(t, lista, dibujo), 0, 0);
+  const g = destino.getContext("2d"); g.clearRect(0, 0, destino.width, destino.height); g.drawImage(c, 0, 0, destino.width, destino.height);
+}
+// qué parte del diseño cae sobre la tela (0 a 1)
+function cubre(t, m, e) {
+  const W = t.c.width, H = t.c.height, ox = Math.round(e.x * W - m.bw / 2), oy = Math.round(e.y * H - m.bh / 2), paso = Math.max(1, Math.round(Math.max(m.bw, m.bh) / 40)); let si = 0, no = 0;
+  for (let j = 0; j < m.bh; j += paso) for (let i = 0; i < m.bw; i += paso) { if (m.p[(j * m.bw + i) * 4 + 3] < 60) continue; const X = ox + i, Y = oy + j; X >= 0 && Y >= 0 && X < W && Y < H && t.d.data[(Y * W + X) * 4 + 3] > 128 ? si++ : no++; }
+  return si + no ? si / (si + no) : 0;
+}
+const hayTela = (t, x, y) => x > 0 && y > 0 && x < 1 && y < 1 && t.d.data[(Math.floor(y * t.c.height) * t.c.width + Math.floor(x * t.c.width)) * 4 + 3] > 128;
+// si quedó afuera, el punto de adentro más cercano camino al centro de la prenda
+function adentro(t, ficha, e, dis) {
+  const m = muestra(dis, e, t.c.width), c = cubre(t, m, e); if (c >= .6 && (hayTela(t, e.x, e.y) || c >= .8)) return null;
+  const [ax, ay] = ficha.ancla, largo = Math.hypot(ax - e.x, ay - e.y), pasos = Math.ceil(largo / .008); let mejor = { x: ax, y: ay }, mc = -1;
+  for (let i = 1; i <= pasos; i++) { const q = { x: e.x + (ax - e.x) * i / pasos, y: e.y + (ay - e.y) * i / pasos, giro: e.giro, w: e.w }, k = cubre(t, m, q); if (k > mc + .02) { mc = k; mejor = q; } if (k >= .9) break; }
+  return { x: mejor.x, y: mejor.y };
+}
+
+/* ---------- decirlo con palabras ---------- */
+const cm = (e, f) => Math.max(1, Math.round(e.w * f.cm));
+function donde(e, f) {
+  const x = e.x, y = e.y;
+  if (f.tipo === "frente") {
+    if ((x < .295 || x > .705) && y < .52) return x < .5 ? "en la manga derecha" : "en la manga izquierda";
+    const lado = x < .455 ? -1 : x > .545 ? 1 : 0, del = lado > 0 ? ", del lado del corazón" : ", del otro lado del corazón";
+    if (y < .29) return "arriba" + (lado ? del : " al centro");
+    if (y < .46) return lado > 0 ? "en el corazón" : lado < 0 ? "en el pecho derecho" : "en el centro del pecho";
+    if (y < .58) return lado ? "al costado" + del : "en el medio";
+    if (y < .72) return "en la panza" + (lado ? del : "");
+    return "abajo" + (lado ? del : " al centro");
+  }
+  const h = x < .42 ? " a la izquierda" : x > .58 ? " a la derecha" : "";
+  if (f.tipo === "espalda") { if ((x < .24 || x > .76) && y < .52) return "en la manga" + (x < .5 ? " izquierda" : " derecha"); return (y < .45 ? "arriba" : y < .66 ? "al medio" : "abajo") + (h || (y < .45 || y >= .66 ? " al centro" : "")); }
+  const v = y < f.ancla[1] - .12 ? "arriba" : y > f.ancla[1] + .12 ? "abajo" : "";
+  return v ? v + h : h ? h.trim() : "en el centro";
+}
+
+/* ---------- editor: agarrar, mover, agrandar, girar ---------- */
+const CSS = `.pn-capa{position:absolute;inset:0;pointer-events:none;z-index:4}
+.pn-capa>*{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pn-agarre{cursor:grab;border:2px dashed transparent;border-radius:6px}.pn-agarre:active{cursor:grabbing}
+.pn-agarre.pn-si{border-color:#d80073;box-shadow:0 0 0 1px #fff9}
+.pn-agarre:focus-visible{outline:3px solid #d80073;outline-offset:3px}
+.pn-tirador,.pn-sacar{width:44px;height:44px;border-radius:50%;border:2px solid #111417;background:#fff;color:#111417;display:grid;place-items:center;padding:0;font:800 20px/1 system-ui,sans-serif;box-shadow:0 2px 6px #0004}
+.pn-tirador{cursor:nwse-resize;background:#ffd400}.pn-sacar{cursor:pointer;width:auto;min-width:64px;border-radius:22px;padding:0 10px;font-size:16px}
+.pn-capa>.pn-medida{pointer-events:none;background:#111417;color:#fff;border-radius:4px;padding:3px 8px;font:700 14px/1.2 inherit;white-space:nowrap}
+.pn-capa>.pn-tirador,.pn-capa>.pn-sacar,.pn-capa>.pn-medida{z-index:2001}
+.pn-capa [hidden]{display:none}`;
+function estilo() { if (document.getElementById("pn-estilo")) return; const s = document.createElement("style"); s.id = "pn-estilo"; s.textContent = CSS; document.head.append(s); }
+
+// o: { marco (cuadrado que contiene el lienzo), zona (para el segundo dedo), lienzo, quieto,
+//      lista(), tela(), ficha(), dibujo(e), antes(), cambio(), sacar(e), elegido(e), nombre(e) }
+function editor(o) {
+  estilo();
+  const capa = document.createElement("div"); capa.className = "pn-capa"; o.marco.append(capa);
+  const nodo = (tag, cls, txt) => { const n = document.createElement(tag); n.className = cls; if (txt) n.textContent = txt; return n; };
+  const tirador = nodo("div", "pn-tirador", "⤡"), sacar = nodo("button", "pn-sacar", "Sacar"), medida = nodo("p", "pn-medida"); sacar.type = "button"; tirador.setAttribute("aria-hidden", "true");
+  const cajas = new Map(), dedos = new Map(); let sel = null, gesto = null, vuelo = null, vivo = null, pedido = 0, apagado = false;
+  const ctx = () => o.lienzo.getContext("2d");
+  const clava = () => { const t = o.tela(); if (t) ctx().putImageData(datos(t, o.lista(), o.dibujo), 0, 0); };
+  const punto = ev => { const r = o.lienzo.getBoundingClientRect(); return [(ev.clientX - r.x) / r.width, (ev.clientY - r.y) / r.height]; };
+  function caja(e) {
+    let c = cajas.get(e); if (c) return c; c = nodo("div", "pn-agarre"); c.tabIndex = 0; c.setAttribute("role", "button");
+    c.addEventListener("pointerdown", ev => agarra(ev, e, "mover")); c.addEventListener("focus", () => elige(e)); c.addEventListener("keydown", ev => tecla(ev, e)); cajas.set(e, c); capa.append(c); return c;
+  }
+  // ubica cajas y controles (en píxeles del marco)
+  function ubica() {
+    const L = o.lista(), W = o.marco.clientWidth, H = o.marco.clientHeight, t = o.tela(), f = o.ficha();
+    for (const [e, c] of cajas) if (!L.includes(e)) { c.remove(); cajas.delete(e); }
+    if (sel && !L.includes(sel)) sel = null;
+    for (const e of L) {
+      const dis = o.dibujo(e); if (!dis || !t) continue; const c = caja(e), lado = e.w * W, dw = dis.width >= dis.height ? lado : lado * dis.width / dis.height, dh = dw * dis.height / dis.width, bw = Math.max(44, dw + 8), bh = Math.max(44, dh + 8);
+      c.style.width = bw + "px"; c.style.height = bh + "px"; c.style.transform = `translate(${e.x * W - bw / 2}px,${e.y * H - bh / 2}px) rotate(${e.giro}rad)`; c.classList.toggle("pn-si", e === sel); c.style.zIndex = Math.max(1, 2000 - Math.round(Math.max(bw, bh))); // lo chico queda arriba: siempre se puede agarrar
+      c.setAttribute("aria-label", `${o.nombre(e)} de ${cm(e, f)} cm ${donde(e, f)}. Flechas para mover, Mayúsculas y flechas para agrandar.`);
+    }
+    for (const n of [tirador, sacar, medida]) { if (!sel) n.remove(); else if (!n.isConnected) capa.append(n); }
+    if (!sel) return;
+    const e = sel, dis = o.dibujo(e); if (!dis) return;
+    const lado = e.w * W, dw = dis.width >= dis.height ? lado : lado * dis.width / dis.height, dh = dw * dis.height / dis.width, co = Math.abs(Math.cos(e.giro)), si = Math.abs(Math.sin(e.giro));
+    const hw = Math.max(44, dw * co + dh * si + 8) / 2, hh = Math.max(44, dw * si + dh * co + 8) / 2, x = e.x * W, y = e.y * H, pon = (n, X, Y) => { const w = n.offsetWidth, h = n.offsetHeight; n.style.transform = `translate(${acota(X - w / 2, 5, W - w - 5)}px,${acota(Y - h / 2, 0, H - h)}px)`; };
+    pon(tirador, x + hw + 11, y + hh + 11); pon(sacar, x - hw - sacar.offsetWidth / 2 + 8, y + hh + 16); medida.textContent = `${cm(e, f)} cm, ${donde(e, f)}`; pon(medida, x, y - hh - 16 < 14 ? y + hh + 52 : y - hh - 16);
+  }
+  function elige(e) { if (sel === e) return ubica(); sel = e; ubica(); o.elegido?.(e); }
+
+  /* dibujo en vivo: la tela con las demás estampas queda guardada y sólo se rehace el pedazo que cambia */
+  function prepara(e) {
+    const t = o.tela(), base = datos(t, o.lista().filter(k => k !== e), o.dibujo);
+    // el primer cuadro tiene que limpiar también el lugar de donde sale
+    const m = muestra(o.dibujo(e), e, t.c.width), antes = [Math.round(e.x * t.c.width - m.bw / 2), Math.round(e.y * t.c.height - m.bh / 2), m.bw, m.bh];
+    vivo = { e, t, base, act: new ImageData(new Uint8ClampedArray(base.data), base.width, base.height), antes, lento: 0, liso: false };
+  }
+  function cuadro() {
+    pedido = 0; if (!vivo) return; const { e, t, base, act } = vivo, dis = o.dibujo(e), W = t.c.width, H = t.c.height, g = ctx(), t0 = performance.now();
+    const m = muestra(dis, e, W), ahora = [Math.round(e.x * W - m.bw / 2), Math.round(e.y * H - m.bh / 2), m.bw, m.bh];
+    const une = (r, s) => s ? [Math.min(r[0], s[0]), Math.min(r[1], s[1]), Math.max(r[0] + r[2], s[0] + s[2]), Math.max(r[1] + r[3], s[1] + s[3])] : [r[0], r[1], r[0] + r[2], r[1] + r[3]];
+    if (vivo.antes) { const [x, y, w, h] = vivo.antes, a = Math.max(0, x), b = Math.min(W, x + w); if (b > a) for (let j = Math.max(0, y); j < Math.min(H, y + h); j++) act.data.set(base.data.subarray((j * W + a) * 4, (j * W + b) * 4), (j * W + a) * 4); }
+    if (!vivo.liso) compone(act.data, t, m, e);
+    const u = une(ahora, vivo.antes), x0 = acota(u[0], 0, W - 1), y0 = acota(u[1], 0, H - 1);
+    g.putImageData(act, 0, 0, x0, y0, acota(u[2] - x0, 1, W - x0), acota(u[3] - y0, 1, H - y0));
+    if (vivo.liso) g.drawImage(m.c, ahora[0], ahora[1]);
+    vivo.antes = ahora; vivo.lento = performance.now() - t0 > 13 ? vivo.lento + 1 : 0; if (vivo.lento > 2) vivo.liso = true; // si no llega, dibujo liso hasta soltar
+    ubica();
+  }
+  const pide = () => { pedido ||= requestAnimationFrame(cuadro); };
+  function fija() { if (pedido) cancelAnimationFrame(pedido); pedido = 0; vivo = null; clava(); ubica(); }
+
+  function arranca() {
+    const e = gesto.e, p = [...dedos.values()], [a, b] = p; gesto.ini = { x: e.x, y: e.y, w: e.w, giro: e.giro, a: [...a], b: b && [...b] };
+  }
+  function agarra(ev, e, tipo) {
+    if (apagado || (ev.pointerType === "mouse" && ev.button)) return; ev.preventDefault(); ev.stopPropagation(); corta();
+    const L = o.lista(); if (!gesto) { const i = L.indexOf(e); if (i >= 0 && i < L.length - 1) { L.splice(i, 1); L.push(e); } } // el que se agarra queda arriba
+    dedos.set(ev.pointerId, punto(ev)); if (!gesto) { gesto = { e, tipo, movio: false }; elige(e); o.tomado?.(e); } if (dedos.size >= 2) gesto.tipo = "pinza"; arranca();
+  }
+  tirador.addEventListener("pointerdown", ev => sel && agarra(ev, sel, "tirador"));
+  sacar.addEventListener("click", () => { const e = sel; if (!e) return; sel = null; o.sacar(e); });
+  const limites = () => { const f = o.ficha(); return [f.min / f.cm, f.max / f.cm]; };
+  const endereza = g => { const r = Math.PI / 2, n = Math.round(g / r) * r; return Math.abs(g - n) < .105 ? (Math.abs(n) >= Math.PI * 2 ? 0 : n) : g; };
+  const media = g => Math.atan2(Math.sin(g), Math.cos(g));
+  function mueve(ev) {
+    if (!gesto || !dedos.has(ev.pointerId)) return; dedos.set(ev.pointerId, punto(ev)); const { e, ini, tipo } = gesto, [a, b] = [...dedos.values()], px = o.lienzo.getBoundingClientRect().width;
+    if (!gesto.movio) { if (Math.hypot(a[0] - ini.a[0], a[1] - ini.a[1]) * px < 3 && !b) return; gesto.movio = true; o.antes(); prepara(e); }
+    const [mn, mx] = limites();
+    if (tipo === "pinza" && b && ini.b) {
+      const v0 = [ini.b[0] - ini.a[0], ini.b[1] - ini.a[1]], v = [b[0] - a[0], b[1] - a[1]];
+      e.w = acota(ini.w * Math.hypot(...v) / (Math.hypot(...v0) || 1), mn, mx); e.giro = endereza(media(ini.giro + Math.atan2(v[1], v[0]) - Math.atan2(v0[1], v0[0])));
+      e.x = acota(ini.x + (a[0] + b[0] - ini.a[0] - ini.b[0]) / 2, 0, 1); e.y = acota(ini.y + (a[1] + b[1] - ini.a[1] - ini.b[1]) / 2, 0, 1);
+    } else if (tipo === "tirador") {
+      const v0 = [ini.a[0] - ini.x, ini.a[1] - ini.y], v = [a[0] - ini.x, a[1] - ini.y];
+      e.w = acota(ini.w * Math.hypot(...v) / (Math.hypot(...v0) || 1), mn, mx); e.giro = endereza(media(ini.giro + Math.atan2(v[1], v[0]) - Math.atan2(v0[1], v0[0])));
+    } else { e.x = acota(ini.x + a[0] - ini.a[0], 0, 1); e.y = acota(ini.y + a[1] - ini.a[1], 0, 1); }
+    pide();
+  }
+  function suelta(ev) {
+    if (!dedos.delete(ev.pointerId) || !gesto) return;
+    if (dedos.size) { gesto.tipo = "mover"; arranca(); return; }
+    const g = gesto; gesto = null; if (!g.movio) return; acomoda(g.e);
+  }
+  // termina un movimiento: si quedó fuera de la tela vuelve con un rebote
+  function acomoda(e) {
+    fija(); const q = adentro(o.tela(), o.ficha(), e, o.dibujo(e));
+    if (q) vuela(e, q, 380, { rebote: true }).then(() => o.cambio()); else o.cambio();
+  }
+  addEventListener("pointermove", mueve); addEventListener("pointerup", suelta); addEventListener("pointercancel", suelta);
+  o.zona.addEventListener("pointerdown", ev => { if (gesto && !dedos.has(ev.pointerId)) { ev.preventDefault(); dedos.set(ev.pointerId, punto(ev)); gesto.tipo = "pinza"; if (!gesto.movio) { gesto.movio = true; o.antes(); prepara(gesto.e); } arranca(); } });
+  o.zona.addEventListener("touchstart", ev => {
+    if (gesto) return ev.cancelable && ev.preventDefault();
+    if (ev.touches.length === 2 && sel && !apagado) { ev.preventDefault(); corta(); for (const t of ev.touches) dedos.set("t" + t.identifier, punto(t)); gesto = { e: sel, tipo: "pinza", movio: false, tactil: true }; arranca(); }
+  }, { passive: false });
+  o.zona.addEventListener("touchmove", ev => {
+    if (!gesto) return; if (ev.cancelable) ev.preventDefault();
+    if (gesto.tactil) for (const t of ev.touches) if (dedos.has("t" + t.identifier)) mueve({ pointerId: "t" + t.identifier, clientX: t.clientX, clientY: t.clientY });
+  }, { passive: false });
+  for (const n of ["touchend", "touchcancel"]) o.zona.addEventListener(n, ev => { if (gesto?.tactil) { for (const t of ev.changedTouches) dedos.delete("t" + t.identifier); if (dedos.size < 2) { dedos.clear(); const g = gesto; gesto = null; if (g.movio) acomoda(g.e); } } });
+
+  function vuela(e, dest, ms, { cada, rebote } = {}) {
+    corta(); const de = { x: e.x, y: e.y, w: e.w, giro: e.giro }, a = { ...de, ...dest };
+    if (o.quieto || ms <= 0) { Object.assign(e, a); clava(); ubica(); return Promise.resolve(true); }
+    prepara(e);
+    return new Promise(ok => {
+      const t0 = performance.now(), paso = ahora => {
+        const k = acota((ahora - t0) / ms, 0, 1), s = rebote ? 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2 : k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+        for (const p in de) e[p] = de[p] + (a[p] - de[p]) * s; cuadro(); cada?.(e);
+        if (k < 1) vuelo.id = requestAnimationFrame(paso); else { vuelo = null; fija(); ok(true); }
+      };
+      vuelo = { ok, id: requestAnimationFrame(paso) };
+    });
+  }
+  // corta lo que se esté moviendo y lo deja donde está
+  function corta() { if (vuelo) { cancelAnimationFrame(vuelo.id); vuelo.ok(false); vuelo = null; fija(); } }
+  function suelto() { corta(); if (gesto) { const g = gesto; gesto = null; dedos.clear(); if (g.movio) { fija(); const q = adentro(o.tela(), o.ficha(), g.e, o.dibujo(g.e)); if (q) Object.assign(g.e, q); clava(); o.cambio(); } } }
+  function tecla(ev, e) {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+    if (ev.key === "Delete" || ev.key === "Backspace") { ev.preventDefault(); sel = null; return o.sacar(e); }
+    const gira = ev.key === "r" || ev.key === "R"; if (!d && !gira) return; ev.preventDefault(); corta(); o.antes(); const f = o.ficha(), [mn, mx] = limites();
+    if (gira) e.giro = media(e.giro + (ev.shiftKey ? -1 : 1) * Math.PI / 12);
+    else if (ev.shiftKey) e.w = acota(e.w + (d[0] - d[1]) * 1 / f.cm, mn, mx);
+    else { e.x = acota(e.x + d[0] / f.cm, 0, 1); e.y = acota(e.y + d[1] / f.cm, 0, 1); }
+    clava(); const q = adentro(o.tela(), f, e, o.dibujo(e)); if (q) Object.assign(e, q), clava(); ubica(); o.cambio();
+  }
+  new ResizeObserver(() => ubica()).observe(o.marco);
+  return {
+    redibuja() { if (!gesto && !vuelo) clava(); ubica(); }, ubica, elige, vuela, corta, suelto,
+    get elegido() { return sel; }, get agarrando() { return !!gesto; },
+    apaga(si) { apagado = si; capa.hidden = si; capa.style.display = si ? "none" : ""; },
+  };
+}
+return { editor, pinta, datos, muestra, compone, cubre, adentro, donde, cm };
+})();
+</script>
+<script>
 // Vestí a tu equipo: mesa de armado, lista del equipo, pedido por WhatsApp y panel de ejemplo.
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -335,16 +616,26 @@ const PRENDAS = {
   gorra: { n: "Gorra", pl: "Gorras", foto: "gorra" }, bolsa: { n: "Bolsa", pl: "Bolsas", foto: "bolsa" },
   pechera: { n: "Pechera", pl: "Pecheras", foto: "pechera" }, almohadon: { n: "Almohadón", pl: "Almohadones", foto: "almohadon" } };
 const COLORES = { blanco: "#f3f3f1", negro: "#222326", gris: "#959aa0", azul: "#22315c", rojo: "#c2222d", verde: "#1d6b4a", celeste: "#79c1e8" };
-const TALLES = ["S", "M", "L", "XL", "XXL"], ZONAS = { pecho: "Pecho", espalda: "Espalda", manga: "Manga" };
-// lugar de cada estampa en la foto: centro x, centro y, ancho (fracciones), giro
-const SITIO = { frente: { pecho: [.5, .39, .22, 0], manga: [.813, .365, .082, -.42] }, chomba: { pecho: [.622, .39, .13, 0], manga: [.822, .34, .082, -.55] }, espalda: { espalda: [.5, .37, .27, 0] },
-  gorra: { pecho: [.5, .42, .25, 0] }, bolsa: { pecho: [.5, .66, .34, 0] }, pechera: { pecho: [.5, .5, .27, 0] }, almohadon: { pecho: [.5, .5, .42, 0] } };
-const MINIMO = { pecho: 450, espalda: 900, manga: 300 };
+const TALLES = ["S", "M", "L", "XL", "XXL"], LADOS = { frente: "Frente", espalda: "Espalda" };
+// cada foto: cuántos cm mide de lado a lado (remera M: 52 cm de axila a axila), tope de la estampa y centro
+const FICHAS = { frente: { cm: 124, min: 3, max: 45, ancla: [.5, .45], tipo: "frente" }, chomba: { cm: 94, min: 3, max: 40, ancla: [.5, .45], tipo: "frente" }, espalda: { cm: 99, min: 3, max: 45, ancla: [.5, .45], tipo: "espalda" },
+  gorra: { cm: 26, min: 2, max: 13, ancla: [.5, .42], tipo: "otro" }, bolsa: { cm: 62, min: 3, max: 32, ancla: [.5, .66], tipo: "otro" }, pechera: { cm: 105, min: 3, max: 40, ancla: [.5, .55], tipo: "otro" }, almohadon: { cm: 59, min: 3, max: 36, ancla: [.5, .5], tipo: "otro" } };
+// atajos: foto -> [x, y, cm, giro]
+const LUGARES = { frente: { corazon: [.595, .355, 10, 0], centro: [.5, .4, 22, 0], manga: [.813, .365, 7, -.42] }, chomba: { corazon: [.615, .385, 9, 0], centro: [.5, .5, 22, 0], manga: [.822, .34, 7, -.55] },
+  espalda: { espalda: [.5, .37, 28, 0] }, gorra: { centro: [.5, .42, 7, 0] }, bolsa: { centro: [.5, .66, 22, 0] }, pechera: { centro: [.5, .5, 22, 0] }, almohadon: { centro: [.5, .5, 25, 0] } };
+const ATAJOS = { corazon: "Corazón", centro: "Centro", manga: "Manga", espalda: "Espalda" };
 
 const guarda = (k, v) => { try { localStorage.setItem("zo-" + k, JSON.stringify(v)); } catch (e) {} };
 const lee = k => { try { return JSON.parse(localStorage.getItem("zo-" + k)); } catch (e) { return null; } };
-const nuevoEstado = () => ({ logo: null, px: 0, prenda: "remera", color: "blanco", zonas: ["pecho"], nombreEn: "espalda", gente: [], sueltas: 0, cuando: "semana", talle: "M", nota: "" });
+const nuevoEstado = () => ({ est: {}, imgs: {}, ppal: "ej", paso: 1, agarro: false, prenda: "remera", color: "blanco", nombreEn: "espalda", gente: [], sueltas: 0, cuando: "semana", talle: "M", nota: "" });
 const previo = lee("pedido"), E = Object.assign(nuevoEstado(), previo);
+// lo guardado de antes (pecho / espalda / manga) pasa a ser estampas con su lugar
+if (previo?.zonas && !previo.est) {
+  const img = previo.logo ? "a" : "ej"; if (previo.logo) E.imgs = { a: { u: previo.logo, px: previo.px || 1000 } }; E.ppal = img;
+  const v = { pecho: ["frente", .5, .39, .22, 0], espalda: ["espalda", .5, .37, .27, 0], manga: ["frente", .813, .365, .082, -.42] };
+  E.est = { remera: previo.zonas.filter(z => v[z]).map(z => ({ t: "logo", img, lado: v[z][0], x: v[z][1], y: v[z][2], w: v[z][3], giro: v[z][4] })) }; E.agarro = false;
+}
+delete E.zonas; delete E.logo; delete E.px;
 const sinCfg = () => ({ precios: {}, prendas: {}, colores: {}, talles: {} });
 let cfg = Object.assign(sinCfg(), lee("panel"));
 const hay = (g, k) => cfg[g][k] !== false;
@@ -365,27 +656,6 @@ async function tela(nombre, color) {
   for (let i = 0, j = 0; i < p.length; i += 4, j++) { const v = p[i] / 255, f = .12 + .92 * v, br = (v - .86) * osc * 150; luz[j] = v; p[i] = r * f + br; p[i + 1] = g * f + br; p[i + 2] = b * f + br; }
   x.putImageData(d, 0, 0); const t = { c, d, luz, osc }; if (tintes.size > 12) tintes.delete(tintes.keys().next().value); tintes.set(k, t); return t;
 }
-// estampa el diseño siguiendo los pliegues: se corre con la pendiente de la luz y toma sus sombras
-function estampa(x, t, dis, [cx, cy, w, giro], W, H) {
-  const dw = w * W, dh = dw * dis.height / dis.width, co = Math.cos(giro), si = Math.sin(giro);
-  const bw = Math.ceil(Math.abs(dw * co) + Math.abs(dh * si)) + 8, bh = Math.ceil(Math.abs(dw * si) + Math.abs(dh * co)) + 8;
-  const ox = Math.round(cx * W - bw / 2), oy = Math.round(cy * H - bh / 2);
-  const o = lienzo(bw, bh), y = o.getContext("2d", { willReadFrequently: true }); y.translate(bw / 2, bh / 2); y.rotate(giro); y.imageSmoothingQuality = "high"; y.drawImage(dis, -dw / 2, -dh / 2, dw, dh);
-  const s = y.getImageData(0, 0, bw, bh).data, d = x.getImageData(ox, oy, bw, bh), p = d.data, L = t.luz;
-  let media = 0, n = 0; for (let j = 0; j < bh; j += 6) for (let i = 0; i < bw; i += 6) { media += L[(oy + j) * W + ox + i] || 0; n++; } media /= n || 1;
-  for (let j = 0; j < bh; j++) for (let i = 0; i < bw; i++) {
-    const q = (oy + j) * W + ox + i, gx = (L[q + 3] - L[q - 3]) || 0, gy = (L[q + 3 * W] - L[q - 3 * W]) || 0;
-    const u = Math.min(bw - 1, Math.max(0, Math.round(i + gx * 22))), v = Math.min(bh - 1, Math.max(0, Math.round(j + gy * 22))), k = (v * bw + u) * 4, a = s[k + 3] / 255 * .97;
-    if (!a) continue; const m = (j * bw + i) * 4; if (!p[m + 3]) continue;
-    const f = Math.min(1.08, Math.max(.45, 1 + ((L[q] || media) - media) * 1.5)) * (.96 + ((i * 7 + j * 13) % 5) * .012);
-    for (let c = 0; c < 3; c++) p[m + c] = p[m + c] * (1 - a) + s[k + c] * f * a;
-  }
-  x.putImageData(d, ox, oy);
-}
-function letras(texto, claro) {
-  const c = lienzo(600, 110), x = c.getContext("2d"); x.font = "800 82px bric, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = claro ? "#fff" : "#15171a";
-  x.fillText(texto.toUpperCase(), 300, 58, 580); return c;
-}
 // logo de ejemplo, inventado
 function ejemplo() {
   const c = lienzo(1100, 1100), x = c.getContext("2d"); x.translate(550, 550); const aro = (r, f) => { x.beginPath(); x.arc(0, 0, r, 0, 7); x.fillStyle = f; x.fill(); };
@@ -394,77 +664,101 @@ function ejemplo() {
   x.beginPath(); x.arc(0, -110, 105, 0, 7); x.fillStyle = "#fff"; x.fill(); x.beginPath(); x.arc(0, -110, 55, 0, 7); x.fillStyle = "#d80073"; x.fill();
   x.textAlign = "center"; x.fillStyle = "#15171a"; x.font = "800 150px bric, sans-serif"; x.fillText("LA TUERCA", 0, 265, 800); x.font = "600 72px bric, sans-serif"; x.fillText("mantenimiento", 0, 355, 600); return c;
 }
-let LOGO = null;
-const vistaDe = (p, z) => z === "espalda" && PRENDAS[p].talles ? "espalda" : PRENDAS[p].foto;
-const zonasDe = p => PRENDAS[p].talles ? E.zonas : ["pecho"];
+const IMGS = {}, textos = new Map();
+function letrasJustas(texto, claro) {
+  const k = texto + claro; let c = textos.get(k); if (c) return c;
+  const m = lienzo(10, 10).getContext("2d"); m.font = "800 100px bric, sans-serif"; c = lienzo(Math.ceil(m.measureText(texto.toUpperCase()).width) + 16, 124);
+  const x = c.getContext("2d"); x.font = m.font; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = claro ? "#fff" : "#15171a"; x.fillText(texto.toUpperCase(), c.width / 2, 66);
+  if (textos.size > 80) textos.clear(); textos.set(k, c); return c;
+}
+const claro = color => { const [r, g, b] = rgb(COLORES[color]); return (r * .3 + g * .59 + b * .11) / 255 < .65; };
+const dibujoDe = color => e => e.t === "texto" ? letrasJustas(e.s || " ", claro(color)) : IMGS[e.img] || IMGS.ej;
+const familia = p => PRENDAS[p].talles ? "remera" : p;
+const fotoDe = (p, lado) => lado === "espalda" ? "espalda" : PRENDAS[p].foto;
+const ladosDe = p => PRENDAS[p].talles ? ["frente", "espalda"] : ["frente"];
+// una estampa nueva en un atajo
+function en(foto, lugar, extra) { const [x, y, c, giro] = LUGARES[foto][lugar]; return { t: "logo", img: E.ppal, lado: foto === "espalda" ? "espalda" : "frente", x, y, w: c / FICHAS[foto].cm, giro, ...extra }; }
+function estampas(p) {
+  const f = familia(p); if (!E.est[f]) E.est[f] = [en(PRENDAS[p].foto, f === "remera" ? "corazon" : "centro")]; return E.est[f];
+}
+const delLado = (p, lado) => estampas(p).filter(e => e.lado === lado);
+// el nombre de cada uno va abajo de lo que ya haya puesto
+function conNombre(lista, p, lado, nombre, color) {
+  if (!nombre || E.nombreEn === "no" || lado !== (E.nombreEn === "pecho" || !PRENDAS[p].talles ? "frente" : "espalda")) return lista;
+  const f = fotoDe(p, lado), w = Math.min(.3, Math.max(.14, nombre.length * .036)), dib = dibujoDe(color);
+  let y = FICHAS[f].tipo === "otro" ? FICHAS[f].ancla[1] : lado === "espalda" ? .36 : .42;
+  for (const e of lista) if (Math.abs(e.x - .5) < e.w / 2 + .1) { const d = dib(e); y = Math.max(y, e.y + e.w * Math.min(1, d.height / d.width) / 2 + .045); }
+  return [...lista, { t: "texto", s: nombre, lado, x: .5, y: Math.min(.82, y), w, giro: 0 }];
+}
 // dibuja una prenda con lo que le toca de ese lado
-async function dibuja(destino, prenda, vista, { color = E.color, zonas = zonasDe(prenda), nombre = "" } = {}) {
-  const t = await tela(vista, color), W = t.c.width, H = t.c.height, c = lienzo(W, H), x = c.getContext("2d", { willReadFrequently: true });
-  x.drawImage(t.c, 0, 0);
-  for (const z of zonas) if (SITIO[vista][z] && LOGO) estampa(x, t, LOGO, SITIO[vista][z], W, H);
-  const atras = vista === "espalda", enPecho = !PRENDAS[prenda].talles || E.nombreEn === "pecho";
-  if (nombre && E.nombreEn !== "no" && (atras ? !enPecho : enPecho)) {
-    const z = atras ? "espalda" : "pecho", s = SITIO[vista][z], alto = zonas.includes(z) && LOGO ? s[2] * LOGO.height / LOGO.width / 2 : -.02;
-    const w = Math.max(s[2] * 1.25, atras ? .4 : .22); estampa(x, t, letras(nombre, t.osc > .35), [s[0], s[1] + alto + w * .11, w, 0], W, H);
-  }
-  const g = destino.getContext("2d"); g.clearRect(0, 0, destino.width, destino.height); g.drawImage(c, 0, 0, destino.width, destino.height);
+async function dibuja(destino, p, lado, { color = E.color, nombre = "" } = {}) {
+  const t = await tela(fotoDe(p, lado), color); Poner.pinta(destino, t, conNombre(delLado(p, lado), p, lado, nombre, color), dibujoDe(color));
 }
 
 /* ---------- la mesa ---------- */
 const base = $("#base"), nueva = $("#nueva"), caja = $("#caja"), plancha = $("#plancha"), pila = $("#pila"), doblez = $("#doblez"), aguja = $(".aguja");
-let foco = E.zonas[0] || "pecho", turno = 0;
+let lado = "frente", actual = null, turno = 0, ed = null;
 const espera = ms => new Promise(r => setTimeout(r, quieto ? 0 : ms));
 const anim = (el, cuadros, ms, op = {}) => el.animate(cuadros, { duration: quieto ? 1 : ms, easing: "cubic-bezier(.4,0,.2,1)", fill: "both", ...op }).finished.catch(() => {});
 let girando = null;
-function gira() { if (quieto || girando) return; girando = aguja.animate([{ transform: "rotate(-90deg)" }, { transform: "rotate(270deg)" }], { duration: 520, iterations: Infinity }); }
-function clava() { if (!girando) return; girando.cancel(); girando = null; aguja.animate([-90, 190, 285, 258, 275, 270].map(g => ({ transform: `rotate(${g}deg)` })), { duration: 750, easing: "ease-out" }); }
-function vista() { return vistaDe(E.prenda, foco); }
-function enfoca() {
-  const s = foco === "manga" && E.zonas.includes("manga") && PRENDAS[E.prenda].talles ? SITIO[vista()].manga : null;
-  caja.style.transform = s ? `translate(${(.5 - s[0]) * 85}%,${(.5 - s[1]) * 85}%) scale(1.75)` : "none";
-  if (s) caja.style.transformOrigin = "50% 50%";
-}
+function gira() { if (quieto || girando) return; $("#brujula").classList.add("gira"); girando = aguja.animate([{ transform: "rotate(-90deg)" }, { transform: "rotate(270deg)" }], { duration: 520, iterations: Infinity }); }
+function clava() { if (!girando) return; girando.cancel(); girando = null; setTimeout(() => girando || $("#brujula").classList.remove("gira"), 900); aguja.animate([-90, 190, 285, 258, 275, 270].map(g => ({ transform: `rotate(${g}deg)` })), { duration: 750, easing: "ease-out" }); }
 function limpia() { base.style.visibility = ""; doblez.textContent = ""; nueva.getAnimations().forEach(a => a.cancel()); plancha.getAnimations().forEach(a => a.cancel()); base.getAnimations().forEach(a => a.cancel()); }
+function corta() { turno++; limpia(); clava(); ed?.apaga(false); }
 async function pinta() {
-  const t = ++turno; limpia(); clava(); enfoca(); const c = lienzo(800, 800); await dibuja(c, E.prenda, vista());
-  if (t !== turno) return; const g = base.getContext("2d"); g.clearRect(0, 0, 800, 800); g.drawImage(c, 0, 0);
-  base.setAttribute("aria-label", `${PRENDAS[E.prenda].n} color ${E.color} con tu estampa`);
+  const t = ++turno; limpia(); clava(); if (!ladosDe(E.prenda).includes(lado)) lado = "frente";
+  const tl = await tela(fotoDe(E.prenda, lado), E.color); if (t !== turno) return;
+  actual = tl; ed.apaga(false); ed.redibuja(); lados(); borroso();
+  base.setAttribute("aria-label", `${PRENDAS[E.prenda].n} color ${E.color}, ${lado}`);
 }
 function ubicaPlancha(s) {
-  const w = Math.min(s[2] * 1.45, .5); Object.assign(plancha.style, { left: (s[0] - w / 2) * 100 + "%", top: (s[1] - w / 2) * 100 + "%", width: w * 100 + "%", height: w * 100 + "%" });
+  const w = Math.min(Math.max(s[2] * 1.45, .14), .5); Object.assign(plancha.style, { left: (s[0] - w / 2) * 100 + "%", top: (s[1] - w / 2) * 100 + "%", width: w * 100 + "%", height: w * 100 + "%" });
   const v = $("#vapor"); v.style.left = s[0] * 100 + "%"; v.style.top = (s[1] + w / 2) * 100 + "%";
 }
 const baja = ms => anim(plancha, [{ opacity: 0, transform: "translateY(-55%) scale(1.3)" }, { opacity: 1, transform: "none", offset: .35 }, { opacity: 1, transform: "scale(.97)", offset: .68 }, { opacity: 0, transform: "translateY(-55%) scale(1.3)" }], ms, { fill: "none" });
 function vapor() { if (!quieto) $$("#vapor i").forEach((e, i) => e.animate([{ opacity: 0, transform: "scale(.4)" }, { opacity: .55, offset: .25 }, { opacity: 0, transform: `translate(${(i - 1) * 60}px,${-30 - i * 12}px) scale(1.8)` }], { duration: 800, delay: i * 60 })); }
-async function estampaZona(z) {
-  const t = ++turno; limpia(); foco = z; enfoca(); const p = E.prenda, v = vista();
-  const antes = lienzo(800, 800), despues = lienzo(800, 800);
-  await dibuja(antes, p, v, { zonas: zonasDe(p).filter(k => k !== z) }); await dibuja(despues, p, v); if (t !== turno) return;
-  for (const [c, o] of [[base, antes], [nueva, despues]]) { const g = c.getContext("2d"); g.clearRect(0, 0, 800, 800); g.drawImage(o, 0, 0); }
-  ubicaPlancha(SITIO[v][z] || SITIO[v].pecho); gira(); const b = baja(1150); await espera(620); if (t !== turno) return;
-  nueva.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, fill: "forwards" }); await espera(180); vapor(); await b; if (t !== turno) return;
-  base.getContext("2d").drawImage(nueva, 0, 0); nueva.getAnimations().forEach(a => a.cancel()); clava();
+async function prensa(e) {
+  const t = turno; ubicaPlancha([e.x, e.y, e.w]); gira(); const b = baja(700); await espera(300); if (t === turno) vapor(); await b; if (t === turno) clava();
+}
+// dar vuelta la prenda
+async function ponLado(l) {
+  if (l === lado || !ladosDe(E.prenda).includes(l)) return;
+  ed.suelto(); ed.elige(null); corta(); const t = turno, tl = await tela(fotoDe(E.prenda, l), E.color); if (t !== turno) return;
+  if (!quieto) { ed.apaga(true); await anim(base, [{ transform: "perspective(1200px) rotateY(0deg)" }, { transform: "perspective(1200px) rotateY(90deg)" }], 175, { easing: "ease-in" }); }
+  if (t !== turno) return; lado = l; actual = tl; ed.apaga(false); ed.redibuja(); lados();
+  if (!quieto) { ed.apaga(true); base.getAnimations().forEach(a => a.cancel()); await anim(base, [{ transform: "perspective(1200px) rotateY(-90deg)" }, { transform: "perspective(1200px) rotateY(0deg)" }], 175, { fill: "none", easing: "ease-out" }); }
+  if (t !== turno) return; ed.apaga(false); ed.ubica(); borroso();
 }
 /* pila de prendas dobladas */
 async function doblada(q) {
   const t = await tela("doblada", q.color), c = lienzo(460, Math.round(460 * t.c.height / t.c.width)), x = c.getContext("2d");
   x.drawImage(t.c, 0, 0, c.width, c.height);
-  if (LOGO) x.drawImage(LOGO, 62, c.height * .2, 70 * Math.min(1, LOGO.width / LOGO.height), 70 * Math.min(1, LOGO.width / LOGO.height) * LOGO.height / LOGO.width);
+  const l = estampas(q.p).find(e => e.t === "logo"), L = l && dibujoDe(q.color)(l); if (L) { const a = 70 * Math.min(1, L.width / L.height); x.drawImage(L, 62, c.height * .2, a, a * L.height / L.width); }
   if (q.n) { x.font = "800 40px bric, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = t.osc > .35 ? "#fff" : "#15171a"; x.fillText(q.n.toUpperCase(), 270, c.height * .42, 250); }
   return c;
 }
+const rollos = () => [...pila.querySelectorAll("canvas:not(.cara)")];
 function acomoda() {
-  const c = [...pila.children], n = c.length; if (!n) return;
-  const alto = c[0].getBoundingClientRect().width * c[0].height / c[0].width || 30, max = $("#escena").clientHeight * (innerWidth > 999 ? .72 : .5), paso = Math.min(alto * .72, (max - alto) / Math.max(1, n - 1));
+  const c = rollos(), n = c.length, cara = pila.querySelector(".cara"); if (!n) return void cara?.remove();
+  const ancho = c[0].getBoundingClientRect().width, alto = ancho * c[0].height / c[0].width || 30, max = $("#escena").clientHeight * (innerWidth > 999 ? .66 : .46) - ancho * .7, paso = Math.max(3, Math.min(alto * .72, (max - alto) / Math.max(1, n - 1)));
   c.forEach((e, i) => e.style.transform = `translate(${(i * 37 % 7) - 3}px,${-i * paso}px)`);
+  if (cara) { cara.style.transform = `translate(${((n - 1) * 37 % 7) - 3}px,${-(n - 1) * paso - alto * .7}px)`; pila.append(cara); }
 }
-function cuenta() { const n = pila.children.length; $("#cuenta").textContent = n ? `${E.gente.length} en la pila` : ""; }
-const enPila = () => E.gente.map(g => ({ n: g.n, color: E.color }));
+// arriba de la pila, la última prenda doblada de frente: se ve la estampa donde la pusieron
+async function cara() {
+  const g = E.gente.at(-1); if (!g) return void pila.querySelector(".cara")?.remove();
+  const l = delLado(g.p, "frente").length || !delLado(g.p, "espalda").length ? "frente" : "espalda", todo = lienzo(800, 800); await dibuja(todo, g.p, l);
+  const c = lienzo(368, 368), x = c.getContext("2d"), otro = FICHAS[fotoDe(g.p, l)].tipo === "otro"; c.className = otro ? "cara otra" : "cara"; if (!rollos().length) return;
+  x.drawImage(todo, ...(otro ? [0, 0, 800, 800] : [216, 130, 368, 368]), 0, 0, 368, 368);
+  pila.querySelector(".cara")?.remove(); pila.append(c); acomoda();
+}
+function cuenta() { const n = rollos().length; $("#cuenta").textContent = n ? `${E.gente.length} en la pila` : ""; }
+const enPila = () => E.gente.map(g => ({ n: g.n, p: g.p, color: E.color }));
 async function rehacePila() {
-  const lista = enPila().slice(-30), c = await Promise.all(lista.map(doblada)); pila.replaceChildren(...c); acomoda(); cuenta();
+  const lista = enPila().slice(-30), c = await Promise.all(lista.map(doblada)); pila.replaceChildren(...c); acomoda(); cuenta(); await cara();
 }
 async function alaPila(q, t, desde) {
-  const c = await doblada(q); if (t !== turno) return; pila.append(c); if (pila.children.length > 30) pila.firstChild.remove(); acomoda(); cuenta(); $("#cuenta").textContent = `${pila.children.length} en la pila`;
+  const c = await doblada(q); if (t !== turno) return; pila.querySelector(".cara")?.remove(); pila.append(c); if (rollos().length > 30) rollos()[0].remove(); acomoda(); $("#cuenta").textContent = `${rollos().length} en la pila`;
   const r = c.getBoundingClientRect(), fin = c.style.transform, dx = desde.x - (r.x + r.width / 2), dy = desde.y - (r.y + r.height / 2), s = desde.w / r.width;
   if (!quieto) await c.animate([{ transform: `${fin} translate(${dx}px,${dy}px) scale(${s})` }, { transform: `${fin} translate(${dx * .35}px,${dy * .35 - 40}px) scale(${(s + 1) / 2})`, offset: .55 }, { transform: fin }], { duration: desde.ms, easing: "cubic-bezier(.45,0,.3,1)" }).finished.catch(() => {});
 }
@@ -483,49 +777,94 @@ async function dobla(color, t) {
   if (t === turno) { doblez.textContent = ""; }
 }
 async function armaEquipo(lista) {
-  const t = ++turno; limpia(); gira(); base.style.visibility = ""; let i = 0;
+  ed.suelto(); ed.elige(null); corta(); const t = turno; ed.apaga(true); gira(); let i = 0;
   for (const q of lista) {
-    if (t !== turno) break; const p = q.p, z = !PRENDAS[p].talles || E.nombreEn === "pecho" ? "pecho" : E.nombreEn === "no" ? (E.zonas[0] || "pecho") : "espalda", v = vistaDe(p, z), lenta = i++ < 2 && !quieto;
+    if (t !== turno) break; const p = q.p, l = !PRENDAS[p].talles || E.nombreEn !== "espalda" ? "frente" : "espalda", lenta = i++ < 2 && !quieto;
     if (lenta) {
-      foco = z; caja.style.transform = "none"; const c = lienzo(800, 800); await dibuja(c, p, v, { nombre: q.n }); if (t !== turno) break;
+      const c = lienzo(800, 800); await dibuja(c, p, l, { nombre: q.n }); if (t !== turno) break;
       const g = base.getContext("2d"); g.clearRect(0, 0, 800, 800); g.drawImage(c, 0, 0); base.style.visibility = "";
-      ubicaPlancha(SITIO[v][z] || SITIO[v].pecho); anim(base, [{ opacity: 0, transform: "translateX(-12%)" }, { opacity: 1, transform: "none" }], 220, { fill: "none" });
+      const e = delLado(p, l)[0]; ubicaPlancha(e ? [e.x, e.y, e.w] : [.5, .4, .24]); anim(base, [{ opacity: 0, transform: "translateX(-12%)" }, { opacity: 1, transform: "none" }], 220, { fill: "none" });
       await baja(520); vapor(); await espera(380); if (t !== turno) break;
       if (PRENDAS[p].talles) await dobla(E.color, t);
     }
-    const r = caja.getBoundingClientRect(), vuelo = alaPila({ n: q.n, color: E.color }, t, { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width * .55, ms: lenta ? 480 : 420 });
+    const r = caja.getBoundingClientRect(), vuelo = alaPila({ n: q.n, p, color: E.color }, t, { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width * .55, ms: lenta ? 480 : 420 });
     if (lenta) await vuelo; else await espera(Math.max(60, 180 - i * 6));
   }
-  if (t !== turno) { base.style.visibility = ""; return; }
-  base.style.visibility = ""; foco = E.zonas[0] || "pecho"; clava(); await pinta(); await rehacePila();
+  if (t !== turno) return;
+  clava(); await pinta(); await rehacePila();
 }
 
 /* ---------- controles de la mesa ---------- */
 function controles() {
+  if (!ladosDe(E.prenda).includes(lado)) lado = "frente";
   $("#prenda").replaceChildren(...prendas().map(p => new Option(PRENDAS[p].n, p, false, p === E.prenda)));
   $("#colores").innerHTML = colores().map(c => `<label title="${c}"><input type="radio" name="color" value="${c}" aria-label="${c}"${c === E.color ? " checked" : ""}><span style="--c:${COLORES[c]}"></span></label>`).join("");
-  const z = PRENDAS[E.prenda].talles ? Object.keys(ZONAS) : ["pecho"];
-  $("#zonas").innerHTML = z.map(k => `<button type="button" class="boton" data-z="${k}" aria-pressed="${!PRENDAS[E.prenda].talles || E.zonas.includes(k)}">${PRENDAS[E.prenda].talles ? ZONAS[k] : "Estampar al frente"}</button>`).join("");
+  const hayLugar = k => ladosDe(E.prenda).some(l => LUGARES[fotoDe(E.prenda, l)][k]);
+  $("#atajos").innerHTML = Object.keys(ATAJOS).filter(hayLugar).map(k => `<button type="button" class="boton" data-a="${k}">${ATAJOS[k]}</button>`).join("");
   $("#talledef").replaceChildren(...talles().map(t => new Option(t, t, false, t === E.talle)));
+  lados(); elegido(ed?.elegido);
+}
+function lados() { const L = ladosDe(E.prenda); $("#lados").hidden = L.length < 2; $$("#lados button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lado)); }
+function elegido(e) {
+  $("#cambiar").hidden = !e || e.t !== "logo"; $("#texto").hidden = !e || e.t !== "texto"; if (e?.t === "texto" && $("#texto") !== document.activeElement) $("#texto").value = e.s;
+  const lleno = estampas(E.prenda).length >= 6; $("#mas-logo").disabled = lleno; $("#mas-texto").disabled = lleno;
 }
 function borroso() {
-  $("#borroso").hidden = !(E.logo && E.px && zonasDe(E.prenda).some(z => E.px < MINIMO[z]));
+  const mal = estampas(E.prenda).some(e => e.t === "logo" && e.img !== "ej" && E.imgs[e.img] && E.imgs[e.img].px < e.w * FICHAS[fotoDe(E.prenda, e.lado)].cm * 30);
+  $("#borroso").classList.toggle("si", mal); // tiene su renglón reservado: los botones no se mueven
 }
-$("#zonas").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return; const z = b.dataset.z;
-  if (!PRENDAS[E.prenda].talles) return void estampaZona("pecho");
-  const esta = E.zonas.includes(z), visible = vistaDe(E.prenda, z) === vista() && foco === z;
-  if (esta && visible) { E.zonas = E.zonas.filter(k => k !== z); foco = E.zonas[0] || "pecho"; b.setAttribute("aria-pressed", false); pinta(); }
-  else { if (!esta) E.zonas.push(z); b.setAttribute("aria-pressed", true); estampaZona(z); }
-  borroso(); cambio(false);
+/* deshacer */
+const historia = [];
+function antes() { const h = JSON.stringify(E.est); if (historia.at(-1) !== h) historia.push(h); if (historia.length > 40) historia.shift(); $("#deshacer").hidden = false; }
+$("#deshacer").addEventListener("click", () => { ed.suelto(); let h = historia.pop(); while (h && h === JSON.stringify(E.est)) h = historia.pop(); if (h) { corta(); E.est = JSON.parse(h); ed.elige(null); ed.redibuja(); elegido(); cambiaEstampas(); } $("#deshacer").hidden = !historia.length; });
+let luego = 0;
+function cambiaEstampas() {
+  cambio(); borroso(); elegido(ed.elegido); clearTimeout(luego); luego = setTimeout(() => { otras(); if (E.gente.length) rehacePila(); }, 350);
+}
+/* pasos */
+function paso(n) {
+  E.paso = n; if (n > 1) E.llego = 3; $("#mesa").classList.toggle("equipo", n === 3);
+  $$("#pasos button").forEach(b => { const k = +b.dataset.p; b.disabled = k > (E.llego || 2); b.setAttribute("aria-current", k === n ? "step" : "false"); });
+  $$("[data-paso]").forEach(e => e.classList.toggle("actual", +e.dataset.paso === n)); $("#armar").classList.toggle("actual", n === 3);
+  cambio();
+}
+$("#pasos").addEventListener("click", e => { const b = e.target.closest("button"); if (b) paso(+b.dataset.p); });
+$$("[data-ir]").forEach(b => b.addEventListener("click", () => { paso(+b.dataset.ir); const f = b.dataset.ir === "3" ? $("#nombres") : $("#atajos button"); if (grande.matches || b.dataset.ir === "2") f.focus({ preventScroll: true }); }));
+$("#armar").addEventListener("focusin", () => E.paso !== 3 && paso(3));
+$("#lados").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ponLado(b.dataset.l); });
+// atajos: lleva el elegido (o el primero) volando hasta ese lugar y baja la plancha
+$("#atajos").addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return; const a = b.dataset.a, l = a === "espalda" ? "espalda" : a === "centro" ? lado : "frente";
+  const foto = fotoDe(E.prenda, l), lugar = LUGARES[foto][a] ? a : Object.keys(LUGARES[foto])[0];
+  ed.suelto(); E.agarro = true; $("#pista").hidden = true; let e = ed.elegido || delLado(E.prenda, lado)[0] || estampas(E.prenda)[0]; antes();
+  const sinNada = !e; if (sinNada) { e = en(foto, lugar); estampas(E.prenda).push(e); }
+  const [x, y, c, giro] = LUGARES[foto][lugar];
+  if (l !== lado) { if (!sinNada) Object.assign(e, { lado: l, x: .5, y: .72 }); await ponLado(l); }
+  e.lado = l; corta(); ed.redibuja(); ed.elige(e);
+  const llego = await ed.vuela(e, { x, y, w: c / FICHAS[foto].cm, giro }, 450); cambiaEstampas(); if (llego) prensa(e);
 });
+function sumar(e) { E.agarro = true; $("#pista").hidden = true; ed.suelto(); antes(); estampas(E.prenda).push(e); corta(); ed.redibuja(); ed.elige(e); cambiaEstampas(); prensa(e); }
+// lugar libre del lado que se está viendo
+function libre() {
+  const foto = fotoDe(E.prenda, lado), usados = delLado(E.prenda, lado), k = Object.keys(LUGARES[foto]).find(n => !usados.some(e => Math.hypot(e.x - LUGARES[foto][n][0], e.y - LUGARES[foto][n][1]) < .08));
+  return k ? en(foto, k) : en(foto, Object.keys(LUGARES[foto])[0], { x: .5, y: Math.min(.8, .5 + usados.length * .06) });
+}
+$("#mas-logo").addEventListener("click", () => estampas(E.prenda).length < 6 && sumar(libre()));
+$("#mas-texto").addEventListener("click", () => {
+  if (estampas(E.prenda).length >= 6) return; const de = libre(), e = { ...de, t: "texto", s: "Tu texto", giro: 0, w: (lado === "espalda" ? 24 : 16) / FICHAS[fotoDe(E.prenda, lado)].cm }; delete e.img; sumar(e); $("#texto").focus({ preventScroll: true }); $("#texto").select();
+});
+$("#texto").addEventListener("focus", antes);
+$("#texto").addEventListener("input", ev => { const e = ed.elegido; if (e?.t !== "texto") return; e.s = ev.target.value; ed.redibuja(); cambiaEstampas(); });
 $("#prenda").addEventListener("change", e => ponPrenda(e.target.value));
-function ponPrenda(p) { E.prenda = p; foco = PRENDAS[p].talles ? E.zonas[0] || "pecho" : "pecho"; controles(); borroso(); estampaZona(foco); cambio(false); }
-$("#colores").addEventListener("change", e => { E.color = e.target.value; pinta(); cambio(); rehacePila(); });
+async function ponPrenda(p) { ed.suelto(); ed.elige(null);
+  // entre remera y chomba las fotos tienen otra escala: se guardan los mismos centímetros
+  if (PRENDAS[p].talles && PRENDAS[E.prenda].talles && p !== E.prenda) { const k = FICHAS[PRENDAS[E.prenda].foto].cm / FICHAS[PRENDAS[p].foto].cm; for (const e of estampas(p)) if (e.lado === "frente") e.w *= k; }
+  E.prenda = p; controles(); await pinta(); cambiaEstampas(); }
+$("#colores").addEventListener("change", async e => { ed.suelto(); E.color = e.target.value; await pinta(); cambio(); rehacePila(); otras(); });
 
 /* subir logo: se le saca el fondo parejo y se recorta */
 function recorta(img) {
-  const ow = img.naturalWidth || 1000, oh = img.naturalHeight || 1000, k = Math.min(1, 1000 / Math.max(ow, oh)), w = Math.max(1, Math.round(ow * k)), h = Math.max(1, Math.round(oh * k));
+  const ow = img.naturalWidth || 1000, oh = img.naturalHeight || 1000, k = Math.min(1, 800 / Math.max(ow, oh)), w = Math.max(1, Math.round(ow * k)), h = Math.max(1, Math.round(oh * k));
   const c = lienzo(w, h), x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h);
   const d = x.getImageData(0, 0, w, h), p = d.data, esq = [0, w - 1, (h - 1) * w, h * w - 1].map(i => i * 4), c0 = esq[0];
   const dist = i => Math.abs(p[i] - p[c0]) + Math.abs(p[i + 1] - p[c0 + 1]) + Math.abs(p[i + 2] - p[c0 + 2]);
@@ -545,14 +884,22 @@ function recorta(img) {
 }
 const imagen = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
 function avisa(t) { $("#cuenta").textContent = t; }
-$("#archivo").addEventListener("change", async e => {
-  const f = e.target.files[0]; e.target.value = ""; if (!f) return; const u = URL.createObjectURL(f);
-  try { const r = recorta(await imagen(u)); if (!r) throw 0; LOGO = r.c; E.px = f.type === "image/svg+xml" ? 4000 : r.px; E.logo = r.c.toDataURL("image/png"); if (!E.zonas.length) E.zonas = ["pecho"];
-    controles(); borroso(); estampaZona(PRENDAS[E.prenda].talles ? (E.zonas.includes(foco) ? foco : E.zonas[0]) : "pecho"); cambio(); otras(); rehacePila(); }
-  catch (err) { avisa("No pude abrir esa imagen. Probá con PNG o JPG."); }
-  URL.revokeObjectURL(u);
-});
-$("#ejemplo").addEventListener("click", () => { LOGO = ejemplo(); E.logo = null; E.px = 0; if (!E.zonas.length) E.zonas = ["pecho"]; controles(); borroso(); estampaZona(PRENDAS[E.prenda].talles ? E.zonas[0] : "pecho"); cambio(); otras(); rehacePila(); });
+async function abreImagen(input) {
+  const f = input.files[0]; input.value = ""; if (!f) return null; const u = URL.createObjectURL(f);
+  try { const r = recorta(await imagen(u)); if (!r) throw 0; const id = "i" + Date.now().toString(36); IMGS[id] = r.c; E.imgs[id] = { u: r.c.toDataURL("image/png"), px: f.type === "image/svg+xml" ? 4000 : r.px }; return id; }
+  catch (err) { avisa("No pude abrir esa imagen. Probá con PNG o JPG."); return null; }
+  finally { URL.revokeObjectURL(u); }
+}
+// logo nuevo: reemplaza al principal en todos los lugares donde estaba
+function ponLogo(id) {
+  E.agarro = true; ed.suelto(); antes(); const viejo = E.ppal; E.ppal = id;
+  for (const k in E.est) for (const e of E.est[k]) if (e.t === "logo" && e.img === viejo) e.img = id;
+  if (!estampas(E.prenda).some(e => e.t === "logo") && estampas(E.prenda).length < 6) estampas(E.prenda).push(libre());
+  corta(); ed.redibuja(); const e = delLado(E.prenda, lado).find(k => k.t === "logo"); if (e) { ed.elige(e); prensa(e); } cambiaEstampas();
+}
+$("#archivo").addEventListener("change", async ev => { const id = await abreImagen(ev.target); if (id) ponLogo(id); });
+$("#ejemplo").addEventListener("click", () => ponLogo("ej"));
+$("#otro").addEventListener("change", async ev => { const e = ed.elegido, id = await abreImagen(ev.target); if (!id || e?.t !== "logo") return; antes(); e.img = id; ed.redibuja(); cambiaEstampas(); prensa(e); });
 
 /* ---------- equipo ---------- */
 const talleLibre = t => talles().includes(t) ? t : talles().includes(E.talle) ? E.talle : talles()[0] || "";
@@ -612,15 +959,31 @@ function totales() {
   $("#totales").innerHTML = `<p>${total() === 1 ? "1 prenda" : total() + " prendas"}</p>` + (filas.length ? `<table>${filas.map(f => `<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join("")}</table>` : "");
   $$("[data-cuantas]").forEach(e => e.textContent = total());
 }
+function estampasDichas(familias) {
+  const orden = []; for (const p of familias) for (const e of estampas(p)) if (e.t === "logo" && !orden.includes(e.img)) orden.push(e.img);
+  const vistos = new Set(), L = [];
+  for (const p of familias) for (const l of ladosDe(p)) {
+    const partes = delLado(p, l).map(e => {
+      const f = FICHAS[fotoDe(p, l)], c = Poner.cm(e, f), d = Poner.donde(e, f);
+      const g = !d.includes("manga") && Math.abs(e.giro) > .09 ? `, girado ${Math.round(Math.abs(e.giro) * 180 / Math.PI)}° ${e.giro > 0 ? "a la derecha" : "a la izquierda"}` : "";
+      if (e.t === "texto") return `texto «${e.s.trim()}» de ${c} cm ${d}${g}`;
+      const n = orden.length > 1 ? " " + (orden.indexOf(e.img) + 1) : "", ya = vistos.has(e.img); vistos.add(e.img);
+      return ya ? `el mismo logo${n}, ${c} cm, ${d}${g}` : `logo${n} de ${c} cm ${d}${g}`;
+    });
+    if (partes.length) L.push(`${familias.length > 1 ? PRENDAS[p].pl + ", " + l : LADOS[l]}: ${partes.join("; ")}.`);
+  }
+  if (!L.length) return ["Sin estampa."];
+  if (orden.length) L.push(orden.length > 1 ? "(Los logos te los mando en este chat.)" : "(El logo te lo mando en este chat.)");
+  return L;
+}
 function mensaje() {
   const ya = E.cuando === "hoy" || E.cuando === "mañana", { t, p } = cuentas(), L = [];
   if (ya) L.push(`URGENTE: lo necesito para ${E.cuando.toUpperCase()}.`);
   L.push("¡Hola! Les paso un pedido:", "");
   const mixto = Object.keys(p).length > 1, una = mixto ? "" : Object.keys(p)[0] || E.prenda;
   L.push(`Prenda: ${una ? PRENDAS[una].n : "varias (están en la lista)"}, color ${E.color}`);
-  const conZonas = Object.keys(p).length ? Object.keys(p).some(k => PRENDAS[k].talles) : PRENDAS[E.prenda].talles;
-  const donde = Object.keys(ZONAS).filter(z => E.zonas.includes(z)).map(z => ZONAS[z].toLowerCase());
-  L.push("Logo: " + (conZonas ? (donde.length ? "en " + donde.join(" y ") : "sin logo") : "al frente") + (conZonas && !donde.length ? "" : " (te lo mando en este chat)"));
+  const porFamilia = {}; for (const k of Object.keys(p).length ? Object.keys(p) : [E.prenda]) porFamilia[familia(k)] ||= k;
+  L.push(...estampasDichas(Object.values(porFamilia)));
   if (!ya) L.push("Para cuándo: " + (E.cuando === "semana" ? "esta semana" : "sin apuro"));
   if (E.gente.length) {
     if (E.nombreEn !== "no") L.push("Nombre de cada uno: " + (E.nombreEn === "pecho" ? "en el pecho" : "en la espalda"));
@@ -640,7 +1003,8 @@ function mensaje() {
 function cambio(guardarPanel) {
   totales(); const m = mensaje(); $("#mensaje").textContent = m;
   const a = $("#mandar"); a.href = "https://wa.me/5491155890113?text=" + encodeURIComponent(m); a.textContent = E.cuando === "hoy" || E.cuando === "mañana" ? "Mandar ya por WhatsApp" : "Mandar por WhatsApp";
-  guarda("pedido", E);
+  const usadas = new Set([E.ppal, ...Object.values(E.est).flat().map(e => e.img)]);
+  guarda("pedido", { ...E, imgs: Object.fromEntries(Object.entries(E.imgs).filter(([k]) => usadas.has(k))) });
 }
 $("#cuando").addEventListener("change", e => { E.cuando = e.target.value; cambio(); });
 $("#nombreen").addEventListener("change", e => { E.nombreEn = e.target.value; cambio(); });
@@ -649,7 +1013,27 @@ $("#copiar").addEventListener("click", async e => { const b = e.target; try { aw
 let seguro = 0;
 $("#vaciar").addEventListener("click", e => {
   const b = e.target; if (!seguro) { b.textContent = "Tocá otra vez para borrar"; seguro = setTimeout(() => { seguro = 0; b.textContent = "Empezar de nuevo"; }, 3000); return; }
-  clearTimeout(seguro); seguro = 0; b.textContent = "Empezar de nuevo"; Object.assign(E, nuevoEstado()); E.color = colores()[0]; LOGO = ejemplo(); foco = "pecho"; todo();
+  clearTimeout(seguro); seguro = 0; b.textContent = "Empezar de nuevo"; Object.assign(E, nuevoEstado()); E.color = colores()[0]; lado = "frente"; historia.length = 0; $("#deshacer").hidden = true; ed.suelto(); ed.elige(null); E.est.remera = [en("frente", "corazon")]; todo();
+});
+
+/* ---------- la foto de cómo la quiere ---------- */
+async function armaFoto() {
+  const L = ladosDe(E.prenda), c = lienzo(1600, 1100), x = c.getContext("2d"), dichas = estampasDichas([E.prenda]).filter(t => !t.startsWith("("));
+  const fotos_ = await Promise.all(L.map(async l => { const p = lienzo(800, 800); await dibuja(p, E.prenda, l); return p; }));
+  x.fillStyle = "#e8edef"; x.fillRect(0, 0, 1600, 1100); x.fillStyle = "#111417"; x.textBaseline = "top"; x.font = "800 56px bric, sans-serif"; x.fillText(`Así la quiero: ${PRENDAS[E.prenda].n.toLowerCase()} color ${E.color}`, 40, 28);
+  fotos_.forEach((p, i) => { const X = L.length > 1 ? i * 800 : 400; x.drawImage(p, X, 80); x.font = "800 40px bric, sans-serif"; x.textAlign = "center"; x.fillText(LADOS[L[i]], X + 400, 860); x.textAlign = "left"; });
+  x.font = "600 30px bric, sans-serif"; let y = 930;
+  for (const t of dichas) { let r = ""; for (const w of t.split(" ")) { if (r && x.measureText(r + " " + w).width > 1520) { x.fillText(r, 40, y); y += 38; r = w; } else r = r ? r + " " + w : w; } x.fillText(r, 40, y); y += 38; }
+  const b = await new Promise(ok => c.toBlob(ok, "image/jpeg", .86)); return new File([b], "como-la-quiero.jpg", { type: "image/jpeg" });
+}
+const sePuede = (() => { try { return !!navigator.canShare?.({ files: [new File(["x"], "a.jpg", { type: "image/jpeg" })] }); } catch (e) { return false; } })();
+$("#foto").textContent = sePuede ? "Mandar con la foto" : "Bajar la foto";
+$("#foto-nota").textContent = sePuede ? "Elegí el chat de Estampados en Zona Oeste." : "";
+function bajaFoto(f) { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(f), download: f.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $("#foto-nota").textContent = "Bajamos la foto. Adjuntala en el chat de WhatsApp."; }
+$("#foto").addEventListener("click", async () => {
+  const f = await armaFoto(); if (!sePuede) return bajaFoto(f);
+  try { await navigator.share({ files: [f], text: mensaje() + "\nVa la foto de cómo la quiero." }); }
+  catch (e) { if (e.name !== "AbortError") bajaFoto(f); }
 });
 
 /* ---------- otras prendas ---------- */
@@ -661,7 +1045,7 @@ function otras() {
     const b = document.createElement("button"); b.type = "button"; b.dataset.p = p; b.style.setProperty("--c", c[p]); const l = lienzo(440, 440); l.setAttribute("aria-hidden", "true");
     const col = colores(), pref = { gorra: "azul", bolsa: "blanco", pechera: "negro", almohadon: "celeste" }[p];
     b.append(l, Object.assign(document.createElement("b"), { textContent: PRENDAS[p].pl }), Object.assign(document.createElement("small"), { textContent: cfg.precios[p] ? precio(p) + " c/u" : "Precio: consultar" }));
-    dibuja(l, p, PRENDAS[p].foto, { color: col.includes(pref) ? pref : col[0], zonas: ["pecho"] }); return b;
+    dibuja(l, p, "frente", { color: col.includes(pref) ? pref : col[0] }); return b;
   }));
 }
 $("#otras").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ponPrenda(b.dataset.p); $("#mesa").scrollIntoView(); $("#prenda").focus({ preventScroll: true }); });
@@ -683,12 +1067,12 @@ $("#panel").addEventListener("input", e => {
   const c = e.target;
   if (c.dataset.precio) { const v = c.value.replace(/\D/g, "").slice(0, 8); c.value = v; if (+v) cfg.precios[c.dataset.precio] = +v; else delete cfg.precios[c.dataset.precio]; }
   else if (c.dataset.g) { if (!c.checked && !$$(`#p-${c.dataset.g} input:checked`).length) { c.checked = true; return; } cfg[c.dataset.g][c.value] = c.checked; }
-  guarda("panel", cfg); ajusta(); controles(); lista(); cambio(); pinta(); rehacePila(); otras();
+  guarda("panel", cfg); ed.suelto(); ajusta(); controles(); lista(); cambio(); pinta(); rehacePila(); otras();
 });
 $("#reponer").addEventListener("click", () => { cfg = sinCfg(); guarda("panel", cfg); panel(); ajusta(); controles(); lista(); cambio(); pinta(); otras(); });
 
 /* ---------- acomodos ---------- */
-const grande = matchMedia("(min-width:1000px) and (min-height:561px)"), ubica = () => grande.matches ? $("#mesa").append($("#armar")) : $("#mandos").append($("#armar"));
+const grande = matchMedia("(min-width:1000px) and (min-height:561px)"), ubica = () => grande.matches ? $("#mesa").append($("#armar")) : $('.paso[data-paso="3"]').prepend($("#armar"));
 grande.addEventListener("change", ubica); ubica();
 const visto = { mesa: true, pedido: false }, barra = () => $("#barra").hidden = visto.mesa || visto.pedido;
 new IntersectionObserver(v => { visto.mesa = v[0].intersectionRatio > .25; barra(); }, { threshold: [0, .25, .5] }).observe($("#mesa"));
@@ -700,14 +1084,37 @@ new ResizeObserver(() => acomoda()).observe($("#escena"));
 
 async function todo() {
   ajusta(); controles(); panel(); lista(); $(`#cuando input[value="${E.cuando}"]`).checked = true; $("#nombreen").value = E.nombreEn; $("#nota").value = E.nota; $("#sueltas").value = E.sueltas;
-  borroso(); cambio(); await pinta(); await rehacePila(); otras();
+  paso(E.paso); await pinta(); await rehacePila(); otras();
 }
+ed = Poner.editor({ marco: caja, zona: $("#escena"), lienzo: base, quieto,
+  lista: () => delLado(E.prenda, lado), tela: () => actual, ficha: () => FICHAS[fotoDe(E.prenda, lado)], dibujo: e => dibujoDe(E.color)(e),
+  antes, cambio: cambiaEstampas, nombre: e => e.t === "texto" ? `Texto «${e.s}»` : "Logo", elegido,
+  tomado: e => { const L = estampas(E.prenda); L.splice(L.indexOf(e), 1); L.push(e); E.agarro = true; $("#pista").hidden = true; },
+  sacar: e => { antes(); const L = estampas(E.prenda); L.splice(L.indexOf(e), 1); ed.elige(null); ed.redibuja(); elegido(); cambiaEstampas(); $("#deshacer").focus({ preventScroll: true }); } });
+// al soltar un logo agarrado en el paso 1 ya se pasa al 2
+addEventListener("pointerup", () => { if (E.agarro && E.paso === 1 && ed.elegido) paso(2); });
+// tocar la mesa afuera del logo lo suelta
+$("#escena").addEventListener("pointerdown", e => { if (!e.target.closest(".pn-capa,button")) ed.elige(null); });
+// al entrar: una mano lleva el logo del centro al corazón, una sola vez
+async function demo() {
+  const e = delLado("remera", "frente")[0]; if (!e) return; if (quieto) return ed.elige(e);
+  const [x, y, c] = LUGARES.frente.corazon, mano = $("#mano"), sigue = k => { mano.style.transform = `translate(${k.x * caja.clientWidth - 12}px,${k.y * caja.clientHeight - 4}px)`; };
+  let tocado = false; const eventos = ["pointerdown", "keydown", "wheel"], para = () => { tocado = true; ed.corta(); mano.setAttribute("hidden", ""); eventos.forEach(n => removeEventListener(n, para, true)); };
+  eventos.forEach(n => addEventListener(n, para, true));
+  sigue(e); mano.removeAttribute("hidden"); await espera(650); if (tocado) return;
+  if (await ed.vuela(e, { x, y, w: c / FICHAS.frente.cm }, 1500, { cada: sigue })) { await espera(350); if (!tocado) { ed.elige(e); para(); } }
+  cambiaEstampas();
+}
+
+/* ---------- acomodos ---------- */
 (async () => {
   try { await Promise.all([document.fonts.load("800 80px bric"), document.fonts.load("600 70px bric")]); } catch (e) {}
-  if (E.logo) try { LOGO = await imagen(E.logo); } catch (e) { E.logo = null; }
-  LOGO ||= ejemplo();
-  if (previo) return todo();
-  const z = E.zonas; E.zonas = []; await todo(); E.zonas = z; controles(); await espera(400); if (!pila.children.length && turno === 1) estampaZona("pecho");
+  IMGS.ej = ejemplo();
+  for (const [k, v] of Object.entries(E.imgs)) try { IMGS[k] = await imagen(v.u); } catch (e) { delete E.imgs[k]; }
+  $("#pista").hidden = E.agarro;
+  if (!previo) E.est.remera = [quieto ? en("frente", "corazon") : en("frente", "centro", { w: 15 / FICHAS.frente.cm })];
+  await todo();
+  if (!previo) demo();
 })();
 })();
 </script>
