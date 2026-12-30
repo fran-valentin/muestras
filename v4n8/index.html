@@ -248,11 +248,13 @@ footer figure{margin:0}footer svg{width:100%;height:auto;max-width:520px;display
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Lugui","address":{"@type":"PostalAddress","streetAddress":"Soler 6140","addressLocality":"Mar del Plata","addressRegion":"Buenos Aires","addressCountry":"AR"}}</script>
+<style>.marca:has(.logo),.barra b:has(.logo){display:flex;align-items:center;gap:10px}.logo{display:block;flex:none;width:auto}:root{--barra:78px}#cinta{position:fixed;inset:0 0 auto;z-index:41;margin:0;height:26px;font-size:16px;line-height:26px;text-align:center;background:#141414;color:#fff;white-space:nowrap;overflow:hidden}#barra{top:26px;height:calc(var(--barra) - 26px)}</style>
 </head>
 <body>
 <a class="salto" href="#mayor">Ir al pedido por mayor</a>
+<p id="cinta">Muestra de Abrimos. No es la página oficial.</p>
 <header id="barra">
-  <a class="marca" href="#estante" data-ir="estante">LUGUI</a>
+  <a class="marca" href="#estante" data-ir="estante"><img class="logo" src="a/logo.webp" alt="LUGUI" width="86" height="34" style="height:34px"></a>
   <button type="button" id="b-menu" aria-expanded="false" aria-controls="menu">Menú</button>
   <nav id="menu" aria-label="Secciones">
     <a href="#estante" data-ir="estante">El estante</a>
