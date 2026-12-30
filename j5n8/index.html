@@ -72,11 +72,12 @@ footer{display:grid;justify-items:center;gap:8px;padding:36px 22px 44px;backgrou
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 
+<style>.marca:has(.logo),.barra b:has(.logo){display:flex;align-items:center;gap:10px}.logo{display:block;flex:none;width:auto}</style>
 </head>
 <body>
 <p id="cinta">Muestra de Abrimos. No es la página oficial.</p>
 <section id="mesa" aria-labelledby="titulo">
-  <header class="barra"><b>Librería Kiddie</b><nav aria-label="Secciones"><a href="#puertas">Cole, técnica, artística</a><a href="#oficina">Oficina</a><a href="#local">El local</a><a class="boton" href="#pedido">Pedido <span class="van"></span></a></nav></header>
+  <header class="barra"><b><img class="logo" src="a/logo.webp" alt="Librería Kiddie" width="118" height="44" style="height:44px;border-radius:8px"></b><nav aria-label="Secciones"><a href="#puertas">Cole, técnica, artística</a><a href="#oficina">Oficina</a><a href="#local">El local</a><a class="boton" href="#pedido">Pedido <span class="van"></span></a></nav></header>
   <h1 id="titulo">Desenrollá la cartuchera.</h1>
   <div id="juego">
     <div id="carto">
